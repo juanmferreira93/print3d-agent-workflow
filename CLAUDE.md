@@ -13,7 +13,8 @@ in a real print project.
   `name`, `description`, `tools`, `model`, `effort`; body = system prompt):
   `part-analyst` (spec), `cad-modeler` (model.py), `mesh-doctor` (repair),
   `print-engineer` (print setup, slicing, diagnosis), `printability-reviewer`,
-  `listing-writer` (the Creality Cloud post).
+  `listing-writer` (the Creality Cloud post). The README's **Agents** table
+  lists each one's model and effort: update it when you change a frontmatter.
 - `plugins/print3d-workflow/skills/<cmd>/SKILL.md` — slash commands:
   `/design`, `/fix`, `/improve`, `/slice`, `/quote`, `/diagnose`,
   `/calibrate`, `/publish`, `/print` (orchestrator), `/status`. They orchestrate; they do
