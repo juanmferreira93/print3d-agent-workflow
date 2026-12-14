@@ -18,7 +18,7 @@ Read `${CLAUDE_PLUGIN_ROOT}/reference/skill-common.md` and follow it. `$S` is
   mesh into `out/` without changing it:
   `"$S/py" "$S/repair.py" <part>/source/<name> <part>/out/<slug>.stl` (it
   only cleans what is harmless) and render it.
-- If `review.md` says **changes requested**, warn that the model has open
+- If `check_docs.py <part> verdict` prints `changes-requested`, warn that the model has open
   findings and ask whether to set up the print anyway.
 
 Material: `--material`, else the spec's, else the workshop default.

@@ -11,7 +11,7 @@
       "name": "print3d-workflow",
       "source": "./plugins/print3d-workflow",
       "description": "Request → spec → parametric model (build123d) → checks & renders → printability review → print setup (OrcaSlicer) → presupuesto. Also repairs and remixes existing STL/3MF/STEP.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "category": "productivity"
     }
   ]

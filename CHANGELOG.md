@@ -1,5 +1,32 @@
 # Changelog
 
+## 0.1.1 — 2026-12-14
+
+- `check_docs.py` reads fixed markers that do not depend on the document's
+  language, each only inside its own section: `[blocking]` /
+  `[non-blocking]` at the end of every open question (or `none`), and
+  `verdict: approved` / `verdict: changes-requested` in `## Verdict`.
+  Spanish words (bloqueante, no bloqueante, ninguna, aprobado, se piden
+  cambios, cambios solicitados) are still read. A review whose header status
+  contradicts its verdict fails. New queries `check_docs.py <part> blocking`
+  and `… verdict`, used by the gates of `/design`, `/improve`, `/print`,
+  `/slice` instead of reading the documents by eye.
+- `setup.sh` looks for a Python 3.10–3.13 when `python3` is out of range
+  (python3.13…3.10, mise, uv, pyenv) and prints install commands when there
+  is none; `--which-python` shows its choice.
+- `workshop.sh` explains Claude Code's Bash sandbox (exit 4) instead of
+  failing on `mkdir`; README and skill-common document `allowWrite`.
+- `source/` is fully read-only: `part.sh` and `register.sh` leave the folder
+  itself without write permission; `render.py` writes to
+  `<part>/out/renders/` (or `--out`, never inside `source/`), never next to
+  its input; `part-guard.sh` also blocks touch, mkdir, chmod, ln and dd
+  there.
+- The parts folder can be set with `parts_dir:` in `config.yaml`;
+  `part.sh` warns when it falls back to the current folder. Hooks,
+  `status.sh` and `p3d.py` use the same order.
+- `tests/run.sh`: offline tests for check_docs, setup, workshop, part,
+  register, part-guard and render.
+
 ## 0.1.0 — 2026-12-14
 
 - First version of `print3d-workflow`, modelled on `dev-workflow`.

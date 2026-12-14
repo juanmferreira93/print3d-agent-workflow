@@ -62,6 +62,10 @@ in a real print project.
 - Part folders live in the user's project (`parts/<slug>/`); everything in
   `out/` is regenerable. Never overwrite a reviewed document without
   archiving it (`reference/part-folder.md`).
+- Words that decide a gate are fixed English markers inside their section
+  (`[blocking]`, `verdict: approved`; `reference/part-folder.md`, "Markers"),
+  whatever the document's language. Skills ask `check_docs.py <part>
+  blocking|verdict`; they never decide a gate by reading the text.
 - Never name a document an agent writes so that it starts with `analysis`,
   `report`, `summary` or `findings` (Claude Code blocks those writes from
   subagents).
@@ -79,6 +83,7 @@ Cheap, no tokens:
 
 ```bash
 claude plugin validate plugins/print3d-workflow
+bash plugins/print3d-workflow/tests/run.sh            # all scripts and hooks
 bash plugins/print3d-workflow/scripts/setup.sh        # once
 S=plugins/print3d-workflow/scripts
 mkdir -p /tmp/p3d/parts/t && cp plugins/print3d-workflow/templates/parts/tolerance-gauge/model.py /tmp/p3d/parts/t/

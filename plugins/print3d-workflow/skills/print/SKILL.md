@@ -15,8 +15,9 @@ decides which ones run and when to pause. Read now:
 
 ## Flags
 
-- `--auto` — never pause: blocking questions take the analyst's defaults
-  (recorded as `(default, --auto)`), no confirmation before slicing. Listed
+- `--auto` — never pause: blocking questions (those `check_docs.py <part>
+  blocking` prints) take the analyst's defaults (recorded as
+  `(default, --auto)`), no confirmation before slicing. Listed
   in the final report. It does not lift the review: a model the reviewer
   still rejects after the loops is not sliced.
 - `--material`, `--qty` — passed to the stages.
@@ -39,7 +40,8 @@ Tell the user in one line the route and the mode.
    For **fix**, then also run the `printability-reviewer` once
    (`[PRINT] Review — <slug>`) on the fixed mesh: a repaired Thingiverse
    part can still be unprintable as designed.
-2. If the review ends **changes requested** after the loops: stop, report
+2. If `check_docs.py <part> verdict` prints `changes-requested` after the
+   loops: stop, report
    the findings, suggest `/improve`. Do not slice a rejected part.
 3. Unless `--auto`: show the views PNG, the measured critical dimensions and
    the verdict, and ask "Set up the print now?" (yes / stop here).

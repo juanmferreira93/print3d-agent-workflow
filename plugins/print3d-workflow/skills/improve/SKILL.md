@@ -40,7 +40,8 @@ folder (look at it: renders, check.py). The archived spec, if any, is
 `<path>`: keep what still holds. Workshop: `<ws>`."
 
 Then `check_docs.py <part> spec`, and the blocking-question gate exactly as
-`/design` step 2 (`--auto` takes the defaults).
+`/design` step 2: `check_docs.py <part> blocking`, never your own reading of
+the spec (`--auto` takes the defaults).
 
 ## 3. Model, review, loops, report
 

@@ -4,6 +4,10 @@
     render.py <mesh|step> [--out <dir>] [--stem <name>]
     render.py <mesh|step> --section z=5 [--section x=0 ...] [--out <dir>]
 
+PNGs go to <part>/out/renders/ for a file inside a part folder (its source/
+or out/), or to --out. Never next to the input: rendering an original must
+not write into source/, and --out inside a source/ folder is refused.
+
 Views: one PNG with six panels (two isometrics, front, right, top, bottom),
 overhangs steeper than 45° painted red, axes in mm, the bed plane at z=0.
 Sections: the outline at that plane, its size, and every closed loop's
@@ -157,6 +161,31 @@ def render_section(mesh, axis: str, value: float, out_dir: Path, stem: str) -> t
     return path, loops
 
 
+def part_of(path: Path) -> Path | None:
+    """The part folder a file belongs to: the parent of the source/ or out/
+    it sits in, or a folder directly under the parts folder."""
+    path = path.resolve()
+    parts = p3d.parts_dir()
+    for d in path.parents:
+        if d.name in ("source", "out"):
+            return d.parent
+        if d.parent == parts:
+            return d
+    return None
+
+
+def out_dir(src: Path, out: str | None) -> Path:
+    if out:
+        dst = Path(out).resolve()
+        if "source" in dst.parts:  # the same rule as repair.py
+            p3d.die("refusing to write into a source/ folder: originals are read-only (use <part>/out/renders)")
+        return dst
+    part = part_of(src)
+    if part is None:
+        p3d.die(f"{src} is not in a part folder: pass --out <dir> (renders are never written next to the input)")
+    return part / "out" / "renders"
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("mesh")
@@ -166,8 +195,8 @@ def main() -> int:
     a = ap.parse_args()
 
     src = Path(a.mesh)
+    out = out_dir(src, a.out)
     mesh = p3d.load_mesh(src)
-    out = Path(a.out) if a.out else src.parent / "renders"
     stem = a.stem or src.stem
     if not a.section:
         for p in render_views(mesh, out, stem):

@@ -46,8 +46,10 @@ check each earlier finding first.
 Write `<part>/review.md` (header `stage=review`, status `approved` or
 `changes-requested`; user's language) with exactly:
 
-- `## Verdict` — first line `**approved**` or `**changes requested**`, then
-  one or two sentences.
+- `## Verdict` — first line exactly `verdict: approved` or
+  `verdict: changes-requested` (English tokens, whatever the language of the
+  rest; part-folder.md, "Markers"), matching the header's status; then one
+  or two sentences in the user's language.
 - `## Checked` — what you measured and how: one line per critical dimension
   with spec value, intended value, measured value, ✔/✘.
 - `## Findings` — numbered, each with severity **blocker** (it will not work
@@ -55,7 +57,7 @@ Write `<part>/review.md` (header `stage=review`, status `approved` or
   (quality, would be nice); the evidence (command and output, or what the
   render shows); and the concrete fix. `none` if none.
 
-Verdict is **changes requested** if there is any blocker or major finding.
+The verdict is `changes-requested` if there is any blocker or major finding.
 
 ## Rules
 

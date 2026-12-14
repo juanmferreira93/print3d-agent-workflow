@@ -2,7 +2,7 @@
 # One line per part: which stages have run, and the review verdict.
 #   status.sh [slug]
 set -u
-ROOT="${PRINT3D_PARTS_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}/parts}"
+ROOT="$(bash "$(dirname "$0")/part.sh" --root)"
 [ -d "$ROOT" ] || { echo "no parts yet ($ROOT does not exist)"; exit 0; }
 for d in "$ROOT"/${1:-*}/; do
   [ -d "$d" ] || continue

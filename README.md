@@ -73,8 +73,32 @@ Python environment (once; the first command also does it for you):
 bash ~/.claude/plugins/…/print3d-workflow/scripts/setup.sh         # or --full for pymeshlab
 ```
 
-Needs Python 3.10–3.13 (build123d). Everything installs into
-`~/.print3d-workflow/venv`; nothing touches your system Python.
+Needs Python 3.10–3.13 (build123d). `setup.sh` looks for one: `python3`,
+then `python3.13` … `python3.10` on the PATH, then a Python installed with
+mise, uv or pyenv; `PRINT3D_PYTHON=/path/to/python3.12` forces one. If your
+system only has 3.14, install a compatible one (`mise install python@3.12`,
+`uv python install 3.12`, `pyenv install 3.12`, `brew install python@3.12`)
+and run it again. Everything installs into `~/.print3d-workflow/venv`;
+nothing touches your system Python.
+
+**Claude Code's Bash sandbox.** The sandbox lets commands write only in the
+project and a temporary folder, so creating `~/.print3d-workflow` fails
+with `Read-only file system`. `workshop.sh` says so and stops. Either allow
+the folder once in `~/.claude/settings.json` (on Linux, create it first):
+
+```json
+{ "sandbox": { "filesystem": { "allowWrite": ["~/.print3d-workflow"] } } }
+```
+
+or run `setup.sh` once in a terminal, outside Claude Code (after that the
+plugin only reads the folder), or keep the workshop in the project with
+`{ "env": { "PRINT3D_HOME": "<project>/.print3d" } }` in the settings.
+
+**Where parts go.** `parts/` in the project. Claude Code does not tell Bash
+commands the project folder, so a session started elsewhere would create the
+part in the current folder — `part.sh` warns when it does. Set
+`PRINT3D_PARTS_DIR`, or `parts_dir:` in `~/.print3d-workflow/config.yaml`
+to keep every part in one place.
 
 Then, in `~/.print3d-workflow/`:
 
@@ -94,12 +118,13 @@ See [CLAUDE.md](CLAUDE.md) for the layout and the conventions, and
 
 ```bash
 claude plugin validate plugins/print3d-workflow
+bash plugins/print3d-workflow/tests/run.sh        # scripts and hooks, no tokens
 claude --plugin-dir ./plugins/print3d-workflow
 ```
 
 ## Status
 
-0.1.0 — first version. Tested with real geometry: build, check, render,
+0.1.1 — first version, with the fixes from its first real use. Tested with real geometry: build, check, render,
 repair, gauge, quote, and the hooks' manual tests. **Not yet tested against
 a real OrcaSlicer binary**: the CLI flags follow OrcaSlicer's docs, but they
 change between releases. If yours differs, `PRINT3D_SLICE_CMD` overrides the
