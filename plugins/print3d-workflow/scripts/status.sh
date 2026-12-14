@@ -2,7 +2,7 @@
 # One line per part: which stages have run, and the review verdict.
 #   status.sh [slug]
 set -u
-ROOT="${PRINT3D_PARTS_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}/parts}"
+ROOT="$(bash "$(dirname "$0")/part.sh" --root)"
 [ -d "$ROOT" ] || { echo "no parts yet ($ROOT does not exist)"; exit 0; }
 for d in "$ROOT"/${1:-*}/; do
   [ -d "$d" ] || continue
@@ -16,5 +16,6 @@ for d in "$ROOT"/${1:-*}/; do
   [ -f "$d/print-setup.md" ] && stages="$stages setup"
   ls "$d"/out/*.gcode* >/dev/null 2>&1 || ls "$d"/out/slice/*.gcode* >/dev/null 2>&1 && stages="$stages sliced"
   [ -f "$d/quote.md" ]       && stages="$stages quoted"
+  [ -f "$d/publish.md" ]     && stages="$stages post($(sed -n 's/.*status=\([a-z-]*\).*/\1/p' "$d/publish.md" | head -1))"
   printf '%-28s%s\n' "$s" "${stages:- (empty)}"
 done

@@ -12,10 +12,11 @@ in a real print project.
 - `plugins/print3d-workflow/agents/*.md` — agent definitions (frontmatter:
   `name`, `description`, `tools`, `model`, `effort`; body = system prompt):
   `part-analyst` (spec), `cad-modeler` (model.py), `mesh-doctor` (repair),
-  `print-engineer` (print setup, slicing, diagnosis), `printability-reviewer`.
+  `print-engineer` (print setup, slicing, diagnosis), `printability-reviewer`,
+  `listing-writer` (the Creality Cloud post).
 - `plugins/print3d-workflow/skills/<cmd>/SKILL.md` — slash commands:
   `/design`, `/fix`, `/improve`, `/slice`, `/quote`, `/diagnose`,
-  `/calibrate`, `/print` (orchestrator), `/status`. They orchestrate; they do
+  `/calibrate`, `/publish`, `/print` (orchestrator), `/status`. They orchestrate; they do
   not model or review inline. Shared steps live in `reference/skill-common.md`.
 - `plugins/print3d-workflow/hooks/` — `hooks.json` plus bash scripts reading
   the hook payload on stdin; exit `2` + stderr feeds a message back (and for
@@ -33,6 +34,8 @@ in a real print project.
   by ray casting, spec `## Checks`), `render.py` (six-view PNG with overhangs
   in red; cross-sections with loop diameters), `repair.py`, `slice.py`
   (OrcaSlicer CLI with profile overrides), `gcode_stats.py`, `quote.py`,
+  `photos.py` (studio renders for a listing: numpy z-buffer, soft shadow),
+  `publish.py` (Creality Cloud upload bundle + upload.json),
   `check_docs.py` (each stage's required sections), and the bash helpers
   `part.sh`, `register.sh`, `workshop.sh`, `status.sh`, `setup.sh`.
 - `plugins/print3d-workflow/reference/` — docs agents and skills read via
@@ -62,6 +65,10 @@ in a real print project.
 - Part folders live in the user's project (`parts/<slug>/`); everything in
   `out/` is regenerable. Never overwrite a reviewed document without
   archiving it (`reference/part-folder.md`).
+- Words that decide a gate are fixed English markers inside their section
+  (`[blocking]`, `verdict: approved`; `reference/part-folder.md`, "Markers"),
+  whatever the document's language. Skills ask `check_docs.py <part>
+  blocking|verdict`; they never decide a gate by reading the text.
 - Never name a document an agent writes so that it starts with `analysis`,
   `report`, `summary` or `findings` (Claude Code blocks those writes from
   subagents).
@@ -79,6 +86,7 @@ Cheap, no tokens:
 
 ```bash
 claude plugin validate plugins/print3d-workflow
+bash plugins/print3d-workflow/tests/run.sh            # all scripts and hooks
 bash plugins/print3d-workflow/scripts/setup.sh        # once
 S=plugins/print3d-workflow/scripts
 mkdir -p /tmp/p3d/parts/t && cp plugins/print3d-workflow/templates/parts/tolerance-gauge/model.py /tmp/p3d/parts/t/

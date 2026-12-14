@@ -17,9 +17,10 @@ print(d if d is not None else '')"
   fi
 }
 
-# The project's parts folder; same rule as scripts/part.sh and scripts/p3d.py.
+# The project's parts folder: scripts/part.sh decides (env, config.yaml's
+# parts_dir, project dir); scripts/p3d.py follows the same rule.
 parts_root() {
-  echo "${PRINT3D_PARTS_DIR:-${CLAUDE_PROJECT_DIR:-$PWD}/parts}"
+  bash "$SCRIPTS/part.sh" --root
 }
 
 # Absolute path, without requiring it to exist.

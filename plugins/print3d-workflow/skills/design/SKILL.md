@@ -30,15 +30,19 @@ Spawn `part-analyst`, description `[DESIGN] Spec — <slug>`:
 "Write the spec for the part in `<part>` (request.md, source/). Workshop: `<ws>`."
 Then `check_docs.py <part> spec`.
 
-Read `spec.md`'s **Open questions**:
+Gate: `"$S/py" "$S/check_docs.py" <part> blocking` (skill-common §5) — it
+reads the `[blocking]` / `[non-blocking]` markers, whatever the language of
+the spec:
 
-- Blocking questions and not `--auto` → stop. Show them verbatim with each
-  default (AskUserQuestion when available, first option "use the defaults").
-  If the user answers in this turn, record the answers (skill-common §5) and
-  continue; otherwise end with: "Answer them (or say 'defaults') and I'll
-  model it."
-- No blocking questions, or `--auto` → record answers/defaults, set
-  `status=approved`, continue.
+- Exit 1 (it printed blocking questions) and not `--auto` → stop. Show those
+  questions from `spec.md` verbatim with each default (AskUserQuestion when
+  available, first option "use the defaults"). If the user answers in this
+  turn, record the answers (skill-common §5) and continue; otherwise end
+  with: "Answer them (or say 'defaults') and I'll model it."
+- Exit 0, or `--auto` → record answers/defaults, set `status=approved`,
+  continue.
+- Exit 2 → the questions are not marked: re-spawn the analyst once with its
+  stderr lines.
 
 ## 3. Model
 
@@ -53,7 +57,7 @@ once with them.
 Spawn `printability-reviewer`, description `[DESIGN] Review — <slug>`:
 "Review the part in `<part>`. Workshop: `<ws>`." Then `check_docs.py <part> review`.
 
-If the verdict is **changes requested**: archive `review.md` to
+If `check_docs.py <part> verdict` prints `changes-requested`: archive `review.md` to
 `<part>/archive/<YYYY-MM-DD>/review-<n>.md`, spawn `cad-modeler` with
 "Fix the blocker and major findings in `<archived review path>` for the part
 in `<part>`; nothing else", then the reviewer again with "Delta review: the
@@ -66,5 +70,6 @@ measurement) stops the loop: ask.
 Follow skill-common §6. Include the verdict, the measured critical
 dimensions (from review.md **Checked**), the exported files
 (`out/<slug>.stl`, `.3mf`, `.step` — "the .step opens in Fusion 360"), and
-the next step: "`/slice <slug>` to set up the print, or `/improve <slug> …`
-to change it." Do not slice automatically.
+the next step: "`/slice <slug>` to set up the print, `/improve <slug> …`
+to change it, or `/publish <slug>` for the Creality Cloud post." Do not
+slice or publish automatically.

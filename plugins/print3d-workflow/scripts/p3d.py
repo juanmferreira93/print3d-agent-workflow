@@ -31,8 +31,18 @@ def project_dir() -> Path:
 
 
 def parts_dir() -> Path:
+    """Same order as scripts/part.sh: PRINT3D_PARTS_DIR, config.yaml's
+    parts_dir, $CLAUDE_PROJECT_DIR/parts, ./parts."""
     env = os.environ.get("PRINT3D_PARTS_DIR")
-    return Path(env).expanduser().resolve() if env else project_dir() / "parts"
+    if env:
+        return Path(env).expanduser().resolve()
+    cfg = workshop_dir() / "config.yaml"
+    if cfg.exists():
+        m = re.search(r"^parts_dir:[ \t]*([^#\n]*)", cfg.read_text(encoding="utf-8"), re.M)
+        value = m.group(1).strip().strip("'\"") if m else ""
+        if value:
+            return Path(value).expanduser().resolve()
+    return project_dir() / "parts"
 
 
 # --- yaml (pyyaml when present; the scripts run in the plugin's venv) ---------

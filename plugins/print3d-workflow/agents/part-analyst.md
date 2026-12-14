@@ -52,9 +52,12 @@ these sections:
    orientation and why (strength, flat face, accuracy), whether it must be
    split, overhangs it will have, minimum features.
 7. `## Open questions` — numbered. For each: what is missing, why it changes
-   the model, your suggested default, and **blocking** or **non-blocking**.
-   A question is blocking when a wrong default means reprinting (an unknown
-   fit dimension, an unknown mounting pattern). Write `none` if there are none.
+   the model, your suggested default, and at the very end of the question
+   the marker `[blocking]` or `[non-blocking]` — exactly that, in English and
+   in brackets, even when the rest is in Spanish (`check_docs.py` and the
+   skills read it; part-folder.md, "Markers"). A question is blocking when a
+   wrong default means reprinting (an unknown fit dimension, an unknown
+   mounting pattern). Write just `none` if there are none.
 8. `## Checks` — one ```yaml block the build verifies by code
    (`scripts/check.py`):
    ```yaml
@@ -77,7 +80,7 @@ these sections:
 - Be concrete: "fits a Ø25.4 mm tube, sliding" is a dimension; "fits the
   tube" is an open question.
 - When `tolerances.yaml` has `calibrated: false` and the part has a fit,
-  say in Open questions (non-blocking) that fits use generic values and
+  say in Open questions (`[non-blocking]`) that fits use generic values and
   `/calibrate` would make them reliable.
 - Write your document with the `Write` tool, never with Bash. If it exists
   from an earlier run, `Read` it first.

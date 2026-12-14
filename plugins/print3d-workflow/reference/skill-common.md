@@ -15,10 +15,20 @@ libraries.
    templates the first time; lines on stderr say what it seeded — mention
    them once: the user should fill in `costs.yaml` and export slicer
    profiles, but nothing blocks on that except `/quote` and `/slice`).
+   **Exit 4** means it cannot write `~/.print3d-workflow`: almost always
+   Claude Code's Bash sandbox, which lets commands write only in the
+   project and a temporary folder. Show the user its stderr verbatim — it
+   gives the three ways out (add the folder to `sandbox.filesystem.allowWrite`
+   in `~/.claude/settings.json`; run `setup.sh` once in a terminal, outside
+   the sandbox; or set `PRINT3D_HOME` inside the project) — and stop until
+   one is done. Do not retry it unsandboxed on your own.
 2. `"$S/py" -c "import build123d, trimesh"` — exit 3 means there is no
    Python environment yet. Tell the user in one line that you are creating it
    in `<ws>/venv` (a few minutes, once), run `bash "$S/setup.sh"`, and
-   continue. If setup fails (no network, wrong Python), show its last lines
+   continue. `setup.sh` finds a Python 3.10–3.13 by itself (python3,
+   python3.13 … python3.10, then mise, uv or pyenv); when there is none it
+   prints the install commands — pass them on. If setup fails (no network,
+   no compatible Python, exit 4 as above), show its last lines
    and keep going with what needs no Python — the spec stage, a diagnosis
    from photos — but stop before any build, check, repair, render or slice,
    saying that `setup.sh` must succeed first.
@@ -29,7 +39,9 @@ libraries.
   chars, Spanish words fine: `soporte-monitor-izq`). An existing part named
   in `$ARGUMENTS` (`/slice soporte-monitor-izq`) is used as is.
 - `bash "$S/part.sh" <slug>` → prints the absolute `<part>`. Pass that exact
-  path to every agent.
+  path to every agent. If it warns on stderr that it is creating the part in
+  the current folder, tell the user where in one line (and that
+  `PRINT3D_PARTS_DIR` or `parts_dir:` in `<ws>/config.yaml` chooses another).
 - If `<part>` already has reviewed documents, follow part-folder.md
   **Re-running**: ask before replacing; archive first.
 - Write `<part>/request.md` with the user's words verbatim (and the list of
@@ -66,9 +78,19 @@ is the exception). A blocking open question in `spec.md` always stops the
 modelling until the user answers it or accepts the default — a wrong fit
 dimension costs a reprint.
 
+Never decide a gate by reading the document yourself — the text is in the
+user's language; the markers are not (part-folder.md, "Markers"):
+
+- `"$S/py" "$S/check_docs.py" <part> blocking` — prints each blocking
+  question that has no `**Answer:**` yet. Exit 1: stop and ask them. Exit 0:
+  none pending. Exit 2: the questions are not marked — re-spawn the analyst
+  with the stderr lines.
+- `"$S/py" "$S/check_docs.py" <part> verdict` — prints `approved` or
+  `changes-requested`.
+
 To record answers: under each question in `spec.md`, add
 `**Answer:** <answer>` (or `**Answer:** (default) <default>`), then set the
-header to `status=approved`.
+header to `status=approved`. `blocking` must then exit 0.
 
 ## 6. Reporting
 

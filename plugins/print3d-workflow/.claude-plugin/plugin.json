@@ -1,6 +1,6 @@
 {
   "name": "print3d-workflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Request → spec → parametric model (build123d) → checks & renders → printability review → print setup (OrcaSlicer) → presupuesto. Also repairs and remixes existing STL/3MF/STEP.",
   "author": {
     "name": "Juan Manuel Ferreira"
