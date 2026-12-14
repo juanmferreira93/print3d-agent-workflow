@@ -23,6 +23,12 @@ for f in "$S"/*.sh "$H"/*.sh "$PLUGIN"/tests/*.sh; do
   check "bash -n $(basename "$f")" "bash -n '$f'"
 done
 
+echo "README agents table matches the frontmatter"
+for f in "$PLUGIN"/agents/*.md; do
+  n="$(basename "$f" .md)"; m="$(sed -n 's/^model: *//p' "$f")"; e="$(sed -n 's/^effort: *//p' "$f")"
+  check "$n: $m, $e" "grep -q '^| \`$n\` | $m | $e |' '$PLUGIN/../../README.md'"
+done
+
 echo "check_docs.py (markers, per section, es/en)"
 if "$S/py" "$PLUGIN/tests/test_check_docs.py" >"$T/cd.log" 2>&1; then ok "test_check_docs.py"; else bad "test_check_docs.py"; tail -20 "$T/cd.log"; fi
 

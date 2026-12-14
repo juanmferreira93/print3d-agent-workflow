@@ -33,6 +33,24 @@ request ─► part-analyst ─► spec.md ──(blocking questions? stop)─�
 | `/print <anything>` | runs the whole chain, pausing for blocking questions and before slicing (`--auto`: no pauses), and prepares the post at the end (`--no-publish` to skip) |
 | `/status` | where each part is |
 
+## Agents
+
+The skills orchestrate; the work is done by these subagents, each with the
+model and effort set in its frontmatter (`plugins/print3d-workflow/agents/`).
+
+| agent | model | effort | does | used by |
+|---|---|---|---|---|
+| `part-analyst` | opus | high | turns the request into `spec.md`: loads, fits, critical dimensions, open questions, machine-checked `## Checks` | `/design`, `/improve`, `/print` |
+| `cad-modeler` | opus | high | writes and iterates `model.py` (build123d, or mesh booleans) until the checks pass; the only agent that edits the model | `/design`, `/improve`, `/print` |
+| `mesh-doctor` | sonnet | high | repairs a broken STL/3MF into `out/<slug>-fixed.stl`, with `repair-log.md` | `/fix`, `/print` |
+| `print-engineer` | sonnet | high | orientation, supports and setting overrides on your profiles, slicing; diagnoses failed prints from photos | `/slice`, `/diagnose`, `/print` |
+| `printability-reviewer` | fable | high | independent review before filament is spent: measures every critical dimension by cross-section, writes `review.md` | `/design`, `/improve`, `/print` |
+| `listing-writer` | sonnet | medium | writes `publish.md`, the Creality Cloud post | `/publish`, `/print` |
+
+Opus where a wrong judgement costs a reprint (the spec, the geometry), a
+different model for the review so it does not share the modeller's blind
+spots, Sonnet for the procedural stages.
+
 ## How it works
 
 - **CAD as code.** The modeller writes `parts/<slug>/model.py` in
