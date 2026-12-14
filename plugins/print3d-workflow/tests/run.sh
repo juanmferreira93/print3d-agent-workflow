@@ -115,6 +115,73 @@ if "$S/py" -c 'import build123d, trimesh, matplotlib' 2>/dev/null; then
   cp "$stl" "$T/loose.stl"
   "$S/py" "$S/render.py" "$T/loose.stl" >/dev/null 2>&1
   check "a file outside a part needs --out" "[ $? != 0 ] && [ ! -e '$T/renders' ]"
+
+  echo "photos.py + publish.py (Creality Cloud bundle)"
+  "$S/py" "$S/photos.py" "$G" --size 400 --views cover,top >"$T/photos.log" 2>&1
+  check "photos: cover first, square" "[ \"\$('$S/py' -c 'from PIL import Image; print(Image.open(\"$G/out/publish/photos/01-cover.png\").size)')\" = '(400, 400)' ] && [ -f '$G/out/publish/photos/02-top.png' ]"
+  "$S/py" "$S/photos.py" "$G/source/orig.stl" --out "$G/source/p" >/dev/null 2>&1
+  check "photos: --out inside source/ is refused" "[ $? != 0 ] && [ ! -e '$G/source/p' ]"
+  mkdir -p "$G/photos" && cp "$G/out/publish/photos/02-top.png" "$G/photos/impresa.png"
+  body="$(ls "$G"/out/*.stl | head -1)"; body="out/$(basename "$body")"
+  cat > "$G/publish.md" <<MD
+<!-- print3d: stage=publish status=draft updated=2026-12-14 -->
+# gauge — Creality Cloud
+
+## Title
+
+Galga de tolerancias para impresión 3D
+
+## Category
+
+Tools
+
+## Tags
+
+galga, tolerancias, calibración, pla
+
+## Description
+
+Una galga para medir el juego real de tu impresora.
+
+## Print settings
+
+- Material: PLA
+
+## Instructions
+
+1. Imprimí la placa y las piezas sueltas.
+
+## License
+
+CC BY 4.0
+
+## Source
+
+Original design.
+
+## Images
+
+1. \`out/publish/photos/01-cover.png\` — portada
+2. \`out/publish/photos/02-top.png\` — vista superior
+
+## Files
+
+- \`$body\` — para imprimir
+
+## Before publishing
+
+1. Confirmar la licencia. [blocking]
+MD
+  "$S/py" "$S/check_docs.py" "$G" publish >"$T/cdp.log" 2>&1
+  check "check_docs publish passes" "[ $? = 0 ]"
+  bundle="$("$S/py" "$S/publish.py" "$G" 2>"$T/pub.err")"
+  check "publish.py writes the bundle" "[ '$bundle' = '$G/out/publish/creality-cloud' ] && [ -f '$bundle/upload.json' ]"
+  check "… cover, then the real photo, then renders" "[ \"\$(ls '$bundle/images' | tr '\\n' ' ')\" = '01-cover.png 02-impresa.png 03-top.png ' ]"
+  check "… files and texts" "[ -f '$bundle/files/$(basename "$body")' ] && grep -q Galga '$bundle/title.txt' && [ \"\$(wc -l < '$bundle/tags.txt')\" = 4 ]"
+  check "… pending decision reported" "grep -q 'licencia' '$T/pub.err' && grep -q 'Confirmar la licencia' '$bundle/upload.json'"
+  sed -i 's/^## Tags$/## Etiquetas/' "$G/publish.md"
+  "$S/py" "$S/publish.py" "$G" >/dev/null 2>&1
+  check "an incomplete publish.md builds no bundle" "[ $? != 0 ]"
 else
   echo "  skip  no plugin Python: run scripts/setup.sh once"
 fi

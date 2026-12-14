@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.0 — 2026-12-14
+
+- `/publish <slug>`: prepares a Creality Cloud post for a finished part.
+  `photos.py` renders six square studio photos of the final model (cover,
+  left, back, front, top, side; soft shadow, filament colour), the new
+  `listing-writer` agent writes `publish.md` (title, category, tags,
+  description, print settings, how to print, license, source, images,
+  files, decisions before publishing) and `publish.py` assembles
+  `out/publish/creality-cloud/` with `upload.json`. `--upload` fills the
+  form in a browser the user hands over and stops before the final submit.
+  Real photos of the print go in `<part>/photos/`.
+- `/print` ends with the post (`--no-publish` to skip); `/design` suggests it.
+- `check_docs.py publish` and `blocking:publish`; `status.sh` shows the post.
+- `reference/creality-cloud.md`: the form, the rules a listing respects
+  (remix credit and license, no invented claims, no personal data), and the
+  browser step. Unverified details are marked.
+- `config.yaml` `publish:` (language, license, colour) — new key, add it to
+  an existing workshop by hand.
+
 ## 0.1.1 — 2026-12-14
 
 - `check_docs.py` reads fixed markers that do not depend on the document's

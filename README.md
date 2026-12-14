@@ -15,6 +15,7 @@ request ─► part-analyst ─► spec.md ──(blocking questions? stop)─�
            printability-reviewer ─► review.md  (≤ 2 fix loops)
            print-engineer ─► print-setup.json ─► OrcaSlicer CLI ─► G-code
            quote.py ─► presupuesto (filament, energy by tariff band, machine, labour)
+           photos.py + listing-writer ─► Creality Cloud post (photos, text, upload bundle)
 ```
 
 ## Commands
@@ -28,7 +29,8 @@ request ─► part-analyst ─► spec.md ──(blocking questions? stop)─�
 | `/quote <slug or gcode or "3h 85g">` | price from real slicer numbers, and when to start it to avoid peak hours |
 | `/diagnose <photos>` | why a print failed, ranked causes, one change at a time |
 | `/calibrate [pla\|petg]` | prints a tolerance gauge; `/calibrate record …` stores your real fits |
-| `/print <anything>` | runs the whole chain, pausing for blocking questions and before slicing (`--auto`: no pauses) |
+| `/publish <slug>` | studio photos of the final model, the Creality Cloud listing (title, tags, description, print settings, how to print, license, source) and an upload bundle; `--upload` fills the form in your browser and stops for your OK before submitting |
+| `/print <anything>` | runs the whole chain, pausing for blocking questions and before slicing (`--auto`: no pauses), and prepares the post at the end (`--no-publish` to skip) |
 | `/status` | where each part is |
 
 ## How it works
@@ -124,7 +126,9 @@ claude --plugin-dir ./plugins/print3d-workflow
 
 ## Status
 
-0.1.1 — first version, with the fixes from its first real use. Tested with real geometry: build, check, render,
+0.2.0 — adds `/publish` (Creality Cloud). The upload form's details come
+from Creality's help pages, not from the live site; the browser step follows
+what the screen shows. Earlier: 0.1.1, the fixes from its first real use. Tested with real geometry: build, check, render,
 repair, gauge, quote, and the hooks' manual tests. **Not yet tested against
 a real OrcaSlicer binary**: the CLI flags follow OrcaSlicer's docs, but they
 change between releases. If yours differs, `PRINT3D_SLICE_CMD` overrides the

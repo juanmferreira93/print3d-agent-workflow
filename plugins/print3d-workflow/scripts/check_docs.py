@@ -4,7 +4,7 @@ silent and exit 0 when clean. Skills run it after an agent returns and
 re-spawn the agent once with these lines.
 
     check_docs.py <part-dir> <stage>
-    stages: spec | model | review | setup | repair | diagnosis:<file>
+    stages: spec | model | review | setup | repair | publish | diagnosis:<file>
 
 Two queries the skills' gates use, so that a skill and this checker read a
 document the same way:
@@ -13,6 +13,9 @@ document the same way:
                                         no `**Answer:**` yet, one per line;
                                         exit 1 if any, 0 if none, 2 if the
                                         spec is missing or unmarked
+    check_docs.py <part-dir> blocking:publish
+                                        the same for publish.md's
+                                        `## Before publishing`
     check_docs.py <part-dir> verdict    prints `approved` or `changes-requested`
                                         (exit 0), or why it cannot (exit 2)
 
@@ -42,8 +45,13 @@ SECTIONS = {
     "setup": ["Orientation", "Supports and adhesion", "Process", "Filament", "Risks"],
     "repair": ["Problems found", "Repairs", "Result", "Not fixed"],
     "diagnosis": ["Symptoms", "Likely causes", "Changes to try"],
+    "publish": ["Title", "Category", "Tags", "Description", "Print settings", "Instructions", "License",
+                "Source", "Images", "Files", "Before publishing"],
 }
-FILES = {"spec": "spec.md", "review": "review.md", "setup": "print-setup.md", "repair": "repair-log.md"}
+FILES = {"spec": "spec.md", "review": "review.md", "setup": "print-setup.md", "repair": "repair-log.md",
+         "publish": "publish.md"}
+# Where each document keeps its questions for the user (same markers).
+QUESTIONS = {"spec": "Open questions", "publish": "Before publishing"}
 
 
 def sections(text: str) -> set[str]:
@@ -68,11 +76,11 @@ ITEM_RE = re.compile(r"^(?:\*\*)?(?:\d+[.)]|[-*+](?!\*))\s*(?:\*\*)?\s+")
 ANSWER_RE = re.compile(r"\*\*\s*(answer|respuesta)\s*:?\s*\*\*", re.I)
 
 
-def open_questions(text: str) -> list[dict] | None:
-    """The questions of `## Open questions`: [{n, text, kind, answered}], where
-    kind is "blocking", "non-blocking" or None (unmarked). [] when the section
-    says `none`; None when the section is missing."""
-    body = section(text, "Open questions")
+def open_questions(text: str, name: str = "Open questions") -> list[dict] | None:
+    """The questions of `## Open questions` (or another section): [{n, text,
+    kind, answered}], where kind is "blocking", "non-blocking" or None
+    (unmarked). [] when the section says `none`; None when it is missing."""
+    body = section(text, name)
     if body is None:
         return None
     items: list[list[str]] = []
@@ -103,24 +111,68 @@ def open_questions(text: str) -> list[dict] | None:
     return questions
 
 
-def open_questions_problems(text: str) -> list[str]:
-    questions = open_questions(text)
+def open_questions_problems(text: str, doc: str = "spec") -> list[str]:
+    name, fname = QUESTIONS[doc], FILES[doc]
+    questions = open_questions(text, name)
     if questions is None:
         return []  # check_md already reports the missing section
     if not questions:
-        body = section(text, "Open questions") or ""
+        body = section(text, name) or ""
         lines = [ln for ln in body.splitlines() if ln.strip()]
         if lines and NONE_RE.match(lines[0]):
             return []
-        return ["spec.md: `## Open questions` has no numbered questions and does not say `none`"]
+        return [f"{fname}: `## {name}` has no numbered items and does not say `none`"]
     problems = []
     for q in questions:
         first = q["text"].splitlines()[0][:70]
         if q["kind"] is None:
-            problems.append(f"spec.md: open question {q['n']} (\"{first}\") ends with neither `[blocking]` nor `[non-blocking]`")
+            problems.append(f"{fname}: `## {name}` item {q['n']} (\"{first}\") ends with neither `[blocking]` nor `[non-blocking]`")
         elif q["kind"] == "both":
-            problems.append(f"spec.md: open question {q['n']} (\"{first}\") is marked both `[blocking]` and `[non-blocking]`")
+            problems.append(f"{fname}: `## {name}` item {q['n']} (\"{first}\") is marked both `[blocking]` and `[non-blocking]`")
     return problems
+
+
+# --- publish.md -----------------------------------------------------------------
+
+PATH_RE = re.compile(r"`?((?:out|photos)/[^\s`]+\.[A-Za-z0-9]+)`?")
+MAX_IMAGES = 9  # Creality Cloud: up to 9 images, the first is the cover
+
+
+def listed_paths(text: str, name: str) -> list[str]:
+    return [m.group(1) for line in (section(text, name) or "").splitlines()
+            if ITEM_RE.match(line) and (m := PATH_RE.search(line))]
+
+
+def tags(text: str) -> list[str]:
+    body = (section(text, "Tags") or "").strip()
+    items = re.split(r"[,\n]", body)
+    return [ITEM_RE.sub("", t).strip().strip("#`").strip() for t in items if ITEM_RE.sub("", t).strip()]
+
+
+def publish_problems(part: Path, text: str) -> list[str]:
+    problems = []
+    title = [ln.strip() for ln in (section(text, "Title") or "").splitlines() if ln.strip()]
+    if len(title) != 1:
+        problems.append("publish.md: `## Title` must be exactly one line")
+    elif len(title[0]) > 100:
+        problems.append(f"publish.md: the title has {len(title[0])} characters; keep it under 100")
+    n = len(tags(text))
+    if not 3 <= n <= 20:
+        problems.append(f"publish.md: `## Tags` has {n} tags; give 3–20, comma-separated")
+    if not (section(text, "Description") or "").strip():
+        problems.append("publish.md: `## Description` is empty")
+    images = listed_paths(text, "Images")
+    if not images:
+        problems.append("publish.md: `## Images` lists no image (`out/publish/photos/01-cover.png` first)")
+    if len(images) > MAX_IMAGES:
+        problems.append(f"publish.md: {len(images)} images; Creality Cloud takes {MAX_IMAGES} at most")
+    files = listed_paths(text, "Files")
+    if not any(f.lower().endswith((".stl", ".3mf", ".step", ".stp", ".obj")) for f in files):
+        problems.append("publish.md: `## Files` lists no model file (out/<slug>.stl, .3mf, .step)")
+    for rel in images + files:
+        if not (part / rel).exists():
+            problems.append(f"publish.md: lists `{rel}`, which does not exist")
+    return problems + open_questions_problems(text, "publish")
 
 
 # --- verdict --------------------------------------------------------------------
@@ -165,14 +217,16 @@ def main() -> int:
     part, stage = Path(sys.argv[1]).resolve(), sys.argv[2]
     problems: list[str] = []
 
-    if stage == "blocking":
-        spec = part / "spec.md"
-        if not spec.exists():
-            print(f"{spec}: missing", file=sys.stderr)
+    if stage in ("blocking", "blocking:spec", "blocking:publish"):
+        doc = stage.partition(":")[2] or "spec"
+        path = part / FILES[doc]
+        if not path.exists():
+            print(f"{path}: missing", file=sys.stderr)
             return 2
-        text = spec.read_text(encoding="utf-8")
-        questions = open_questions(text)
-        bad = open_questions_problems(text) if questions is not None else ["spec.md: no `## Open questions`"]
+        text = path.read_text(encoding="utf-8")
+        questions = open_questions(text, QUESTIONS[doc])
+        bad = (open_questions_problems(text, doc) if questions is not None
+               else [f"{path.name}: no `## {QUESTIONS[doc]}`"])
         if bad:
             print("\n".join(bad), file=sys.stderr)
             return 2
@@ -225,6 +279,10 @@ def main() -> int:
                             problems.append(f"{name}: unresolved ERROR {f['code']}: {f['msg']}")
             if not list((part / "out" / "renders").glob("*-views.png")):
                 problems.append("out/renders/: no views rendered (scripts/build.py --render)")
+    elif stage == "publish":
+        problems = check_md(part / "publish.md", "publish")
+        if not problems:
+            problems = publish_problems(part, (part / "publish.md").read_text(encoding="utf-8"))
     elif stage in ("review", "setup", "repair"):
         problems = check_md(part / FILES[stage], stage)
         if stage == "review" and not problems:

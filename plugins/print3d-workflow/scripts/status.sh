@@ -16,5 +16,6 @@ for d in "$ROOT"/${1:-*}/; do
   [ -f "$d/print-setup.md" ] && stages="$stages setup"
   ls "$d"/out/*.gcode* >/dev/null 2>&1 || ls "$d"/out/slice/*.gcode* >/dev/null 2>&1 && stages="$stages sliced"
   [ -f "$d/quote.md" ]       && stages="$stages quoted"
+  [ -f "$d/publish.md" ]     && stages="$stages post($(sed -n 's/.*status=\([a-z-]*\).*/\1/p' "$d/publish.md" | head -1))"
   printf '%-28s%s\n' "$s" "${stages:- (empty)}"
 done

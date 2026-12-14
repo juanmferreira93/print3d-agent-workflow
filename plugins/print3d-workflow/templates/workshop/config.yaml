@@ -5,3 +5,9 @@ default_material: pla       # nombre de un archivo en materials/
 # Dónde se crean las piezas. Sin esto: <proyecto>/parts (o la carpeta actual,
 # con un aviso). Con esto, todas las piezas de todos los proyectos van ahí.
 # parts_dir: ~/impresion3d/parts
+
+# /publish (Creality Cloud). Vacío = te lo pregunta.
+publish:
+  language: ""             # es | en — idioma del post (vacío: el del pedido)
+  license: ""              # p. ej. "CC BY-NC-SA 4.0" — nunca se elige por vos
+  color: ""                # color del filamento en las fotos, "#RRGGBB"

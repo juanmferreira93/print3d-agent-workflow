@@ -25,6 +25,8 @@ parts/<slug>/
   print-setup.md    print-engineer: orientation, supports, process, filament
   print-setup.json  print-engineer: slicer overrides ({"process": {}, "filament": {}})
   quote.md          /quote
+  publish.md        listing-writer: the Creality Cloud post (/publish)
+  photos/           the user's real photos of the printed part (for the post)
   diagnosis/        /diagnose: <YYYY-MM-DD>-<n>.md per failed print
   archive/<date>/   earlier versions of reviewed documents (never deleted)
   out/              everything generated — safe to delete and rebuild:
@@ -33,6 +35,8 @@ parts/<slug>/
     check.json         check results per body
     renders/           *-views.png, *-section-*.png
     slice/             merged profiles, <slug>.gcode.3mf, stats.json
+    publish/photos/    studio renders for the post (photos.py)
+    publish/creality-cloud/  the upload bundle (publish.py)
 ```
 
 ## Slug
@@ -46,7 +50,7 @@ the user is iterating on that part: reuse it (see Re-running).
 Every document an agent writes starts with exactly one line:
 
 ```
-<!-- print3d: stage=<spec|review|setup|repair|diagnosis> status=<draft|approved|changes-requested|done> updated=YYYY-MM-DD -->
+<!-- print3d: stage=<spec|review|setup|repair|diagnosis|publish> status=<draft|approved|changes-requested|done|published> updated=YYYY-MM-DD -->
 ```
 
 `scripts/check_docs.py` requires it. `status=approved` on `spec.md` means the
@@ -71,6 +75,7 @@ looks for each one **only inside its own section**:
 | | `none` (alone, when there are no questions) | |
 | `review.md` `## Verdict` | first line `verdict: approved` | |
 | | first line `verdict: changes-requested` | any blocker or major finding |
+| `publish.md` `## Before publishing` | `[blocking]` / `[non-blocking]` / `none` | as Open questions: a blocking item (license, origin) stops the upload |
 
 ```markdown
 ## Open questions
@@ -88,7 +93,8 @@ El agujero del tornillo mide Ø4.6 y la spec pide un M5 pasante.
 ```
 
 Skills never read these by eye: `check_docs.py <part> blocking` prints the
-blocking questions still without `**Answer:**` (exit 1 if any, 0 if none),
+blocking questions still without `**Answer:**` (exit 1 if any, 0 if none;
+`blocking:publish` does the same for `publish.md`),
 and `check_docs.py <part> verdict` prints `approved` or `changes-requested`.
 Older documents that say *blocking / bloqueante / no bloqueante*, *approved /
 aprobado*, *changes requested / se piden cambios / cambios solicitados* are

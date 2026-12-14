@@ -63,10 +63,67 @@ REVIEW_OUTSIDE = (review("Todo bien en general.").replace("## Findings\n\nnone",
 REVIEW_MISMATCH = review("verdict: changes-requested\n\nFalta un chaflán.", status="approved")
 
 
-def run(text: str, filename: str, stage: str) -> tuple[int, str, str]:
+PUBLISH = """<!-- print3d: stage=publish status=draft updated=2026-12-14 -->
+# pieza — Creality Cloud
+
+## Title
+
+Galga de tolerancias para PLA y PETG
+
+## Category
+
+Tools
+
+## Tags
+
+calibración, tolerancias, galga, PLA
+
+## Description
+
+Una galga para medir el juego real de tu impresora.
+
+## Print settings
+
+- Material: PLA
+- Altura de capa: 0.2 mm
+
+## Instructions
+
+1. Imprimí la placa y las dos piezas sueltas.
+
+## License
+
+CC BY 4.0
+
+## Source
+
+Original.
+
+## Images
+
+1. `out/publish/photos/01-cover.png` — portada
+2. `out/publish/photos/02-top.png` — vista superior
+
+## Files
+
+- `out/pieza.stl` — para imprimir
+- `out/pieza.step` — para editar en Fusion 360
+
+## Before publishing
+
+1. Sumar dos fotos reales de la pieza impresa en `photos/`. [non-blocking]
+2. Confirmar la licencia CC BY 4.0. [blocking]
+"""
+PUBLISH_FILES = ["out/publish/photos/01-cover.png", "out/publish/photos/02-top.png", "out/pieza.stl", "out/pieza.step"]
+
+
+def run(text: str, filename: str, stage: str, files=()) -> tuple[int, str, str]:
     with tempfile.TemporaryDirectory() as tmp:
         part = Path(tmp) / "pieza"
         part.mkdir()
+        for rel in files:
+            (part / rel).parent.mkdir(parents=True, exist_ok=True)
+            (part / rel).write_bytes(b"x")
         (part / filename).write_text(text, encoding="utf-8")
         r = subprocess.run([sys.executable, str(CHECK), str(part), stage], capture_output=True, text=True)
         return r.returncode, r.stdout, r.stderr
@@ -87,7 +144,7 @@ class Spec(unittest.TestCase):
     def test_spanish_words_pass(self): self.ok(SPEC_ES_WORDS)
     def test_none_spanish_passes(self): self.ok(SPEC_NONE_ES)
     def test_none_english_passes(self): self.ok(SPEC_NONE_EN)
-    def test_no_markers_fails(self): self.fails(SPEC_NO_MARKERS, "open question 1")
+    def test_no_markers_fails(self): self.fails(SPEC_NO_MARKERS, "Open questions` item 1")
     def test_none_outside_section_fails(self): self.fails(SPEC_NONE_OUTSIDE, "neither `[blocking]` nor `[non-blocking]`")
 
     def test_empty_section_fails(self):
@@ -145,6 +202,31 @@ class Review(unittest.TestCase):
         code, out, _ = run(REVIEW_MISMATCH, "review.md", "review")
         self.assertEqual(code, 1)
         self.assertIn("status=approved", out)
+
+
+class Publish(unittest.TestCase):
+    def test_complete_passes(self):
+        self.assertEqual(run(PUBLISH, "publish.md", "publish", PUBLISH_FILES)[:2], (0, ""))
+
+    def test_missing_image_fails(self):
+        code, out, _ = run(PUBLISH, "publish.md", "publish", PUBLISH_FILES[1:])
+        self.assertEqual(code, 1)
+        self.assertIn("01-cover.png", out)
+
+    def test_too_few_tags_fails(self):
+        text = PUBLISH.replace("calibración, tolerancias, galga, PLA", "galga")
+        self.assertIn("Tags", run(text, "publish.md", "publish", PUBLISH_FILES)[1])
+
+    def test_unmarked_checklist_fails(self):
+        text = PUBLISH.replace(" [blocking]", "")
+        self.assertIn("Before publishing` item 2", run(text, "publish.md", "publish", PUBLISH_FILES)[1])
+
+    def test_blocking_lists_pending(self):
+        code, out, _ = run(PUBLISH, "publish.md", "blocking:publish", PUBLISH_FILES)
+        self.assertEqual(code, 1)
+        self.assertIn("licencia", out)
+        answered = PUBLISH.replace("[blocking]\n", "[blocking]\n   **Answer:** sí\n")
+        self.assertEqual(run(answered, "publish.md", "blocking:publish", PUBLISH_FILES)[0], 0)
 
 
 if __name__ == "__main__":

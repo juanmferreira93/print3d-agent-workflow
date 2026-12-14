@@ -1,17 +1,17 @@
 ---
 name: print
-description: Run the whole 3D-print workflow from one request — design a new part, fix a broken mesh or improve an existing one, review it, set up and slice the print, and price it. Pauses only for blocking questions and once before slicing; with --auto it never pauses. Use when the user wants a part carried from idea or file to ready-to-print.
-argument-hint: <description | file | slug + change> [--auto] [--material pla|petg] [--qty N] [--no-quote]
+description: Run the whole 3D-print workflow from one request — design a new part, fix a broken mesh or improve an existing one, review it, set up and slice the print, price it, and prepare the Creality Cloud post (photos, listing, upload bundle). Pauses only for blocking questions and once before slicing; with --auto it never pauses. Use when the user wants a part carried from idea or file to ready-to-print.
+argument-hint: <description | file | slug + change> [--auto] [--material pla|petg] [--qty N] [--no-quote] [--no-publish]
 ---
 
-# /print — request → reviewed model → print setup → presupuesto
+# /print — request → reviewed model → print setup → presupuesto → post
 
 You chain the stage skills; **follow their files exactly** — this skill only
 decides which ones run and when to pause. Read now:
 
 - `${CLAUDE_PLUGIN_ROOT}/reference/skill-common.md`
 - `${CLAUDE_PLUGIN_ROOT}/skills/design/SKILL.md`, `fix/SKILL.md`,
-  `improve/SKILL.md`, `slice/SKILL.md`, `quote/SKILL.md`
+  `improve/SKILL.md`, `slice/SKILL.md`, `quote/SKILL.md`, `publish/SKILL.md`
 
 ## Flags
 
@@ -21,7 +21,8 @@ decides which ones run and when to pause. Read now:
   in the final report. It does not lift the review: a model the reviewer
   still rejects after the loops is not sliced.
 - `--material`, `--qty` — passed to the stages.
-- `--no-quote` — stop after slicing.
+- `--no-quote` — no presupuesto.
+- `--no-publish` — no Creality Cloud post at the end.
 
 ## Route
 
@@ -48,11 +49,18 @@ Tell the user in one line the route and the mode.
 4. `/slice` steps 1–2.
 5. Unless `--no-quote`: if it sliced, `/quote` with its G-code and `--qty`.
    If it did not slice, skip and say `/quote` needs the slicer's numbers.
+6. Unless `--no-publish`: `/publish` steps 1–5 (photos of the final model,
+   listing, decisions, bundle). With `--auto`, a `[blocking]` decision
+   (license, origin) is not assumed: leave it pending and list it. Never
+   the `--upload` step: putting it online needs the user's browser and
+   their yes.
 
 ## Report
 
 One block: route and mode; assumed answers (`--auto`); the part folder; the
 model files (`.stl`, `.step`); verdict and measured dimensions; print setup in
 three lines (orientation, supports, key settings); time and grams; the price
-per unit (or what is missing from costs.yaml); when to start it. Nothing is
-sent to the printer.
+per unit (or what is missing from costs.yaml); when to start it; the cover
+photo, the post's title and the bundle folder, with what is pending before
+publishing and "`/publish <slug> --upload` with a browser to put it
+online". Nothing is sent to the printer and nothing is published.
