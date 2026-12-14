@@ -8,6 +8,6 @@ default_material: pla       # nombre de un archivo en materials/
 
 # /publish (Creality Cloud). Vacío = te lo pregunta.
 publish:
-  language: ""             # es | en — idioma del post (vacío: el del pedido)
+  language: "en"           # idioma del post en Creality Cloud (en: llega a más gente)
   license: ""              # p. ej. "CC BY-NC-SA 4.0" — nunca se elige por vos
   color: ""                # color del filamento en las fotos, "#RRGGBB"

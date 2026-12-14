@@ -17,8 +17,10 @@ bottom). Fields marked `*` are required.
 | field | from | notes |
 |---|---|---|
 | Model files | `files/` | STL, 3MF, STEP/STP, OBJ accepted; a Creality Print 3MF earns points. Size and count limits *(unverified)* |
-| Images | `images/` in order | up to **9**; the **first is the cover**; **1:1** recommended (our renders are 1600×1600) |
-| Name | `title.txt` | length limit *(unverified)*; keep it under ~80 characters |
+| Web cover | `upload.json` `web_cover` | **4:3** (1600×1200): the Blender cover. Accepted on an upload in December 2026 |
+| App cover | `upload.json` `app_cover` | **3:4** (1200×1600): the Blender cover for the app |
+| Images | `images/` in order | up to **9**; the **first is the cover** (the web cover when there is one); studio renders are 1:1, 1600×1600 |
+| Name | `title.txt` | length limit *(unverified)*; keep it under ~80 characters. **English** by default: the audience is worldwide |
 | Description | `description.txt` | rich text or plain *(unverified)*: paste it as is |
 | How to print | `how-to-print.txt` | present in the batch-upload tool; on the web form *(unverified)* — if there is no such field, append it to the description under a heading |
 | Category | `upload.json` `category` | one choice from the site's list; pick the closest one shown |
@@ -40,6 +42,62 @@ printed part, a detailed description, proper tags and the right category.
 Rejected: AI-generated models without real print photos, NSFW, politically
 sensitive content, models without proof of originality when claimed
 original.
+
+## The cover: a render, said to be one
+
+With Blender installed, `/publish` renders a photorealistic cover
+(`scripts/render_photo.py`, Cycles) in both cover formats and gives it a
+camera finish (`scripts/postfx.py`): PLA with layer lines, the part against
+a painted wall (a wall-mounted part) or on a wooden shelf (anything else),
+window light grazing the wall, f/3.2 depth of field. Without Blender, the
+studio render from `photos.py` is the cover.
+
+It is still a render. The listing captions it as one and never presents it
+as a photo of the printed part, and it keeps asking for real photos (see
+**Review**: Spotlight needs 2).
+
+### Blender
+
+- Use the official build (`sudo snap install blender --classic`, the
+  blender.org download, or Homebrew on macOS). The apt package of
+  Debian/Ubuntu (5.0.1 in late 2026) ships no CUDA/OptiX kernels and renders
+  on CPU only. `scripts/blender-check.sh` (also run by `setup.sh`) says
+  which one is on the PATH.
+- GPU order: OptiX, CUDA, HIP, Metal, oneAPI; else CPU, where samples are
+  capped at 256. About a minute per 1024-sample cover on an RTX 4060.
+- **Claude Code's sandbox hides `/dev/nvidia*`**, so a sandboxed Blender
+  falls back to CPU. In `~/.claude/settings.json`:
+
+  ```json
+  {
+    "sandbox": { "excludedCommands": ["blender *"] },
+    "permissions": { "allow": ["Bash(blender *)"] }
+  }
+  ```
+
+  (`permissions` at the top level, not inside `sandbox`.) The exclusion
+  matches the command's first word, so `blender` must run alone: with a pipe
+  or `&&` it stays in the sandbox.
+
+### Props
+
+A part can bring its own scene dressing: `<part>/render/props.py` with a
+function `add_props(ctx)`, called once the scene is built (the bag
+dispenser's bag rolls, a hanging bag and a hook with a strap, for example).
+`ctx` has `bpy`, `scene`, `part` (the object), `bounds` (min, max world
+`Vector`s, metres), `setting` (`wall` or `table`), `wall` and `table` (objects
+or `None`), `mm` (0.001), and two material factories: `pla("#RRGGBB")` (the
+same printed-PLA material as the part) and `matte((r, g, b), roughness)`.
+Units are metres; the wall is the plane y = 0 and the part's back touches
+it; on a table the shelf is z = 0.
+
+```python
+def add_props(ctx):
+    bpy, lo, hi = ctx.bpy, *ctx.bounds
+    bpy.ops.mesh.primitive_cylinder_add(radius=12 * ctx.mm, depth=30 * ctx.mm,
+                                        location=(hi.x + 25 * ctx.mm, lo.y + 15 * ctx.mm, lo.z + 15 * ctx.mm))
+    bpy.context.active_object.data.materials.append(ctx.matte((0.1, 0.1, 0.1), 0.6))
+```
 
 ## What the listing must respect
 
@@ -67,8 +125,10 @@ browser — read that tool's skill first) and asked to publish.
 2. Read `out/publish/creality-cloud/upload.json`. If
    `blocking_before_publishing` is not empty, stop: those are decisions for
    the user.
-3. **+** → **Upload Models**. Attach `files/`, then the images in order (the
-   cover first). If the browser tool cannot attach local files, ask the user
+3. **+** → **Upload Models**. Attach `files/`; put `web_cover` in the Web
+   cover slot and `app_cover` in the App cover slot when the form has them
+   (else the web cover first among the images); then the other images in
+   order. If the browser tool cannot attach local files, ask the user
    to drag in the `files/` and `images/` folders of the bundle and go on with
    the rest.
 4. Fill name, description, how to print, category, tags, license, source /

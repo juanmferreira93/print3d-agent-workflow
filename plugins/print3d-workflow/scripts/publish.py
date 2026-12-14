@@ -8,8 +8,10 @@ Needs publish.md to pass `check_docs.py <part> publish`. Writes, replacing
 any earlier bundle (out/ is regenerable):
 
     out/publish/creality-cloud/
-      images/NN-<name>.<ext>   the cover first, then the user's real photos
-                               (<part>/photos/), then the other renders; 9 at most
+      images/NN-<name>.<ext>   the Blender covers first (web 4:3, app 3:4) when
+                               there are any, else the studio cover; then the
+                               user's real photos (<part>/photos/); then the
+                               other renders; 9 at most
       files/                   the model files to attach (STL, 3MF, STEP)
       print-profile/           the sliced project (.gcode.3mf), when there is one:
                                it goes in "Add Print setting File", not in the form
@@ -62,17 +64,25 @@ def main() -> int:
     for sub in ("images", "files"):
         (bundle / sub).mkdir(parents=True)
 
-    renders = [part / rel for rel in check_docs.listed_paths(text, "Images")]
+    listed = [part / rel for rel in check_docs.listed_paths(text, "Images")]
+    roles = {part / rel: role for role, rel in check_docs.COVERS.items()}
+    covers = [f for f in listed if f in roles]
+    renders = [f for f in listed if f not in roles]
     real = sorted(f for f in (part / "photos").glob("*") if f.suffix.lower() in PHOTO_SUFFIXES) \
         if (part / "photos").is_dir() else []
-    ordered = renders[:1] + [f for f in real if f not in renders] + renders[1:]
+    real = [f for f in real if f not in listed]
+    head = covers or renders[:1]
+    ordered = head + real + [f for f in listed if f not in head and f not in real]
     dropped = ordered[check_docs.MAX_IMAGES:]
-    images = []
+    images, cover_files = [], {}
     for i, src in enumerate(ordered[:check_docs.MAX_IMAGES], 1):
         name = re.sub(r"^\d+-", "", src.stem)
         dst = bundle / "images" / f"{i:02d}-{name}{src.suffix.lower()}"
         shutil.copy2(src, dst)
-        images.append({"file": str(dst), "cover": i == 1, "real_photo": src in real})
+        role = roles.get(src) or ("cover" if i == 1 else "real_photo" if src in real else "render")
+        images.append({"file": str(dst), "role": role, "cover": i == 1, "real_photo": src in real})
+        if src in roles:
+            cover_files[roles[src]] = str(dst)
 
     files, profile = [], None
     for rel in check_docs.listed_paths(text, "Files"):
@@ -108,6 +118,8 @@ def main() -> int:
         "print_settings": body(text, "Print settings"),
         "license": first_line(text, "License"),
         "source": body(text, "Source"),
+        "web_cover": cover_files.get("web_cover"),   # Creality's Web cover slot, 4:3
+        "app_cover": cover_files.get("app_cover"),   # Creality's App cover slot, 3:4
         "images": images,
         "files": files,
         "print_profile": str(profile) if profile else None,

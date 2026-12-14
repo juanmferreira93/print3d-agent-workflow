@@ -27,6 +27,7 @@ parts/<slug>/
   quote.md          /quote
   publish.md        listing-writer: the Creality Cloud post (/publish)
   photos/           the user's real photos of the printed part (for the post)
+  render/props.py   optional scene dressing for the Blender cover (add_props(ctx))
   diagnosis/        /diagnose: <YYYY-MM-DD>-<n>.md per failed print
   archive/<date>/   earlier versions of reviewed documents (never deleted)
   out/              everything generated — safe to delete and rebuild:
@@ -36,6 +37,7 @@ parts/<slug>/
     renders/           *-views.png, *-section-*.png
     slice/             merged profiles, <slug>.gcode.3mf, stats.json
     publish/photos/    studio renders for the post (photos.py)
+    publish/cover/     Blender covers: web-cover / app-cover .png (16-bit) → .jpg (postfx.py)
     publish/creality-cloud/  the upload bundle (publish.py)
 ```
 
