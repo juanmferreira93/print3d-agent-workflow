@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Run a print3d script with the plugin's Python: the virtualenv setup.sh made,
+# else a python3 that already has build123d and trimesh. Exit 3 when neither.
+#   scripts/py scripts/build.py parts/soporte
+set -u
+HOME_DIR="${PRINT3D_HOME:-$HOME/.print3d-workflow}"
+VENV="${PRINT3D_VENV:-$HOME_DIR/venv}"
+if [ -x "$VENV/bin/python" ]; then
+  exec "$VENV/bin/python" "$@"
+fi
+if command -v python3 >/dev/null 2>&1 && python3 -c 'import build123d, trimesh' >/dev/null 2>&1; then
+  exec python3 "$@"
+fi
+# The document checker and the quote need only PyYAML: let them run before
+# setup.sh has (for example, when it failed for lack of network).
+case "${1:-}" in
+  */check_docs.py|*/quote.py|*/gcode_stats.py)
+    if command -v python3 >/dev/null 2>&1 && python3 -c 'import yaml' >/dev/null 2>&1; then
+      exec python3 "$@"
+    fi ;;
+esac
+echo "[print3d] no Python with build123d/trimesh: run  bash \"$(cd "$(dirname "$0")" && pwd)/setup.sh\"  once (creates $VENV)" >&2
+exit 3

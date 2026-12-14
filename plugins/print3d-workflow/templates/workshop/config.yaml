@@ -1,0 +1,3 @@
+# Taller: qué impresora y material usar cuando el pedido no dice.
+printer: ender3-v3          # nombre de un archivo en printers/
+default_material: pla       # nombre de un archivo en materials/

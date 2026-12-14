@@ -1,0 +1,28 @@
+# Holguras en mm, POR LADO salvo que diga otra cosa. Los valores de fábrica son genéricos:
+# corré /calibrate, imprimí la galga y anotá lo que te dio tu impresora.
+calibrated: false
+calibrated_on: null
+printer: ender3-v3
+material: pla
+clearance:
+  press_fit: 0.05           # entra a presión, no se sale
+  snug: 0.15                # entra a mano, sin juego
+  sliding: 0.25             # desliza / gira
+  loose: 0.40               # juego visible
+holes:
+  # Los agujeros verticales salen más chicos que el modelo. Sumá esto al diámetro.
+  vertical_hole_extra_d: 0.2
+  # Agujeros horizontales: usar forma de gota (teardrop) y este extra.
+  horizontal_hole_extra_d: 0.3
+screws:
+  # Agujero pasante para tornillo métrico: d + este extra (en diámetro).
+  clearance_extra_d: 0.4
+  # Agujero para que el tornillo rosque directo en el plástico: d × factor.
+  self_tap_factor: 0.85
+heat_set_inserts:
+  # Depende del inserto: medí el tuyo o usá la ficha del fabricante. Ejemplo para M3 corto.
+  m3: {hole_d: null, depth: null}
+min_feature:
+  wall_mm: 0.8              # 2 líneas de 0.4
+  vertical_pin_d_mm: 3.0    # pines más finos se doblan o salen deformes
+  text_emboss_mm: 0.6       # alto mínimo de texto en relieve

@@ -1,0 +1,17 @@
+# Creality Ender-3 V3 (CoreXZ). Datos del fabricante; ajustá lo que tu unidad haga distinto.
+model: Creality Ender-3 V3
+kinematics: CoreXZ
+build_volume_mm: {x: 220, y: 220, z: 250}
+margin_mm: 3                # no diseñar hasta el borde exacto de la cama
+nozzle_mm: 0.4              # boquilla de cambio rápido; si ponés otra, cambialo acá
+filament_diameter_mm: 1.75
+max_nozzle_temp_c: 300
+max_bed_temp_c: 110
+build_plate: PEI flexible (spring steel)
+extruder: direct drive
+typical_speed_mm_s: 300     # máximo anunciado 600; para calidad, bastante menos
+accuracy_mm: 0.2            # ±, dato del fabricante
+materials: [pla, petg]      # los que usás en esta impresora
+notes:
+  - Una sola boquilla/un color.
+  - Impresora abierta (sin cerramiento): ABS/ASA no recomendados.

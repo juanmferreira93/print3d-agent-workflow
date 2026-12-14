@@ -1,0 +1,13 @@
+# Installed by setup.sh into the plugin's own virtualenv (~/.print3d-workflow/venv).
+build123d>=0.9        # CAD as code: models, STEP export
+trimesh>=4.0          # meshes: load, check, repair, export
+manifold3d>=3.0       # robust mesh booleans (union, cut)
+numpy
+scipy
+networkx
+lxml                  # 3MF export
+rtree                 # ray casting for wall thickness
+matplotlib            # renders without a GPU
+fast-simplification   # decimate heavy meshes before rendering
+pyyaml
+shapely               # 2D sections and capped plane cuts (split a part for the bed)

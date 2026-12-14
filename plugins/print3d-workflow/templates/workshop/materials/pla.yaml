@@ -1,0 +1,11 @@
+# Punto de partida. El perfil de filamento de tu slicer manda; esto es para diseño y presupuesto.
+name: pla
+density_g_cm3: 1.24
+diameter_mm: 1.75
+nozzle_temp_c: [200, 220]
+bed_temp_c: [55, 65]
+fan: 100%
+softens_at_c: 55            # no para dentro de un auto al sol
+shrinkage: low
+good_for: [prototipos, piezas de interior, detalle fino, rigidez]
+avoid_for: [exterior al sol, calor, piezas que flexan o reciben golpes]

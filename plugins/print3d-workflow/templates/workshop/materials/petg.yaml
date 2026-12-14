@@ -1,0 +1,14 @@
+# Punto de partida. El perfil de filamento de tu slicer manda; esto es para diseño y presupuesto.
+name: petg
+density_g_cm3: 1.27
+diameter_mm: 1.75
+nozzle_temp_c: [230, 250]
+bed_temp_c: [70, 85]
+fan: 30-50%
+softens_at_c: 75
+shrinkage: low
+good_for: [exterior, piezas funcionales, algo de flexión, resistencia química]
+avoid_for: [puentes largos y voladizos finos (cuelga más que PLA), detalle muy fino]
+notes:
+  - Pega demasiado al PEI liso: usá pegamento en barra o la cara texturada como separador.
+  - Tiende a hacer hilos: retracción y temperatura bajas ayudan.

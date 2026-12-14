@@ -1,0 +1,24 @@
+# Lo que cuesta imprimir. Todo lo que quede en null NO se cobra y /quote lo lista como faltante.
+currency: UYU
+filament_price_per_kg:      # lo que pagás el rollo de 1 kg (Macrotec, etc.)
+  pla: null
+  petg: null
+waste_factor: 0.10          # purga, brim, impresiones fallidas
+printer_avg_watts: null     # medilo con un medidor de enchufe durante una impresión
+energy:
+  flat_rate: null           # $/kWh si no usás franjas
+  # Franjas de tu tarifa (UTE doble/triple horario). Completá horas y precio de TU contrato.
+  # avoid: true = /quote propone horarios de arranque que no la pisen.
+  bands:
+    - {name: punta, from: null, to: null, rate: null, days: weekdays, avoid: true}
+    - {name: llano, from: null, to: null, rate: null, days: all}
+    - {name: valle, from: null, to: null, rate: null, days: all}
+machine_rate_per_hour: null # desgaste: boquilla, correas, PEI, amortización de la impresora
+labor:
+  hourly_rate: null
+  setup_minutes: 10         # preparar, slicear, arrancar
+  post_minutes_per_unit: 5  # sacar soportes, limpiar
+margin: 0.30
+min_charge: null            # precio mínimo por trabajo
+iva_rate: null              # p.ej. 0.22 si facturás con IVA tasa básica
+round_to: 10
