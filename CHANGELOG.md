@@ -1,5 +1,28 @@
 # Changelog
 
+## 0.3.0 — 2026-12-14
+
+- `/publish` renders a photorealistic cover with Blender (Cycles) when it is
+  installed: `scripts/render_photo.py` (run by Blender: PLA with layer
+  lines, a roller-painted wall for wall-mounted parts or a wooden shelf,
+  grazing window light, f/3.2) in 1600×1200 (web cover, 4:3) and 1200×1600
+  (app cover, 3:4), then `scripts/postfx.py` (chromatic aberration,
+  vignetting, grain, sharpening, JPG). A preview pass checks framing and
+  orientation first; the skill looks at both covers before offering them.
+  Without Blender it falls back to the studio renders.
+- GPU: OptiX, CUDA, HIP, Metal, oneAPI, else CPU (samples capped at 256).
+  `scripts/blender-check.sh` (run by `setup.sh`) finds Blender, warns about
+  the apt build without GPU kernels and prints the sandbox settings
+  (`excludedCommands: ["blender *"]`, `Bash(blender *)`); the skill runs
+  `blender` alone in its command.
+- Per-part props: `<part>/render/props.py` with `add_props(ctx)`.
+- The listing is in English by default (`publish.language`, `--lang`); the
+  decisions before publishing stay in the user's language. Covers are
+  captioned as renders, never as photos of the print; real photos are still
+  asked for.
+- `upload.json` has `web_cover` and `app_cover`, first among the images;
+  `check_docs.py publish` requires the covers first and captioned as renders.
+
 ## 0.2.0 — 2026-12-14
 
 - `/publish <slug>`: prepares a Creality Cloud post for a finished part.

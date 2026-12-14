@@ -95,3 +95,5 @@ if [ "${1:-}" = "--full" ]; then
 fi
 "$VENV/bin/python" -c 'import build123d, trimesh, manifold3d, matplotlib; print("[print3d] python ok:", build123d.__version__, trimesh.__version__)'
 echo "[print3d] workshop: $HOME_DIR — fill in costs.yaml and export your slicer profiles into profiles/ (see profiles/README.md)"
+# Optional: Blender for /publish's photorealistic cover. Only reports.
+bash "$DIR/blender-check.sh" || true

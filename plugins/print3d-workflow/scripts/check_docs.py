@@ -136,11 +136,31 @@ def open_questions_problems(text: str, doc: str = "spec") -> list[str]:
 
 PATH_RE = re.compile(r"`?((?:out|photos)/[^\s`]+\.[A-Za-z0-9]+)`?")
 MAX_IMAGES = 9  # Creality Cloud: up to 9 images, the first is the cover
+# Blender covers (render_photo.py + postfx.py): web 4:3 and app 3:4, listed first.
+COVERS = {"web_cover": "out/publish/cover/web-cover.jpg", "app_cover": "out/publish/cover/app-cover.jpg"}
+
+
+def listed_lines(text: str, name: str) -> list[tuple[str, str]]:
+    """(path, whole line) for each list item of a section that names a file."""
+    return [(m.group(1), line) for line in (section(text, name) or "").splitlines()
+            if ITEM_RE.match(line) and (m := PATH_RE.search(line))]
 
 
 def listed_paths(text: str, name: str) -> list[str]:
-    return [m.group(1) for line in (section(text, name) or "").splitlines()
-            if ITEM_RE.match(line) and (m := PATH_RE.search(line))]
+    return [path for path, _ in listed_lines(text, name)]
+
+
+def covers_problems(part: Path, text: str) -> list[str]:
+    """Blender covers that exist go first, in order, and say they are renders."""
+    lines = listed_lines(text, "Images")
+    want = [rel for rel in COVERS.values() if (part / rel).exists()]
+    problems = []
+    if want and [path for path, _ in lines[:len(want)]] != want:
+        problems.append("publish.md: `## Images` must start with " + ", then ".join(f"`{w}`" for w in want))
+    for path, line in lines:
+        if path in COVERS.values() and not re.search(r"\brender", line.split(path, 1)[1], re.I):
+            problems.append(f"publish.md: the caption of `{path}` must say it is a render, not a photo of the print")
+    return problems
 
 
 def tags(text: str) -> list[str]:
@@ -172,7 +192,7 @@ def publish_problems(part: Path, text: str) -> list[str]:
     for rel in images + files:
         if not (part / rel).exists():
             problems.append(f"publish.md: lists `{rel}`, which does not exist")
-    return problems + open_questions_problems(text, "publish")
+    return problems + covers_problems(part, text) + open_questions_problems(text, "publish")
 
 
 # --- verdict --------------------------------------------------------------------

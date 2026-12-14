@@ -29,7 +29,7 @@ request ─► part-analyst ─► spec.md ──(blocking questions? stop)─�
 | `/quote <slug or gcode or "3h 85g">` | price from real slicer numbers, and when to start it to avoid peak hours |
 | `/diagnose <photos>` | why a print failed, ranked causes, one change at a time |
 | `/calibrate [pla\|petg]` | prints a tolerance gauge; `/calibrate record …` stores your real fits |
-| `/publish <slug>` | studio photos of the final model, the Creality Cloud listing (title, tags, description, print settings, how to print, license, source) and an upload bundle; `--upload` fills the form in your browser and stops for your OK before submitting |
+| `/publish <slug>` | a photorealistic Blender cover (web 4:3 and app 3:4, when Blender is installed), studio renders of the final model, the Creality Cloud listing in English (title, tags, description, print settings, how to print, license, source) and an upload bundle; `--upload` fills the form in your browser and stops for your OK before submitting |
 | `/print <anything>` | runs the whole chain, pausing for blocking questions and before slicing (`--auto`: no pauses), and prepares the post at the end (`--no-publish` to skip) |
 | `/status` | where each part is |
 
@@ -114,6 +114,22 @@ or run `setup.sh` once in a terminal, outside Claude Code (after that the
 plugin only reads the folder), or keep the workshop in the project with
 `{ "env": { "PRINT3D_HOME": "<project>/.print3d" } }` in the settings.
 
+**Blender (optional), for `/publish`'s photorealistic cover.** Install the
+official build (`sudo snap install blender --classic`, blender.org, or
+`brew install --cask blender`), not the Debian/Ubuntu apt package, which has
+no CUDA/OptiX kernels and renders on CPU only. `setup.sh` reports which one
+you have. Claude Code's sandbox hides the GPU from Blender, so let it out in
+`~/.claude/settings.json` (`permissions` at the top level):
+
+```json
+{
+  "sandbox": { "excludedCommands": ["blender *"] },
+  "permissions": { "allow": ["Bash(blender *)"] }
+}
+```
+
+Without Blender, the cover is the studio render.
+
 **Where parts go.** `parts/` in the project. Claude Code does not tell Bash
 commands the project folder, so a session started elsewhere would create the
 part in the current folder — `part.sh` warns when it does. Set
@@ -144,9 +160,11 @@ claude --plugin-dir ./plugins/print3d-workflow
 
 ## Status
 
-0.2.0 — adds `/publish` (Creality Cloud). The upload form's details come
-from Creality's help pages, not from the live site; the browser step follows
-what the screen shows. Earlier: 0.1.1, the fixes from its first real use. Tested with real geometry: build, check, render,
+0.3.0 — `/publish` adds a photorealistic Blender cover (web 4:3, app 3:4)
+and writes the listing in English. 0.2.0 added `/publish` (Creality Cloud):
+the upload form's details come from Creality's help pages, not from the live
+site; the browser step follows what the screen shows. 0.1.1: the fixes from
+the first real use. Tested with real geometry: build, check, render,
 repair, gauge, quote, and the hooks' manual tests. **Not yet tested against
 a real OrcaSlicer binary**: the CLI flags follow OrcaSlicer's docs, but they
 change between releases. If yours differs, `PRINT3D_SLICE_CMD` overrides the

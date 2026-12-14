@@ -36,6 +36,8 @@ in a real print project.
   in red; cross-sections with loop diameters), `repair.py`, `slice.py`
   (OrcaSlicer CLI with profile overrides), `gcode_stats.py`, `quote.py`,
   `photos.py` (studio renders for a listing: numpy z-buffer, soft shadow),
+  `render_photo.py` (run by Blender, not the venv: the photorealistic
+  cover), `postfx.py` (its camera finish), `blender-check.sh`,
   `publish.py` (Creality Cloud upload bundle + upload.json),
   `check_docs.py` (each stage's required sections), and the bash helpers
   `part.sh`, `register.sh`, `workshop.sh`, `status.sh`, `setup.sh`.

@@ -188,8 +188,54 @@ MD
   sed -i 's/^## Tags$/## Etiquetas/' "$G/publish.md"
   "$S/py" "$S/publish.py" "$G" >/dev/null 2>&1
   check "an incomplete publish.md builds no bundle" "[ $? != 0 ]"
+  sed -i 's/^## Etiquetas$/## Tags/' "$G/publish.md"
+
+  echo "postfx.py + Blender covers in publish (no Blender needed)"
+  C="$G/out/publish/cover"
+  "$S/py" "$S/postfx.py" "$G/out/publish/photos/01-cover.png" "$C/web-cover.jpg" >/dev/null 2>&1
+  "$S/py" "$S/postfx.py" "$G/out/publish/photos/01-cover.png" "$T/again.jpg" >/dev/null 2>&1
+  check "postfx: a JPG, deterministic" "[ -f '$C/web-cover.jpg' ] && cmp -s '$C/web-cover.jpg' '$T/again.jpg'"
+  "$S/py" "$S/postfx.py" "$G/out/publish/photos/02-top.png" "$C/app-cover.jpg" >/dev/null 2>&1
+  "$S/py" "$S/postfx.py" "$C/web-cover.jpg" "$G/source/x.jpg" >/dev/null 2>&1
+  check "postfx: refuses source/" "[ $? != 0 ] && [ ! -e '$G/source/x.jpg' ]"
+  "$S/py" "$S/check_docs.py" "$G" publish >"$T/cdc.log" 2>&1
+  check "covers exist but are not listed first → fails" "grep -q 'must start with' '$T/cdc.log'"
+  "$S/py" - "$G/publish.md" <<'PY'
+import sys; from pathlib import Path
+p = Path(sys.argv[1]); s = p.read_text()
+s = s.replace("## Images\n\n", "## Images\n\n1. `out/publish/cover/web-cover.jpg` — Render — on the wall\n"
+              "2. `out/publish/cover/app-cover.jpg` — foto de la pieza\n")
+p.write_text(s)
+PY
+  "$S/py" "$S/check_docs.py" "$G" publish >"$T/cdc.log" 2>&1
+  check "a cover not captioned as a render → fails" "grep -q 'app-cover.jpg.*must say it is a render' '$T/cdc.log' && ! grep -q 'web-cover.jpg.*must say' '$T/cdc.log'"
+  sed -i 's/— foto de la pieza/— render, app cover/' "$G/publish.md"
+  "$S/py" "$S/check_docs.py" "$G" publish >"$T/cdc.log" 2>&1
+  check "covers first, captioned as renders → passes" "[ $? = 0 ]"
+  bundle="$("$S/py" "$S/publish.py" "$G" 2>/dev/null)"
+  check "publish.py: covers first, then the real photo" "[ \"\$(ls '$bundle/images' | tr '\\n' ' ')\" = '01-web-cover.jpg 02-app-cover.jpg 03-impresa.png 04-cover.png 05-top.png ' ]"
+  check "… web_cover and app_cover in upload.json" "'$S/py' -c 'import json,sys; d=json.load(open(\"$bundle/upload.json\")); sys.exit(0 if d[\"web_cover\"].endswith(\"01-web-cover.jpg\") and d[\"app_cover\"].endswith(\"02-app-cover.jpg\") and d[\"images\"][0][\"role\"] == \"web_cover\" else 1)'"
 else
   echo "  skip  no plugin Python: run scripts/setup.sh once"
+fi
+
+echo "blender-check.sh"
+PATH="$T/bin" "$T/bin/bash" "$S/blender-check.sh" >/dev/null 2>&1
+check "no blender on the PATH → exit 1" "[ $? = 1 ]"
+mkdir -p "$T/bl/5.3/scripts/addons_core/cycles/lib"
+printf '#!/bin/sh\necho "Blender 5.3.1"\n' > "$T/bl/blender"; chmod +x "$T/bl/blender"
+PATH="$T/bl:$PATH" bash "$S/blender-check.sh" >"$T/bc.out" 2>"$T/bc.err"
+check "a build without GPU kernels → CPU warning" "[ $? = 0 ] && grep -q 'CPU only' '$T/bc.err' && grep -q 'excludedCommands' '$T/bc.err'"
+touch "$T/bl/5.3/scripts/addons_core/cycles/lib/kernel_sm_86.cubin.zst"
+PATH="$T/bl:$PATH" bash "$S/blender-check.sh" >"$T/bc.out" 2>/dev/null
+check "official build → GPU kernels found" "grep -q 'GPU kernels: yes' '$T/bc.out'"
+
+echo "render_photo.py (needs a real blender)"
+if command -v blender >/dev/null 2>&1 && [ -n "${G:-}" ]; then
+  blender -b -P "$S/render_photo.py" -- "$stl" "$T/cover.png" 160 120 8 --setting wall >"$T/blender.log" 2>&1
+  check "renders a cover" "[ -f '$T/cover.png' ] && grep -q 'render_photo: Blender' '$T/blender.log'"
+else
+  echo "  skip  no blender on the PATH"
 fi
 
 echo
