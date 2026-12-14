@@ -216,18 +216,23 @@ def wall_material():
 
 
 def wood_material():
-    """A light oak shelf: bands along X, distorted, satin."""
+    """An oak shelf: grain lines a few mm apart along X, distorted, satin."""
     g = Graph("Wood")
     obj = g.coords("Object")
-    wave = g.node("ShaderNodeTexWave", wave_type="BANDS", bands_direction="X")
-    wave.inputs["Scale"].default_value = 6.0
-    wave.inputs["Distortion"].default_value = 9.0
-    wave.inputs["Detail"].default_value = 3.0
-    g.link(obj, wave.inputs["Vector"])
+    stretch = g.node("ShaderNodeMapping")  # long fibres: squash Y, so grain runs along X
+    stretch.inputs["Scale"].default_value = (0.08, 1.0, 1.0)
+    g.link(obj, stretch.inputs["Vector"])
+    wave = g.node("ShaderNodeTexWave", wave_type="BANDS", bands_direction="Y")
+    wave.inputs["Scale"].default_value = 120.0  # about 5 mm from line to line
+    wave.inputs["Distortion"].default_value = 14.0
+    wave.inputs["Detail"].default_value = 5.0
+    wave.inputs["Detail Scale"].default_value = 2.5
+    g.link(stretch.outputs["Vector"], wave.inputs["Vector"])
     mix = g.node("ShaderNodeMix", data_type="RGBA")
-    g.link(wave.outputs["Fac"], mix.inputs["Factor"])
-    mix.inputs["A"].default_value = (0.46, 0.30, 0.17, 1.0)
-    mix.inputs["B"].default_value = (0.62, 0.44, 0.27, 1.0)
+    figure = g.math("MULTIPLY", wave.outputs["Fac"], g.map_range(g.noise(stretch.outputs["Vector"], 18.0, 3.0), 0.55, 1.0))
+    g.link(figure, mix.inputs["Factor"])
+    mix.inputs["A"].default_value = (0.20, 0.11, 0.05, 1.0)
+    mix.inputs["B"].default_value = (0.36, 0.22, 0.11, 1.0)
     g.link(mix.outputs["Result"], g.bsdf.inputs["Base Color"])
     g.link(g.map_range(g.noise(obj, 30.0, 2.0), 0.45, 0.6), g.bsdf.inputs["Roughness"])
     g.bump(g.noise(obj, 900.0, 1.0), 0.15, 0.0002)
@@ -244,6 +249,12 @@ def import_part(stls: list[str], up: str, back: str):
         before = set(bpy.data.objects)
         bpy.ops.wm.stl_import(filepath=os.path.abspath(path), global_scale=MM)
         objs += [o for o in bpy.data.objects if o not in before]
+    # The importer may keep the mm→m scale on the object: bake it into the mesh.
+    bpy.ops.object.select_all(action="DESELECT")
+    for o in objs:
+        o.select_set(True)
+    bpy.context.view_layer.objects.active = objs[0]
+    bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
     # Several bodies stand side by side along the model's X, as on the bed.
     x = 0.0
     for o in objs:
@@ -273,8 +284,8 @@ def import_part(stls: list[str], up: str, back: str):
     return part
 
 
-def bounds(obj):
-    pts = [obj.matrix_world @ v.co for v in obj.data.vertices]
+def bounds(*objs):
+    pts = [o.matrix_world @ v.co for o in objs for v in o.data.vertices]
     lo = Vector((min(p.x for p in pts), min(p.y for p in pts), min(p.z for p in pts)))
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     return lo, hi
@@ -355,12 +366,14 @@ def build_scene(a):
         win = Vector((center.x - 0.80, -0.16, center.z + 0.42))
     else:
         win = center + Vector((-0.80, -0.30, 0.60))
-    area_light("Window", win, center, 70.0, 0.45, 0.9, (1.0, 0.91, 0.80))
+    energy = 70.0 if a.setting == "wall" else 40.0  # less on the shelf: it bounces warm light back
+    area_light("Window", win, center, energy, 0.45, 0.9, (1.0, 0.91, 0.80))
     area_light("Fill", center + Vector((0.9, -0.9, 0.25)), center, 8.0, 1.0, 1.0, (0.84, 0.9, 1.0))
     return scene, part, (lo, hi), wall, table
 
 
-def camera(scene, a, lo, hi):
+def camera(scene, a, lo, hi, part_box):
+    """Frames lo..hi (the part and its props); focuses on the part's front."""
     center = (lo + hi) / 2
     data = bpy.data.cameras.new("Camera")
     data.sensor_fit = "VERTICAL"
@@ -378,7 +391,8 @@ def camera(scene, a, lo, hi):
     cam.location = center + direction * dist
     cam.rotation_euler = (center - cam.location).to_track_quat("-Z", "Y").to_euler()
     data.clip_start, data.clip_end = 0.001, 100.0
-    front = Vector((center.x, lo.y, center.z))  # focus on the front face
+    plo, phi = part_box
+    front = Vector(((plo.x + phi.x) / 2, plo.y, (plo.z + phi.z) / 2))  # focus on the part's front face
     data.dof.use_dof = True
     data.dof.focus_distance = (front - cam.location).length
     data.dof.aperture_fstop = 3.2
@@ -443,9 +457,10 @@ def render_settings(scene, a, device: str) -> int:
     return samples
 
 
-def run_props(a, scene, part, box, wall, table) -> None:
+def run_props(a, scene, part, box, wall, table) -> list:
+    """Runs the part's props script; returns the objects it added."""
     if not a.props:
-        return
+        return []
     if not os.path.exists(a.props):
         die(f"--props {a.props} does not exist")
     ctx = SimpleNamespace(bpy=bpy, scene=scene, part=part, bounds=box, setting=a.setting, wall=wall, table=table,
@@ -456,8 +471,12 @@ def run_props(a, scene, part, box, wall, table) -> None:
         exec(compile(fh.read(), a.props, "exec"), namespace)  # noqa: S102 — the part's own props script
     if "add_props" not in namespace:
         die(f"{a.props} defines no add_props(ctx)")
+    before = set(bpy.data.objects)
     namespace["add_props"](ctx)
-    print(f"[print3d] render_photo: props from {a.props}")
+    bpy.context.view_layer.update()
+    added = [o for o in bpy.data.objects if o not in before and o.type == "MESH"]
+    print(f"[print3d] render_photo: props from {a.props} ({len(added)} objects)")
+    return added
 
 
 def render_quietly(log_path: str) -> None:
@@ -479,8 +498,8 @@ def main() -> None:
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene, part, box, wall, table = build_scene(a)
-    camera(scene, a, *box)
-    run_props(a, scene, part, box, wall, table)
+    props = run_props(a, scene, part, box, wall, table)
+    camera(scene, a, *bounds(part, *props), box)  # frame the part and its props
     device = pick_device(scene)
     samples = render_settings(scene, a, device)
     print(f"[print3d] render_photo: Blender {bpy.app.version_string}, {device}, {samples} samples, "

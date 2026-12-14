@@ -44,11 +44,12 @@ def chromatic_aberration(img: np.ndarray) -> np.ndarray:
     h, w = img.shape[:2]
     cx, cy = w / 2, h / 2
     out = img.copy()
+    pad = 8  # edge pixels repeated, so a shrunk channel has no empty border
     for ch, scale in ((0, 1 + CA), (2, 1 - CA)):
-        band = Image.fromarray(img[..., ch].astype(np.float32), mode="F")
+        band = Image.fromarray(np.pad(img[..., ch], pad, mode="edge").astype(np.float32), mode="F")
         inv = 1 / scale  # output pixel → input pixel
-        band = band.transform((w, h), Image.AFFINE, (inv, 0, cx - cx * inv, 0, inv, cy - cy * inv),
-                              resample=Image.BICUBIC)
+        band = band.transform((w, h), Image.AFFINE,
+                              (inv, 0, cx - cx * inv + pad, 0, inv, cy - cy * inv + pad), resample=Image.BICUBIC)
         out[..., ch] = np.asarray(band)
     return out
 
