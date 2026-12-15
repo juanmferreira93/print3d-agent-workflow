@@ -2,7 +2,23 @@
 # Run a print3d script with the plugin's Python: the virtualenv setup.sh made,
 # else a python3 that already has build123d and trimesh. Exit 3 when neither.
 #   scripts/py scripts/build.py parts/soporte
+#
+# Memory: each run may use at most PRINT3D_MAX_MEM_GB (default 12; 0 = no
+# limit), so a runaway mesh script fails with MemoryError instead of making the
+# kernel kill the whole desktop session. It limits address space, as a soft
+# limit; macOS does not support it and runs without one. slice.py is exempt:
+# it only launches the slicer, a GUI program that reserves far more than it uses.
 set -u
+MAX_GB="${PRINT3D_MAX_MEM_GB:-12}"
+case "$MAX_GB" in
+  ''|*[!0-9]*)
+    echo "[print3d] PRINT3D_MAX_MEM_GB='$MAX_GB' is not a whole number of GB: using 12" >&2
+    MAX_GB=12 ;;
+esac
+case "${1:-}" in
+  */slice.py|slice.py) ;;
+  *) [ "$MAX_GB" -eq 0 ] || ulimit -Sv $((10#$MAX_GB * 1024 * 1024)) 2>/dev/null || true ;;
+esac
 HOME_DIR="${PRINT3D_HOME:-$HOME/.print3d-workflow}"
 VENV="${PRINT3D_VENV:-$HOME_DIR/venv}"
 if [ -x "$VENV/bin/python" ]; then

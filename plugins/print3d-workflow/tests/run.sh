@@ -44,6 +44,23 @@ check "… and the install commands" "grep -q 'mise install python@3.12' '$T/set
 PRINT3D_PYTHON="$T/fake/python3" bash "$S/setup.sh" --which-python >/dev/null 2>&1
 check "PRINT3D_PYTHON out of range → refused" "[ $? = 1 ]"
 
+echo "py (memory limit)"
+if [ -x "$PRINT3D_VENV/bin/python" ] && [ "$(uname)" = Linux ]; then
+  lim='import resource; print(resource.getrlimit(resource.RLIMIT_AS)[0])'
+  printf '%s\n' "$lim" > "$T/slice.py"
+  free="$("$PRINT3D_VENV/bin/python" -c "$lim")"
+  gb() { echo $(($1 * 1024 * 1024 * 1024)); }
+  check "default → 12 GB" "[ \"\$(env -u PRINT3D_MAX_MEM_GB '$S/py' -c '$lim')\" = $(gb 12) ]"
+  check "PRINT3D_MAX_MEM_GB=3 → 3 GB" "[ \"\$(PRINT3D_MAX_MEM_GB=3 '$S/py' -c '$lim')\" = $(gb 3) ]"
+  check "0 → no limit" "[ \"\$(PRINT3D_MAX_MEM_GB=0 '$S/py' -c '$lim')\" = '$free' ]"
+  check "not a number → 12 GB, with a warning" "[ \"\$(PRINT3D_MAX_MEM_GB=12GB '$S/py' -c '$lim' 2>'$T/mem.err')\" = $(gb 12) ] && grep -q PRINT3D_MAX_MEM_GB '$T/mem.err'"
+  check "slice.py is exempt" "[ \"\$(PRINT3D_MAX_MEM_GB=3 '$S/py' '$T/slice.py')\" = '$free' ]"
+  PRINT3D_MAX_MEM_GB=2 "$S/py" -c 'bytearray(3 * 1024**3)' >/dev/null 2>"$T/mem.err"
+  check "asking for more → MemoryError" "grep -q MemoryError '$T/mem.err'"
+else
+  echo "  skip  needs Linux and the plugin Python"
+fi
+
 echo "workshop.sh"
 ws="$(PRINT3D_HOME="$T/ws" bash "$S/workshop.sh" 2>/dev/null)"
 check "seeds the workshop" "[ '$ws' = '$T/ws' ] && [ -f '$T/ws/config.yaml' ]"

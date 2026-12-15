@@ -117,3 +117,9 @@ build123d instead.
 `out/renders/<slug>-views.png`; overhangs >45° are red. For a hole or slot,
 `scripts/py scripts/render.py out/<slug>.stl --section z=<h>` prints every
 loop's size and equivalent diameter — that is how a dimension is verified.
+
+A check you write yourself also runs through `scripts/py`, which caps its
+memory (`PRINT3D_MAX_MEM_GB`, 12 GB by default). `MemoryError` there means the
+script asks for too much at once, not that the limit is wrong: query
+`mesh.contains`, rays and proximity in batches of about 500 points, crop big
+meshes to the area of interest, and prefer manifold booleans.

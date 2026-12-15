@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.1 — 2026-12-15
+
+- `scripts/py` caps the memory of every Python script at 12 GB
+  (`PRINT3D_MAX_MEM_GB`, `0` = no limit; Linux only). A mesh check an agent
+  wrote reached 25 GB and the kernel killed the desktop app with it; now the
+  script fails alone with `MemoryError`. `slice.py` is exempt, because it
+  launches the slicer. `model-contract.md` says how to write such checks.
+
 ## 0.3.0 — 2026-12-14
 
 - `/publish` renders a photorealistic cover with Blender (Cycles) when it is

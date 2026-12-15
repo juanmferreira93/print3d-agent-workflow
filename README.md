@@ -136,6 +136,11 @@ part in the current folder — `part.sh` warns when it does. Set
 `PRINT3D_PARTS_DIR`, or `parts_dir:` in `~/.print3d-workflow/config.yaml`
 to keep every part in one place.
 
+**Memory limit (Linux).** Every Python script the plugin runs may use at most
+12 GB, so a heavy mesh check fails on its own instead of taking down the
+desktop. Change it with `{ "env": { "PRINT3D_MAX_MEM_GB": "8" } }` in the
+settings; `0` removes it. It does not apply to OrcaSlicer or Blender.
+
 Then, in `~/.print3d-workflow/`:
 
 1. `costs.yaml`: filament price per kg, printer watts (measure them with a
@@ -160,8 +165,9 @@ claude --plugin-dir ./plugins/print3d-workflow
 
 ## Status
 
-0.3.0 — `/publish` adds a photorealistic Blender cover (web 4:3, app 3:4)
-and writes the listing in English. 0.2.0 added `/publish` (Creality Cloud):
+0.3.1 — Python scripts run with a memory limit. 0.3.0: `/publish` adds a
+photorealistic Blender cover (web 4:3, app 3:4) and writes the listing in
+English. 0.2.0 added `/publish` (Creality Cloud):
 the upload form's details come from Creality's help pages, not from the live
 site; the browser step follows what the screen shows. 0.1.1: the fixes from
 the first real use. Tested with real geometry: build, check, render,
