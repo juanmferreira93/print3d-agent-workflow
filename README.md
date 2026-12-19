@@ -59,7 +59,10 @@ spots, Sonnet for the procedural stages.
   Fusion 360**. Existing STLs are edited with mesh booleans (manifold3d).
 - **Checked by code, not by eye.** `check.py` verifies that the mesh is
   closed, that it fits the bed and sits on it, and the spec's dimensions. It
-  also finds overhang regions and estimates wall thickness by ray casting.
+  also finds overhang regions, estimates wall thickness by ray casting and
+  cuts the part layer by layer, as the slicer does. That catches walls
+  thinner than two lines (a curved wall that tapers) and pieces that start
+  in mid-air. Function and printability come before looks.
   `render.py` draws six views with overhangs in red, plus cross-sections
   that measure every hole. The agents *look* at those PNGs.
 - **Hooks.** `validate-model` builds the part on every edit of `model.py`.
@@ -165,7 +168,9 @@ claude --plugin-dir ./plugins/print3d-workflow
 
 ## Status
 
-0.3.1 — Python scripts run with a memory limit. 0.3.0: `/publish` adds a
+0.4.0 — function and printability before looks; `check.py` finds thin
+and mid-air stretches layer by layer (curved walls), and curved CAD parts
+export watertight. 0.3.1: Python scripts run with a memory limit. 0.3.0: `/publish` adds a
 photorealistic Blender cover (web 4:3, app 3:4) and writes the listing in
 English. 0.2.0 added `/publish` (Creality Cloud):
 the upload form's details come from Creality's help pages, not from the live

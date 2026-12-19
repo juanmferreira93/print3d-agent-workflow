@@ -32,6 +32,12 @@ and the workshop folder are in your prompt. Read:
    check.json: none / tree on build plate only / everywhere; brim or not.
 3. **Process**: layer height, walls, top/bottom layers, infill density and
    pattern, speeds only when quality needs it. Strength from walls first.
+   For curved walls (check.json `layers`, the renders): enough wall loops
+   to fill their whole thickness with perimeters, a slower outer wall on
+   tight curves, the seam on a corner or at the back rather than across a
+   smooth curve, and the variable-width wall generator if the base preset
+   has the key. Function and printing before surface finish: never trade
+   walls or adhesion for a smoother curve.
 4. **Filament**: only what differs from the base filament preset for this part.
 5. Write `<part>/print-setup.json` — `{"process": {...}, "filament": {...}}`,
    OrcaSlicer key names, only keys you checked exist in the base presets — and

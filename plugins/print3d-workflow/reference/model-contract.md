@@ -80,6 +80,20 @@ with BuildPart() as bp:
     with Locations((0, 0, 10)):
         add(teardrop(3.2 / 2 + 0.15, 40), mode=Mode.SUBTRACT)   # newer build123d: insert(...)
 
+# Curved wall of constant thickness: offset ONE profile line, never draw the
+# inner curve on its own (two separate splines or non-concentric arcs thin the
+# wall on one side). Start and end the curve vertical, so the wall stands on a
+# flat ring and ends in a flat rim (a leaning end has no bed contact and
+# overhangs). Revolved here; extrude the sketch for a straight curved wall.
+with BuildPart() as bp:
+    with BuildSketch(Plane.XZ):
+        with BuildLine():
+            outer = Spline((30, 0), (38, 50), (30, 100), tangents=((0, 1), (0, 1)))  # lean ≤ 45°
+            offset(outer, amount=1.6, side=Side.LEFT)   # inwards; wall ≥ min_wall_mm, from PARAMS
+        make_face()
+    revolve(axis=Axis.Z)
+# or shell a solid: offset(amount=-wall, openings=...) as in the box above
+
 # Embossed / engraved text on the top face
 with BuildSketch(Plane.XY.offset(top_z)):
     Text("JM", font_size=8)
@@ -117,6 +131,12 @@ build123d instead.
 `out/renders/<slug>-views.png`; overhangs >45° are red. For a hole or slot,
 `scripts/py scripts/render.py out/<slug>.stl --section z=<h>` prints every
 loop's size and equivalent diameter — that is how a dimension is verified.
+
+The full build also cuts the part layer by layer (`layers` in
+`out/check.json`): `thin-line` and `thin-layer-wall` give the height and
+position of every wall stretch narrower than one line or than `min_wall_mm`,
+`island` every piece that starts in mid-air. They are ERRORs for walls taller
+than 2 mm; a section at the height they give shows the thin spot.
 
 A check you write yourself also runs through `scripts/py`, which caps its
 memory (`PRINT3D_MAX_MEM_GB`, 12 GB by default). `MemoryError` there means the

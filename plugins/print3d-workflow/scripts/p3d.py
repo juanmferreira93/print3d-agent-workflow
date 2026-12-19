@@ -105,6 +105,20 @@ def spec_checks(part: Path) -> dict:
     return yaml.safe_load(m.group(1)) or {}
 
 
+def layer_height(part: Path | None, default: float = 0.2) -> float:
+    """The layer height the part will print at: print-setup.json's
+    `process.layer_height` when the print-engineer has set one, else `default`."""
+    if part is not None:
+        setup = part / "print-setup.json"
+        try:
+            value = json.loads(setup.read_text(encoding="utf-8")).get("process", {}).get("layer_height")
+            if value:
+                return float(value)
+        except (OSError, ValueError, AttributeError, TypeError):
+            pass
+    return default
+
+
 # --- meshes --------------------------------------------------------------------
 
 def load_mesh(path: Path):
@@ -126,15 +140,25 @@ def load_mesh(path: Path):
 
 
 def shape_to_mesh(shape, tolerance: float = 0.01, angular: float = 0.1):
-    """Tessellate a build123d shape into a trimesh.Trimesh (mm)."""
+    """Tessellate a build123d shape into a closed trimesh.Trimesh (mm).
+
+    OpenCascade meshes each face on its own; at singular points of curved
+    faces (a sphere's poles, the corner where three fillets meet, a cone's
+    tip) it leaves zero-length edges and slivers that open the mesh by a few
+    microns. Weld vertices at 1e-5 mm, drop the degenerate triangles and
+    close any pinhole left, so curved parts export watertight."""
     import numpy as np  # noqa: PLC0415
     import trimesh  # noqa: PLC0415
 
     verts, tris = shape.tessellate(tolerance, angular)
     v = np.array([[p.X, p.Y, p.Z] for p in verts], dtype=float)
     f = np.array(tris, dtype=np.int64)
-    mesh = trimesh.Trimesh(vertices=v, faces=f, process=True)
-    mesh.merge_vertices()
+    mesh = trimesh.Trimesh(vertices=v, faces=f, process=False)
+    mesh.merge_vertices(digits_vertex=5)
+    mesh.update_faces(mesh.nondegenerate_faces(height=1e-9))
+    mesh.remove_unreferenced_vertices()
+    if not mesh.is_watertight:
+        trimesh.repair.fill_holes(mesh)
     return mesh
 
 

@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0 — 2026-12-19
+
+- Function and printability come before looks: `design-rules.md` opens with
+  the order (works, prints, then looks) and a new **Curved walls** section
+  (constant thickness by offsetting one surface, no knife edges, lean ≤ 45°,
+  no curve starting in mid-air, chamfer instead of fillet on the bed, tall
+  thin walls tied with ribs). The analyst, modeller, reviewer and print
+  engineer follow it; for the reviewer, a printability risk kept for looks
+  is at least major.
+- `check.py` cuts the part layer by layer, as the slicer does. It reports
+  wall stretches narrower than one line (`thin-line`) or than `min_wall_mm`
+  (`thin-layer-wall`). Both are ERRORs when the stretch is taller than 2 mm;
+  shorter ones (text, a chamfer's lip) are one WARN, `thin-detail`. It also
+  reports pieces that start in mid-air (`island`, an ERROR when the spec
+  allows no overhang), each with its height and position. The layer height
+  comes from `print-setup.json`, 0.2 mm otherwise. Overhang regions now give
+  their steepest angle. A rounded or undercut edge on the bed is a WARN,
+  `bed-edge-overhang`. A 45° chamfer is no longer counted as an overhang.
+- CAD meshes are closed at the singular points of curved faces: a sphere's
+  poles, corners where three fillets meet, a cone's tip. Before, such parts
+  exported a non-watertight STL.
+- `model-contract.md`: a constant-thickness curved wall pattern.
+  `diagnosis-guide.md`: symptoms of curved walls and the check that finds them.
+
 ## 0.3.1 — 2026-12-15
 
 - `scripts/py` caps the memory of every Python script at 12 GB

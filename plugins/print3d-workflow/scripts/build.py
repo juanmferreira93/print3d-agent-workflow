@@ -15,7 +15,8 @@ Writes, under <part-dir>/out/:
     renders/                          with --render
 
 Exit status: 0 clean, 1 a check found an ERROR, 2 model.py failed to build.
---quick skips the wall-thickness ray cast (the PostToolUse hook uses it).
+--quick skips the wall-thickness ray cast and the layer-by-layer check (the
+PostToolUse hook uses it).
 """
 from __future__ import annotations
 
@@ -115,7 +116,8 @@ def main() -> int:
         body_checks.update((checks.get("parts") or {}).get(name, {}))
         if len(meshes) > 1 and not (checks.get("parts") or {}).get(name):
             body_checks.pop("bbox", None)  # a top-level bbox describes a single body
-        res = check.analyze(mesh, printer, body_checks, thickness=not a.quick, built=True)
+        res = check.analyze(mesh, printer, body_checks, thickness=not a.quick, built=True,
+                            layer=p3d.layer_height(part))
         res["file"] = str(out / f"{stem}.stl")
         report["bodies"][name or slug] = res
         s = res["size_mm"]

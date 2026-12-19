@@ -32,7 +32,7 @@ in a real print project.
   the plugin's virtualenv (`~/.print3d-workflow/venv`, made by `setup.sh`):
   `build.py` (model.py → STL/3MF/STEP + checks + renders), `check.py`
   (watertight, bodies, bed fit, bed contact, overhang regions, wall thickness
-  by ray casting, spec `## Checks`), `render.py` (six-view PNG with overhangs
+  by ray casting, thin walls and islands layer by layer, spec `## Checks`), `render.py` (six-view PNG with overhangs
   in red; cross-sections with loop diameters), `repair.py`, `slice.py`
   (OrcaSlicer CLI with profile overrides), `gcode_stats.py`, `quote.py`,
   `photos.py` (studio renders for a listing: numpy z-buffer, soft shadow),

@@ -50,7 +50,12 @@ these sections:
    table in design-rules.md.
 6. `## Printer constraints` — bed size against the part, suggested print
    orientation and why (strength, flat face, accuracy), whether it must be
-   split, overhangs it will have, minimum features.
+   split, overhangs it will have, minimum features. Name every curved or
+   decorative feature the request asks for (rounded walls, organic shapes,
+   fillets, thin elegant walls, text) and what it costs in printability
+   (design-rules.md, "Curved walls"); when it conflicts with function or
+   printing, say which printable form you expect instead — function and
+   printability come first ("Priorities").
 7. `## Open questions` — numbered. For each: what is missing, why it changes
    the model, your suggested default, and at the very end of the question
    the marker `[blocking]` or `[non-blocking]` — exactly that, in English and
@@ -64,7 +69,7 @@ these sections:
    bodies: 1                 # required: separate solids in the output
    bbox: {x: 120, y: 40, z: 15}   # overall size, only the axes the spec fixes
    tolerance: 0.1            # mm, model vs spec (not print accuracy)
-   min_wall_mm: 1.2          # optional, default 2 × nozzle
+   min_wall_mm: 1.2          # optional, default 2 × nozzle; ≥ 3 lines for curved walls that carry load
    max_overhang_mm2: 0       # optional, when it must print without supports
    parts:                    # optional, per body for multi-body parts
      lid: {bbox: {x: 80, y: 60}}
@@ -77,6 +82,12 @@ these sections:
 ## Rules
 
 - Do not model, sketch geometry or write code. Name requirements, not shapes.
+- The part must work and print before it looks good. An aesthetic wish
+  stays in the spec only in a form that prints; if the request insists on
+  one that does not (a 0.5 mm curved wall, a ball floating on a stem), make
+  it an open question with the printable default.
+- Lower `min_wall_mm` below 2 lines only when the request needs it (a vase,
+  a flexure) and say why; never to make a pretty shape pass.
 - Be concrete: "fits a Ø25.4 mm tube, sliding" is a dimension; "fits the
   tube" is an open question.
 - When `tolerances.yaml` has `calibrated: false` and the part has a fit,
