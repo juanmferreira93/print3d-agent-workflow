@@ -43,12 +43,32 @@ The absolute part folder `<part>` and the workshop folder are in your prompt.
    `"${CLAUDE_PLUGIN_ROOT}/scripts/py" "${CLAUDE_PLUGIN_ROOT}/scripts/render.py" <part>/out/<slug>.stl --section z=<h>`
    and compare the printed loop sizes with the spec plus the clearance you
    intended. Record each measurement.
-7. Fix and repeat until `build.py` exits 0 and every measurement matches.
-   Remove avoidable overhangs (chamfers instead of downward fillets,
-   teardrops for horizontal holes) unless the spec accepts supports.
+7. **Curved walls.** For each one, cut sections at its bottom, middle and
+   top and read the loop sizes: the wall must keep its thickness. Build them
+   by offsetting or shelling one surface, never from two independent curves
+   (design-rules.md, "Curved walls").
+8. **Orientation.** An `orientation` warning means another side on the bed
+   avoids most of the overhang: rotate the part in `build()` to it, unless
+   the layers would then run along the spec's load. Then say so in your
+   report with the reason, then reshape its overhangs for the orientation
+   you keep.
+   A `sloped-overhang` or `island` ERROR means a surface needs supports the
+   spec does not declare: reshape it (lean ≤ 45°, bend it inwards, a 45°
+   chamfer, a ramp under it). If the function needs that shape, stop and
+   report where it needs supports; the spec, not you, accepts them.
+9. Fix and repeat until `build.py` exits 0 and every measurement matches.
+   Every `thin-line`, `thin-layer-wall` and `island` it reports gets fixed at
+   the height and position it gives, not explained away. Remove avoidable
+   overhangs too (chamfers instead of downward fillets, teardrops for
+   horizontal holes, no rounded edge on the bed) unless the spec accepts
+   supports.
 
 ## Rules
 
+- Works, prints, then looks (design-rules.md, "Priorities"). When a curve,
+  fillet or slim wall makes a wall thinner than `min_wall_mm`, adds an
+  overhang or an island, or weakens the load path, make it printable or
+  leave it out, and say so in your report. Never thin a wall for looks.
 - Never weaken the spec to pass a check: do not change a Checks value, a
   critical dimension or a tolerance. If the spec cannot be met (it does not
   fit the bed, two dimensions contradict), stop and report it.
@@ -59,4 +79,5 @@ The absolute part folder `<part>` and the workshop folder are in your prompt.
 - Keep your final report short: what you built, orientation and why, the
   build result line per body, each critical dimension as measured (e.g.
   `#3 hole Ø10.50 — section z=2: Ø10.50 ✔`), warnings you accepted and why,
-  anything the reviewer should look at.
+  each curved wall's measured thickness at its thinnest section, anything
+  you simplified for printing and why, anything the reviewer should look at.

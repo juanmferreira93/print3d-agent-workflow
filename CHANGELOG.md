@@ -1,5 +1,46 @@
 # Changelog
 
+## 0.4.0 — 2026-12-19
+
+- Function and printability come before looks: `design-rules.md` opens with
+  the order (works, prints, then looks) and a new **Curved walls** section
+  (constant thickness by offsetting one surface, no knife edges, lean ≤ 45°,
+  no curve starting in mid-air, chamfer instead of fillet on the bed, tall
+  thin walls tied with ribs). The analyst, modeller, reviewer and print
+  engineer follow it; for the reviewer, a printability risk kept for looks
+  is at least major.
+- `check.py` cuts the part layer by layer, as the slicer does. It reports
+  wall stretches narrower than one line (`thin-line`) or than `min_wall_mm`
+  (`thin-layer-wall`). Both are ERRORs when the stretch is taller than 2 mm;
+  shorter ones (text, a chamfer's lip) are one WARN, `thin-detail`. It also
+  reports pieces that start in mid-air (`island`, an ERROR when the spec
+  allows no overhang), each with its height and position. The layer height
+  comes from `print-setup.json`, 0.2 mm otherwise. Overhang regions now give
+  their steepest angle. A rounded or undercut edge on the bed is a WARN,
+  `bed-edge-overhang`. A 45° chamfer is no longer counted as an overhang.
+- `check.py` compares the six sides a part can lie on (`orientations` in
+  `check.json`). It warns (`orientation`) when another side avoids most of
+  the overhang, e.g. a bracket that bends forward printed standing, whose
+  bend came out dragged and scarred by supports. The modeller reorients
+  unless the layers would then run along the load. The reviewer makes an
+  unanswered one a major finding, and the print engineer recommends
+  `/improve` before adding supports.
+- Supports are allowed, but they must be declared. A sloped or curved
+  underside leaning past 50° and climbing more than 3 mm
+  (`sloped-overhang`), or a piece that starts in mid-air (`island`), is an
+  ERROR unless the spec's Checks say `supports: true` and its Printer
+  constraints say where. With `supports: true` they are WARNs, and an INFO
+  lists the places. `check.json` lists them in `supports_needed`.
+  `print-setup.md` opens `## Supports and adhesion` with `supports: none` or
+  `supports: yes` and where they go, and `check_docs.py` refuses `none`
+  when check.json needs them. Every skill's report says "no supports" or
+  where they go.
+- CAD meshes are closed at the singular points of curved faces: a sphere's
+  poles, corners where three fillets meet, a cone's tip. Before, such parts
+  exported a non-watertight STL.
+- `model-contract.md`: a constant-thickness curved wall pattern.
+  `diagnosis-guide.md`: symptoms of curved walls and the check that finds them.
+
 ## 0.3.1 — 2026-12-15
 
 - `scripts/py` caps the memory of every Python script at 12 GB

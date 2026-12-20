@@ -172,6 +172,45 @@ class Blocking(unittest.TestCase):
         self.assertEqual(run(SPEC_NONE_OUTSIDE, "spec.md", "blocking")[0], 2)
 
 
+def setup_doc(supports_block: str) -> str:
+    out = "<!-- print3d: stage=setup status=draft updated=2026-12-20 -->\n# Setup\n\n"
+    for name in ["Orientation", "Supports and adhesion", "Process", "Filament", "Risks"]:
+        out += f"## {name}\n\n{supports_block if name == 'Supports and adhesion' else 'Texto.'}\n\n"
+    return out
+
+
+NEEDS = '{"bodies": {"pieza": {"supports_needed": [{"kind": "sloped-overhang", "z_min": 49.3, "z_max": 62.9, "center": [29.3, 0.0]}]}}}'
+
+
+class Setup(unittest.TestCase):
+    def run_setup(self, text, check_json=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            part = Path(tmp) / "pieza"
+            (part / "out").mkdir(parents=True)
+            (part / "print-setup.md").write_text(text, encoding="utf-8")
+            if check_json:
+                (part / "out" / "check.json").write_text(check_json, encoding="utf-8")
+            r = subprocess.run([sys.executable, str(CHECK), str(part), "setup"], capture_output=True, text=True)
+            return r.returncode, r.stdout
+
+    def test_none_passes(self):
+        self.assertEqual(self.run_setup(setup_doc("supports: none\n\nSin soportes: todo apoya.")), (0, ""))
+
+    def test_marker_missing_fails(self):
+        code, out = self.run_setup(setup_doc("Sin soportes."))
+        self.assertEqual(code, 1)
+        self.assertIn("supports: none", out)
+
+    def test_none_but_needed_fails(self):
+        code, out = self.run_setup(setup_doc("supports: none"), NEEDS)
+        self.assertEqual(code, 1)
+        self.assertIn("z=49.3–62.9", out)
+
+    def test_yes_where_needed_passes(self):
+        doc = setup_doc("supports: yes\n\n- Árbol bajo la curva frontal, z=49–63 mm: deja marcas.")
+        self.assertEqual(self.run_setup(doc, NEEDS), (0, ""))
+
+
 class Review(unittest.TestCase):
     def verdict(self, text):
         code, out, _ = run(text, "review.md", "verdict")

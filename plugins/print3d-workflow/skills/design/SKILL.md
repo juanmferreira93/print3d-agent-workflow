@@ -68,7 +68,9 @@ measurement) stops the loop: ask.
 ## 5. Report
 
 Follow skill-common §6. Include the verdict, the measured critical
-dimensions (from review.md **Checked**), the exported files
+dimensions (from review.md **Checked**), whether it needs supports — "no
+supports", or each place from `supports_needed` in `out/check.json` (height,
+position) as the spec declared them — the exported files
 (`out/<slug>.stl`, `.3mf`, `.step` — "the .step opens in Fusion 360"), and
 the next step: "`/slice <slug>` to set up the print, `/improve <slug> …`
 to change it, or `/publish <slug>` for the Creality Cloud post." Do not

@@ -33,10 +33,23 @@ check each earlier finding first.
 4. **Printability**: overhang regions (are they bridges, chamfer-able,
    support-able?), walls under 2 lines, pins under 3 mm, elephant's-foot
    chamfer on tight bottom fits, bed contact, fits the bed with margin.
-5. **Function**: look at the renders as the user will hold the part. Is
+   Read `layers` in `out/check.json`: every thin stretch and island it lists
+   is a finding unless the spec explains it.
+5. **Curved walls**, one by one (design-rules.md, "Curved walls"): cut
+   sections at several heights through each and measure its thinnest point
+   — is the thickness constant, ≥ `min_wall_mm`? Does it lean past 45°, end
+   in a knife edge, start in mid-air, round off on the bed, stand tall and
+   thin with nothing tying it? If `check.py` warns `orientation`, a side
+   without the overhang exists: unless the modeller gave a load-direction
+   reason that holds, that is a **major** finding (fix: reorient in
+   `build()`, or reshape the overhangs for this orientation).
+   Supports: list where `supports_needed` in check.json says the part needs
+   them. Each must be declared in the spec (`supports: true`, and where);
+   one that is not is a **major** finding.
+6. **Function**: look at the renders as the user will hold the part. Is
    anything on the wrong side, missing, mirrored, impossible to assemble
    (a screw head that cannot reach its counterbore, a clip that cannot flex)?
-6. **Model quality**: every spec number in `PARAMS` with its source; no
+7. **Model quality**: every spec number in `PARAMS` with its source; no
    magic numbers; changing a main parameter still builds (try one:
    `build.py <part> --set <param>=<value> --quick`, then rebuild with
    defaults).
@@ -58,6 +71,10 @@ Write `<part>/review.md` (header `stage=review`, status `approved` or
   render shows); and the concrete fix. `none` if none.
 
 The verdict is `changes-requested` if there is any blocker or major finding.
+Function and printability outrank looks (design-rules.md, "Priorities"): a
+wall under `min_wall_mm`, an island or an unsupported curve that is there for
+appearance is at least **major**, whatever the renders look like; looks alone
+are at most **minor**.
 
 ## Rules
 

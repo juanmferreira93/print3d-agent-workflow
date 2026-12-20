@@ -139,6 +139,66 @@ if "$S/py" -c 'import build123d, trimesh, matplotlib' 2>/dev/null; then
   "$S/py" "$S/render.py" "$T/loose.stl" >/dev/null 2>&1
   check "a file outside a part needs --out" "[ $? != 0 ] && [ ! -e '$T/renders' ]"
 
+  echo "check.py: curved walls, layer by layer"
+  C="$(bash "$S/part.sh" curves)"
+  cat > "$C/model.py" <<'PY'
+"""Test shapes for the layer pass."""
+import math
+
+from build123d import *
+
+PARAMS = dict(shape="ring", wall=1.6, lean=60)
+
+
+def build(p):
+    up = (Align.CENTER, Align.CENTER, Align.MIN)
+    if p["shape"] == "ring":          # curved wall, concentric
+        return Cylinder(15, 25, align=up) - Cylinder(15 - p["wall"], 25, align=up)
+    if p["shape"] == "eccentric":     # inner circle off-centre: 0.5 mm on one side
+        return Cylinder(20, 25, align=up) - Pos(1.5, 0, 0) * Cylinder(18, 25, align=up)
+    if p["shape"] == "rounded":       # every edge filleted: three fillets meet at each corner
+        return fillet(Box(30, 20, 15, align=up).edges(), 3)
+    if p["shape"] == "ball":          # a ball hanging from an arm: its bottom starts in mid-air
+        return (Box(10, 10, 30, align=up) + Pos(12, 0, 26) * Box(24, 6, 4, align=up)
+                + Pos(20, 0, 22) * Sphere(6))
+    if p["shape"] == "bent":          # a bar standing on its end that bends forward at `lean`°
+        run = 15 * math.tan(math.radians(p["lean"]))
+        with BuildPart() as b:
+            with BuildSketch(Plane.XZ):
+                Polygon((0, 0), (20, 0), (20, 45), (20 + run, 60), (20 + run, 110), (run, 110), (run, 72),
+                        (0, 72 - 15), align=None)
+            extrude(amount=20, both=True)
+        return b.part
+    box = Box(40, 30, 15, align=up)
+    if p["shape"] == "bed-fillet":
+        return fillet(box.edges().group_by(Axis.Z)[0], 4)
+    return chamfer(box.edges().group_by(Axis.Z)[0], 0.6)
+PY
+  cb() { "$S/py" "$S/build.py" "$C" --set "shape=$1" >"$T/cb-$1.log" 2>&1; echo $?; }
+  check "concentric curved wall 1.6 mm → clean" "[ \"\$(cb ring)\" = 0 ] && ! grep -q 'thin-' '$T/cb-ring.log'"
+  check "eccentric curved wall → ERROR thin-layer-wall with its height" "[ \"\$(cb eccentric)\" = 1 ] && grep -q 'ERROR thin-layer-wall: wall about 0.5.* at z=0.1–24.9' '$T/cb-eccentric.log'"
+  check "… measured in check.json" "'$S/py' -c 'import json,sys; t=json.load(open(\"$C/out/check.json\"))[\"bodies\"][\"curves\"][\"layers\"][\"thin\"]; sys.exit(not (t and t[0][\"width_mm\"] < 0.7))'"
+  "$S/py" "$S/build.py" "$C" --set shape=ring --set wall=0.3 >"$T/cb-line.log" 2>&1
+  check "a 0.3 mm curved wall → ERROR thin-line" "grep -q 'ERROR thin-line' '$T/cb-line.log'"
+  check "every edge rounded → watertight STL" "[ \"\$(cb rounded)\" = 0 ] && ! grep -q not-watertight '$T/cb-rounded.log'"
+  check "a ball hanging in mid-air, no supports declared → ERROR island" "[ \"\$(cb ball)\" = 1 ] && grep -q 'ERROR island: a piece starts in mid-air at z=16' '$T/cb-ball.log'"
+  check "fillet on the bed edge → bed-edge-overhang" "cb bed-fillet >/dev/null; grep -q bed-edge-overhang '$T/cb-bed-fillet.log'"
+  check "45° chamfer on the bed edge → no overhang" "[ \"\$(cb chamfer)\" = 0 ] && ! grep -q overhang '$T/cb-chamfer.log'"
+  check "a bar that bends forward 60° standing up → ERROR sloped-overhang (needs undeclared supports)" "[ \"\$(cb bent)\" = 1 ] && grep -q 'ERROR sloped-overhang: a sloped or curved underside leaning out up to 60°.*does not declare' '$T/cb-bent.log'"
+  check "… and a side that avoids it" "grep -q 'WARN  orientation: with its [-+]Y side on the bed it would have 0 mm² of overhang' '$T/cb-bent.log'"
+  "$S/py" "$S/build.py" "$C" --set shape=bent --set lean=45 >"$T/cb-bent45.log" 2>&1
+  check "the same bend at 45° → prints, no error" "[ \$? = 0 ] && ! grep -q 'sloped-overhang' '$T/cb-bent45.log'"
+  check "a ring has no better side" "cb ring >/dev/null; ! grep -q orientation '$T/cb-ring.log'"
+  printf '<!-- print3d: stage=spec status=approved -->\n## Checks\n```yaml\nbodies: 1\nmin_wall_mm: 0.4\nmax_overhang_mm2: 0\n```\n' > "$C/spec.md"
+  check "spec min_wall_mm 0.4 accepts the thin wall" "[ \"\$(cb eccentric)\" = 0 ]"
+  check "spec max_overhang_mm2 0 → the island is an ERROR" "cb ball >/dev/null; grep -q 'ERROR island' '$T/cb-ball.log'"
+  sed -i.bak 's/max_overhang_mm2: 0/supports: true/' "$C/spec.md"
+  check "spec declares supports → WARN, and where they go" "[ \"\$(cb bent)\" = 0 ] && grep -q 'WARN  sloped-overhang' '$T/cb-bent.log' && grep -q 'INFO  supports: supports needed at' '$T/cb-bent.log'"
+  check "… listed in check.json" "grep -q '\"kind\": \"sloped-overhang\"' '$C/out/check.json'"
+  printf '{"process": {"layer_height": 0.28}}\n' > "$C/print-setup.json"
+  cb ring >/dev/null
+  check "layer height from print-setup.json" "grep -q '\"step_mm\": 0.28' '$C/out/check.json'"
+
   echo "photos.py + publish.py (Creality Cloud bundle)"
   "$S/py" "$S/photos.py" "$G" --size 400 --views cover,top >"$T/photos.log" 2>&1
   check "photos: cover first, square" "[ \"\$('$S/py' -c 'from PIL import Image; print(Image.open(\"$G/out/publish/photos/01-cover.png\").size)')\" = '(400, 400)' ] && [ -f '$G/out/publish/photos/02-top.png' ]"

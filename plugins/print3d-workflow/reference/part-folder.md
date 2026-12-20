@@ -77,6 +77,7 @@ looks for each one **only inside its own section**:
 | | `none` (alone, when there are no questions) | |
 | `review.md` `## Verdict` | first line `verdict: approved` | |
 | | first line `verdict: changes-requested` | any blocker or major finding |
+| `print-setup.md` `## Supports and adhesion` | first line `supports: none` or `supports: yes` | with yes, the lines after it say where; `check_docs.py` refuses `none` when `out/check.json` lists `supports_needed` |
 | `publish.md` `## Before publishing` | `[blocking]` / `[non-blocking]` / `none` | as Open questions: a blocking item (license, origin) stops the upload |
 
 ```markdown

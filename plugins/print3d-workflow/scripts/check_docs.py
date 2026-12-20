@@ -22,7 +22,9 @@ document the same way:
 Documents are written in the user's language; what this script reads is
 fixed and language-independent (reference/part-folder.md, "Markers"):
 `[blocking]` / `[non-blocking]` at the end of each open question (or `none`),
-and `verdict: approved` / `verdict: changes-requested` in `## Verdict`. Each
+`verdict: approved` / `verdict: changes-requested` in `## Verdict`, and
+`supports: none` / `supports: yes` in print-setup.md's `## Supports and
+adhesion` (checked against out/check.json's `supports_needed`). Each
 marker is looked for only inside its own section. Older documents that say
 blocking / non-blocking / bloqueante / no bloqueante, approved / aprobado,
 changes requested / se piden cambios / cambios solicitados are still read.
@@ -203,6 +205,30 @@ WORD_CHANGES = re.compile(r"changes[- ]requested|se piden cambios|cambios (solic
 WORD_APPROVED = re.compile(r"\bapproved\b|\baprobad[oa]\b", re.I)
 
 
+SUPPORTS_RE = re.compile(r"^\W*supports:\s*(none|yes)\b", re.I | re.M)
+
+
+def supports_problems(part: Path, text: str) -> list[str]:
+    """`## Supports and adhesion` says `supports: none` or `supports: yes`, and
+    does not say none where check.json lists surfaces that need them."""
+    m = SUPPORTS_RE.search(section(text, "Supports and adhesion") or "")
+    if not m:
+        return ["print-setup.md: `## Supports and adhesion` has no line `supports: none` or `supports: yes`"]
+    report = part / "out" / "check.json"
+    needed = []
+    if report.exists():
+        try:
+            for body in json.loads(report.read_text(encoding="utf-8")).get("bodies", {}).values():
+                needed += body.get("supports_needed", [])
+        except (ValueError, AttributeError):
+            pass
+    if needed and m.group(1).lower() == "none":
+        where = "; ".join(f"z={n['z_min']}–{n['z_max']} near x={n['center'][0]}, y={n['center'][1]}" for n in needed[:3])
+        return [f"print-setup.md says `supports: none`, but out/check.json lists {len(needed)} place(s) that need "
+                f"them ({where}): say `supports: yes` and where they go"]
+    return []
+
+
 def verdict(text: str) -> str | None:
     """`approved`, `changes-requested`, or None, from `## Verdict` only."""
     body = section(text, "Verdict")
@@ -315,6 +341,7 @@ def main() -> int:
                 if m and m.group(2) in ("approved", "changes-requested") and m.group(2) != v:
                     problems.append(f"review.md: the header says status={m.group(2)} but `## Verdict` says {v}")
         if stage == "setup" and not problems:
+            problems += supports_problems(part, (part / "print-setup.md").read_text(encoding="utf-8"))
             js = part / "print-setup.json"
             if js.exists():
                 try:

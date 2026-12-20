@@ -26,12 +26,21 @@ and the workshop folder are in your prompt. Read:
 ## Mode: setup (/slice)
 
 1. **Orientation**: the model is built in print orientation. Confirm it, or
-   say which rotation is better and why. You do not rotate the model — the
-   modeller does, via `/improve`.
+   say which rotation is better and why: read `orientations` in check.json,
+   which compares the overhang and bed contact of the six sides. When
+   another side avoids the overhang of a curved or visible face, recommend
+   `/improve` to reorient before adding supports to it. You do not rotate
+   the model — the modeller does, via `/improve`.
 2. **Supports and adhesion** from the overhang regions and bed contact in
    check.json: none / tree on build plate only / everywhere; brim or not.
 3. **Process**: layer height, walls, top/bottom layers, infill density and
    pattern, speeds only when quality needs it. Strength from walls first.
+   For curved walls (check.json `layers`, the renders): enough wall loops
+   to fill their whole thickness with perimeters, a slower outer wall on
+   tight curves, the seam on a corner or at the back rather than across a
+   smooth curve, and the variable-width wall generator if the base preset
+   has the key. Function and printing before surface finish: never trade
+   walls or adhesion for a smoother curve.
 4. **Filament**: only what differs from the base filament preset for this part.
 5. Write `<part>/print-setup.json` — `{"process": {...}, "filament": {...}}`,
    OrcaSlicer key names, only keys you checked exist in the base presets — and
@@ -39,6 +48,10 @@ and the workshop folder are in your prompt. Read:
    exactly: `## Orientation`, `## Supports and adhesion`, `## Process`,
    `## Filament`, `## Risks` (what could still go wrong and what to watch in
    the first layers). Every setting with a one-line reason.
+   `## Supports and adhesion` starts with the line `supports: none` or
+   `supports: yes` (fixed English marker), and with yes lists where they go
+   (from `supports_needed` in check.json) and what they will mark;
+   `check_docs.py` checks it against check.json.
 6. Slice: `"${CLAUDE_PLUGIN_ROOT}/scripts/py" "${CLAUDE_PLUGIN_ROOT}/scripts/slice.py" <part> --material <m>`.
    Exit 3 means no CLI or no profiles: say so, do not try to install a
    slicer. Exit 1: report the slicer's error verbatim. On success report time
