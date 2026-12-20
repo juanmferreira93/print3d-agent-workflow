@@ -58,7 +58,9 @@ these sections:
    fillets, thin elegant walls, text) and what it costs in printability
    (design-rules.md, "Curved walls"); when it conflicts with function or
    printing, say which printable form you expect instead — function and
-   printability come first ("Priorities").
+   printability come first ("Priorities"). Say whether it needs supports
+   and **where** (which surface, which height), or that it needs none; only
+   then set `supports: true` in Checks. Supports are allowed, never silent.
 7. `## Open questions` — numbered. For each: what is missing, why it changes
    the model, your suggested default, and at the very end of the question
    the marker `[blocking]` or `[non-blocking]` — exactly that, in English and
@@ -73,6 +75,7 @@ these sections:
    bbox: {x: 120, y: 40, z: 15}   # overall size, only the axes the spec fixes
    tolerance: 0.1            # mm, model vs spec (not print accuracy)
    min_wall_mm: 1.2          # optional, default 2 × nozzle; ≥ 3 lines for curved walls that carry load
+   supports: false           # true only if the part is meant to print with supports
    max_overhang_mm2: 0       # optional, when it must print without supports
    parts:                    # optional, per body for multi-body parts
      lid: {bbox: {x: 80, y: 60}}

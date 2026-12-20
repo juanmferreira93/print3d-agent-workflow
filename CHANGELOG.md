@@ -25,6 +25,16 @@
   unless the layers would then run along the load. The reviewer makes an
   unanswered one a major finding, and the print engineer recommends
   `/improve` before adding supports.
+- Supports are allowed, but they must be declared. A sloped or curved
+  underside leaning past 50° and climbing more than 3 mm
+  (`sloped-overhang`), or a piece that starts in mid-air (`island`), is an
+  ERROR unless the spec's Checks say `supports: true` and its Printer
+  constraints say where. With `supports: true` they are WARNs, and an INFO
+  lists the places. `check.json` lists them in `supports_needed`.
+  `print-setup.md` opens `## Supports and adhesion` with `supports: none` or
+  `supports: yes` and where they go, and `check_docs.py` refuses `none`
+  when check.json needs them. Every skill's report says "no supports" or
+  where they go.
 - CAD meshes are closed at the singular points of curved faces: a sphere's
   poles, corners where three fillets meet, a cone's tip. Before, such parts
   exported a non-watertight STL.

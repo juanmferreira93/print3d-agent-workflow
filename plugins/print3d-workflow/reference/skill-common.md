@@ -95,7 +95,9 @@ header to `status=approved`. `blocking` must then exit 0.
 ## 6. Reporting
 
 End with: what was produced (files as absolute paths, the views PNG first),
-the check line per body, open warnings, and the next command. Show the views
+the check line per body, whether it needs supports — "no supports", or each
+place in `supports_needed` (`out/check.json`: height and position), never
+left implied — open warnings, and the next command. Show the views
 PNG to the user if your interface can display images (Read it to look at it
 yourself before describing it). Keep it short.
 

@@ -42,7 +42,10 @@ check each earlier finding first.
    thin with nothing tying it? If `check.py` warns `orientation`, a side
    without the overhang exists: unless the modeller gave a load-direction
    reason that holds, that is a **major** finding (fix: reorient in
-   `build()`).
+   `build()`, or reshape the overhangs for this orientation).
+   Supports: list where `supports_needed` in check.json says the part needs
+   them. Each must be declared in the spec (`supports: true`, and where);
+   one that is not is a **major** finding.
 6. **Function**: look at the renders as the user will hold the part. Is
    anything on the wrong side, missing, mirrored, impossible to assemble
    (a screw head that cannot reach its counterbore, a clip that cannot flex)?

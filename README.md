@@ -170,7 +170,8 @@ claude --plugin-dir ./plugins/print3d-workflow
 
 0.4.0 — function and printability before looks; `check.py` finds thin
 and mid-air stretches layer by layer (curved walls), says when another side
-on the bed avoids the overhangs, and curved CAD parts export watertight. 0.3.1: Python scripts run with a memory limit. 0.3.0: `/publish` adds a
+on the bed avoids the overhangs, refuses supports the spec does not
+declare, and curved CAD parts export watertight. 0.3.1: Python scripts run with a memory limit. 0.3.0: `/publish` adds a
 photorealistic Blender cover (web 4:3, app 3:4) and writes the listing in
 English. 0.2.0 added `/publish` (Creality Cloud):
 the upload form's details come from Creality's help pages, not from the live

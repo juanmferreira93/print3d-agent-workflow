@@ -27,6 +27,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import p3d  # noqa: E402
 
 OVERHANG_DEG = 45.0  # from vertical; the usual FDM limit without supports
+SLOPED_DEG = 50.0  # a sloped underside steeper than this …
+SLOPED_RISE_MM = 3.0  # … climbing more than this is a design flaw, not a detail
 STRUCTURAL_MM = 2.0  # a thin stretch taller than this is a wall, not a detail (text, a ridge)
 
 
@@ -119,11 +121,14 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
             flat = bool((normals[g, 2] < -0.99).all())
             regions.append({"area_mm2": round(a, 1), "z_mm": round(z, 2), "horizontal": flat,
                             "z_min_mm": round(float(mesh.vertices[mesh.faces[g]][:, :, 2].min()), 2),
+                            "z_max_mm": round(float(mesh.vertices[mesh.faces[g]][:, :, 2].max()), 2),
                             # steepest face, degrees from vertical (90 = flat ceiling)
                             "max_deg": round(math.degrees(math.asin(min(1.0, float(-normals[g, 2].min())))), 1),
                             "center": [round(float(c), 1) for c in centroids[g].mean(axis=0)]})
         regions.sort(key=lambda r: -r["area_mm2"])
     max_over = checks.get("max_overhang_mm2")
+    declared = checks.get("supports") is True  # the spec says this part prints with supports
+    needs: list[dict] = []  # every surface that needs them, for print-setup.md and the user
     if regions:
         level = "ERROR" if (max_over is not None and over_area > float(max_over)) else "WARN"
         flat = sum(r["area_mm2"] for r in regions if r["horizontal"])
@@ -134,6 +139,24 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
                " (they start almost flat: chamfer them or support them)" if curved else "")
             + (f"; spec allows {max_over}" if max_over is not None else "")
             + " — supports, chamfers or reorientation")
+        # A sloped or curved underside that climbs for millimetres needs supports: without
+        # them its strands droop and drag. Hole roofs, small fillets and the 45° start of a
+        # teardrop climb less. Supports are allowed only when the spec declares them.
+        sloped = [r for r in regions if not r["horizontal"] and r["max_deg"] >= SLOPED_DEG
+                  and r["z_max_mm"] - r["z_min_mm"] >= SLOPED_RISE_MM]
+        for r in sloped:
+            needs.append({"kind": "sloped-overhang", "z_min": r["z_min_mm"], "z_max": r["z_max_mm"],
+                          "center": r["center"][:2], "area_mm2": r["area_mm2"], "max_deg": r["max_deg"]})
+        for r in sloped[:5]:
+            msg = (f"a sloped or curved underside leaning out up to {r['max_deg']:.0f}° from vertical, "
+                   f"z={r['z_min_mm']:.1f}–{r['z_max_mm']:.1f} mm near x={r['center'][0]}, y={r['center'][1]} "
+                   f"({r['area_mm2']:.0f} mm²)")
+            if declared:
+                add("WARN", "sloped-overhang", msg + ": it prints on supports (declared in the spec), which mark it")
+            else:
+                add("ERROR", "sloped-overhang", msg + ": in this orientation it needs supports, and the spec does "
+                    "not declare any. Reshape it (lean it 45° at most, bend it inwards, end it in a 45° chamfer) "
+                    "or declare them in the spec (`supports: true` in Checks, and where)")
         at_bed = [r for r in regions if not r["horizontal"] and r["z_min_mm"] - lo[2] < 0.5]
         if at_bed:
             r = at_bed[0]
@@ -153,8 +176,8 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
             add("WARN", "orientation",
                 f"with its {b['side']} side on the bed it would have {b['overhang_mm2']:.0f} mm² of overhang instead "
                 f"of {here['overhang_mm2']:.0f} mm² ({b['bed_contact_mm2']:.0f} mm² on the bed): curves and slopes "
-                "that overhang standing up become walls lying down, with no supports to scar them. Reorient it "
-                "(rotate in build()) unless the layers would then run along the load — say which in the spec")
+                "that overhang standing up become walls lying down. Use it unless other faces, accuracy or the "
+                "load need this one; then reshape the overhangs for this orientation instead")
 
     # --- wall thickness (ray cast inwards from a sample of faces) -------------------
     thick = {}
@@ -199,10 +222,20 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
                 f"{spots}{' …' if len(details) > 3 else ''} — fine for text or a cosmetic edge, "
                 "thicken it if it carries load or must look crisp")
         for r in layers.get("islands", []):
-            add("ERROR" if max_over is not None and float(max_over) == 0 else "WARN", "island",
-                f"a piece starts in mid-air at z={r['z_min']:.1f} mm near x={r['center'][0]}, y={r['center'][1]} "
-                "(nothing under it in the layer below) — it needs a support, a 45° ramp from below, "
-                "or another orientation")
+            needs.append({"kind": "island", "z_min": r["z_min"], "z_max": r["z_min"], "center": r["center"],
+                          "area_mm2": r["area_mm2"]})
+            msg = (f"a piece starts in mid-air at z={r['z_min']:.1f} mm near x={r['center'][0]}, "
+                   f"y={r['center'][1]} (nothing under it in the layer below)")
+            if declared:
+                add("WARN", "island", msg + ": it prints on a support (declared in the spec)")
+            else:
+                add("ERROR", "island", msg + ": it needs a support the spec does not declare — add a 45° ramp "
+                    "from below, change the orientation, or declare supports in the spec (`supports: true`, "
+                    "and where)")
+    if needs and declared:
+        add("INFO", "supports", f"supports needed at {len(needs)} place(s): " + "; ".join(
+            f"z={n['z_min']:.1f}–{n['z_max']:.1f} near x={n['center'][0]}, y={n['center'][1]}" for n in needs[:4])
+            + (" …" if len(needs) > 4 else "") + " — say so in print-setup.md and to the user")
 
     # --- spec dimensions ----------------------------------------------------------
     tol = float(checks.get("tolerance", 0.1))
@@ -229,6 +262,7 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
         "overhang_mm2": round(over_area, 1),
         "overhang_regions": regions[:10],
         "orientations": options,
+        "supports_needed": needs,
         "thickness": thick,
         "layers": layers,
         "printer": printer.get("name"),

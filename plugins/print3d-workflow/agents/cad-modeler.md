@@ -50,7 +50,12 @@ The absolute part folder `<part>` and the workshop folder are in your prompt.
 8. **Orientation.** An `orientation` warning means another side on the bed
    avoids most of the overhang: rotate the part in `build()` to it, unless
    the layers would then run along the spec's load. Then say so in your
-   report with the reason; never answer it with supports.
+   report with the reason, then reshape its overhangs for the orientation
+   you keep.
+   A `sloped-overhang` or `island` ERROR means a surface needs supports the
+   spec does not declare: reshape it (lean ≤ 45°, bend it inwards, a 45°
+   chamfer, a ramp under it). If the function needs that shape, stop and
+   report where it needs supports; the spec, not you, accepts them.
 9. Fix and repeat until `build.py` exits 0 and every measurement matches.
    Every `thin-line`, `thin-layer-wall` and `island` it reports gets fixed at
    the height and position it gives, not explained away. Remove avoidable

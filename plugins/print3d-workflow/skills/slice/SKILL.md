@@ -33,8 +33,10 @@ Then `check_docs.py <part> setup`; re-spawn once on lines.
 
 ## 3. Report
 
-From `print-setup.md` and `out/slice/stats.json`: orientation, supports,
-the settings changed and why (one line each), risks, and — when it sliced —
+From `print-setup.md` and `out/slice/stats.json`: orientation; supports,
+always stated, never implied: "no supports", or "supports at …" with each
+place from `## Supports and adhesion` and what it will mark; the settings
+changed and why (one line each), risks, and — when it sliced —
 print time, grams and the file `out/slice/<slug>.gcode.3mf` ("open it in
 Creality Print/Orca to check, then send it to the printer").
 

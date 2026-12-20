@@ -48,6 +48,10 @@ and the workshop folder are in your prompt. Read:
    exactly: `## Orientation`, `## Supports and adhesion`, `## Process`,
    `## Filament`, `## Risks` (what could still go wrong and what to watch in
    the first layers). Every setting with a one-line reason.
+   `## Supports and adhesion` starts with the line `supports: none` or
+   `supports: yes` (fixed English marker), and with yes lists where they go
+   (from `supports_needed` in check.json) and what they will mark;
+   `check_docs.py` checks it against check.json.
 6. Slice: `"${CLAUDE_PLUGIN_ROOT}/scripts/py" "${CLAUDE_PLUGIN_ROOT}/scripts/slice.py" <part> --material <m>`.
    Exit 3 means no CLI or no profiles: say so, do not try to install a
    slicer. Exit 1: report the slicer's error verbatim. On success report time

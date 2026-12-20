@@ -33,10 +33,13 @@ Decide the print orientation before modelling — it decides everything else.
   when their axis is vertical.
 - **Surface**: the top surface and the bed side look best; supports scar
   whatever they touch. Put cosmetic faces up or on the bed.
-- **No supports where another side would do.** Before accepting supports,
-  compare the sides (`orientations` in `check.json`). Supports are for
-  overhangs that every orientation has, not for a curve that lying down
-  would print as a wall.
+- **Supports: allowed, never silent.** A part may need supports, but then
+  the spec says so (`supports: true` in its Checks, and where in Printer
+  constraints), `print-setup.md` says where, and the user is told before
+  printing. Before accepting them, try a shape that needs none for this
+  orientation, and compare the sides (`orientations` in `check.json`).
+  `check.py` lists every surface that needs them (`supports_needed`); an
+  undeclared one is an ERROR.
 - **Bed size**: Ender-3 V3 is 220 × 220 × 250 mm; leave the profile's margin.
   Too big → split with alignment pins/dovetails, or reorient diagonally.
 
