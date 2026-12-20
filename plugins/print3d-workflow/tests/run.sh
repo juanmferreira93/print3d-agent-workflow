@@ -159,6 +159,13 @@ def build(p):
     if p["shape"] == "ball":          # a ball hanging from an arm: its bottom starts in mid-air
         return (Box(10, 10, 30, align=up) + Pos(12, 0, 26) * Box(24, 6, 4, align=up)
                 + Pos(20, 0, 22) * Sphere(6))
+    if p["shape"] == "bent":          # a bar standing on its end that bends forward at 60°
+        with BuildPart() as b:
+            with BuildSketch(Plane.XZ):
+                Polygon((0, 0), (20, 0), (20, 45), (45, 60), (45, 110), (25, 110), (25, 72), (0, 57),
+                        align=None)
+            extrude(amount=20, both=True)
+        return b.part
     box = Box(40, 30, 15, align=up)
     if p["shape"] == "bed-fillet":
         return fillet(box.edges().group_by(Axis.Z)[0], 4)
@@ -174,6 +181,8 @@ PY
   check "a ball hanging in mid-air → island" "[ \"\$(cb ball)\" = 0 ] && grep -q 'WARN  island: a piece starts in mid-air at z=16' '$T/cb-ball.log'"
   check "fillet on the bed edge → bed-edge-overhang" "cb bed-fillet >/dev/null; grep -q bed-edge-overhang '$T/cb-bed-fillet.log'"
   check "45° chamfer on the bed edge → no overhang" "[ \"\$(cb chamfer)\" = 0 ] && ! grep -q overhang '$T/cb-chamfer.log'"
+  check "a bar that bends forward standing up → lay it on its side" "cb bent >/dev/null; grep -q 'WARN  orientation: with its [-+]Y side on the bed it would have 0 mm² of overhang' '$T/cb-bent.log'"
+  check "a ring has no better side" "cb ring >/dev/null; ! grep -q orientation '$T/cb-ring.log'"
   printf '<!-- print3d: stage=spec status=approved -->\n## Checks\n```yaml\nbodies: 1\nmin_wall_mm: 0.4\nmax_overhang_mm2: 0\n```\n' > "$C/spec.md"
   check "spec min_wall_mm 0.4 accepts the thin wall" "[ \"\$(cb eccentric)\" = 0 ]"
   check "spec max_overhang_mm2 0 → the island is an ERROR" "cb ball >/dev/null; grep -q 'ERROR island' '$T/cb-ball.log'"

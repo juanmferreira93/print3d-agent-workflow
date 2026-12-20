@@ -33,6 +33,10 @@ Decide the print orientation before modelling — it decides everything else.
   when their axis is vertical.
 - **Surface**: the top surface and the bed side look best; supports scar
   whatever they touch. Put cosmetic faces up or on the bed.
+- **No supports where another side would do.** Before accepting supports,
+  compare the sides (`orientations` in `check.json`). Supports are for
+  overhangs that every orientation has, not for a curve that lying down
+  would print as a wall.
 - **Bed size**: Ender-3 V3 is 220 × 220 × 250 mm; leave the profile's margin.
   Too big → split with alignment pins/dovetails, or reorient diagonally.
 
@@ -67,6 +71,13 @@ Curves fail where their thickness, their angle or their start is not what it
 looks like in the render. `check.py` cuts the part layer by layer, as the
 slicer does, and reports each of these with its height and position.
 
+- **Lay the curve on the bed.** A part whose profile curves in one plane
+  (a bent bracket, an S-shaped arm, a hook) prints best with that plane on
+  the bed: its curves become vertical walls, smooth and without supports.
+  Printed standing, the same bend is an overhang that droops or rests on
+  supports that scar it. `check.py` compares the six sides and warns
+  (`orientation`) when another one avoids most of the overhang; choose it
+  unless the layers would then run along the load.
 - **Constant thickness.** Make a curved wall by offsetting or shelling one
   surface (`offset`, `shell`, a profile offset with `offset(line, amount=…)`)
   — never by drawing the outer and the inner curve separately: two splines or

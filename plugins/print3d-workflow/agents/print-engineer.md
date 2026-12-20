@@ -26,8 +26,11 @@ and the workshop folder are in your prompt. Read:
 ## Mode: setup (/slice)
 
 1. **Orientation**: the model is built in print orientation. Confirm it, or
-   say which rotation is better and why. You do not rotate the model — the
-   modeller does, via `/improve`.
+   say which rotation is better and why: read `orientations` in check.json,
+   which compares the overhang and bed contact of the six sides. When
+   another side avoids the overhang of a curved or visible face, recommend
+   `/improve` to reorient before adding supports to it. You do not rotate
+   the model — the modeller does, via `/improve`.
 2. **Supports and adhesion** from the overhang regions and bed contact in
    check.json: none / tree on build plate only / everywhere; brim or not.
 3. **Process**: layer height, walls, top/bottom layers, infill density and

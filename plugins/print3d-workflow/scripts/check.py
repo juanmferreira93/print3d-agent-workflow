@@ -142,6 +142,20 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
                 f"x={r['center'][0]}, y={r['center'][1]}): the first layers have nothing under their edge and curl "
                 "up — use a 45° chamfer or a flat foot")
 
+    # --- orientation: would another side on the bed avoid the overhangs? -------------
+    options = orientations(mesh, limit, float(vol.get("z", 1e9)))
+    here = options[0]
+    if over_area >= 50:
+        better = [o for o in options[1:] if o["bed_contact_mm2"] >= 50 and o["fits_height"]
+                  and o["overhang_mm2"] <= 0.25 * over_area]
+        if better:
+            b = min(better, key=lambda o: (o["overhang_mm2"], -o["bed_contact_mm2"]))
+            add("WARN", "orientation",
+                f"with its {b['side']} side on the bed it would have {b['overhang_mm2']:.0f} mm² of overhang instead "
+                f"of {here['overhang_mm2']:.0f} mm² ({b['bed_contact_mm2']:.0f} mm² on the bed): curves and slopes "
+                "that overhang standing up become walls lying down, with no supports to scar them. Reorient it "
+                "(rotate in build()) unless the layers would then run along the load — say which in the spec")
+
     # --- wall thickness (ray cast inwards from a sample of faces) -------------------
     thick = {}
     if thickness and watertight:
@@ -214,10 +228,32 @@ def analyze(mesh, printer: dict, checks: dict | None = None, *, thickness: bool 
         "bed_contact_mm2": round(bed_area, 1),
         "overhang_mm2": round(over_area, 1),
         "overhang_regions": regions[:10],
+        "orientations": options,
         "thickness": thick,
         "layers": layers,
         "printer": printer.get("name"),
     }
+
+
+def orientations(mesh, limit: float, max_height: float) -> list[dict]:
+    """The six ways to lay the part on a side of its bounding box, the current
+    one (its -Z side down) first: overhang area, bed contact and height of each.
+    Laying side `d` on the bed maps a point p to z' = -p·d."""
+    normals, areas, centers = mesh.face_normals, mesh.area_faces, mesh.triangles_center
+    out = []
+    for side, d in (("-Z", (0, 0, -1)), ("+Z", (0, 0, 1)), ("-X", (-1, 0, 0)),
+                    ("+X", (1, 0, 0)), ("-Y", (0, -1, 0)), ("+Y", (0, 1, 0))):
+        d = np.array(d, float)
+        nz = -(normals @ d)
+        z = -(centers @ d)
+        zv = -(mesh.vertices @ d)
+        bed = (z - zv.min() < 0.05) & (nz < -0.99)
+        over = (nz < limit) & ~bed
+        out.append({"side": side, "overhang_mm2": round(float(areas[over].sum()), 1),
+                    "bed_contact_mm2": round(float(areas[bed].sum()), 1),
+                    "height_mm": round(float(zv.max() - zv.min()), 2),
+                    "fits_height": bool(zv.max() - zv.min() <= max_height)})
+    return out
 
 
 def layer_check(mesh, nozzle: float, min_wall: float, layer: float = 0.2, max_slices: int = 400) -> dict:

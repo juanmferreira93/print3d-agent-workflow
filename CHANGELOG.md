@@ -18,6 +18,13 @@
   comes from `print-setup.json`, 0.2 mm otherwise. Overhang regions now give
   their steepest angle. A rounded or undercut edge on the bed is a WARN,
   `bed-edge-overhang`. A 45° chamfer is no longer counted as an overhang.
+- `check.py` compares the six sides a part can lie on (`orientations` in
+  `check.json`). It warns (`orientation`) when another side avoids most of
+  the overhang, e.g. a bracket that bends forward printed standing, whose
+  bend came out dragged and scarred by supports. The modeller reorients
+  unless the layers would then run along the load. The reviewer makes an
+  unanswered one a major finding, and the print engineer recommends
+  `/improve` before adding supports.
 - CAD meshes are closed at the singular points of curved faces: a sphere's
   poles, corners where three fillets meet, a cone's tip. Before, such parts
   exported a non-watertight STL.

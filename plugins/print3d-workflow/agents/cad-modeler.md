@@ -47,7 +47,11 @@ The absolute part folder `<part>` and the workshop folder are in your prompt.
    top and read the loop sizes: the wall must keep its thickness. Build them
    by offsetting or shelling one surface, never from two independent curves
    (design-rules.md, "Curved walls").
-8. Fix and repeat until `build.py` exits 0 and every measurement matches.
+8. **Orientation.** An `orientation` warning means another side on the bed
+   avoids most of the overhang: rotate the part in `build()` to it, unless
+   the layers would then run along the spec's load. Then say so in your
+   report with the reason; never answer it with supports.
+9. Fix and repeat until `build.py` exits 0 and every measurement matches.
    Every `thin-line`, `thin-layer-wall` and `island` it reports gets fixed at
    the height and position it gives, not explained away. Remove avoidable
    overhangs too (chamfers instead of downward fillets, teardrops for

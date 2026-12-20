@@ -39,7 +39,10 @@ check each earlier finding first.
    sections at several heights through each and measure its thinnest point
    — is the thickness constant, ≥ `min_wall_mm`? Does it lean past 45°, end
    in a knife edge, start in mid-air, round off on the bed, stand tall and
-   thin with nothing tying it?
+   thin with nothing tying it? If `check.py` warns `orientation`, a side
+   without the overhang exists: unless the modeller gave a load-direction
+   reason that holds, that is a **major** finding (fix: reorient in
+   `build()`).
 6. **Function**: look at the renders as the user will hold the part. Is
    anything on the wrong side, missing, mirrored, impossible to assemble
    (a screw head that cannot reach its counterbore, a clip that cannot flex)?

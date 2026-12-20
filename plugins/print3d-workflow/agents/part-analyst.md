@@ -50,7 +50,10 @@ these sections:
    table in design-rules.md.
 6. `## Printer constraints` — bed size against the part, suggested print
    orientation and why (strength, flat face, accuracy), whether it must be
-   split, overhangs it will have, minimum features. Name every curved or
+   split, overhangs it will have, minimum features. For a part that bends
+   or curves in one plane, consider laying that plane on the bed first
+   (design-rules.md, "Curved walls"), and say how the layers then sit
+   against the loads. Name every curved or
    decorative feature the request asks for (rounded walls, organic shapes,
    fillets, thin elegant walls, text) and what it costs in printability
    (design-rules.md, "Curved walls"); when it conflicts with function or
