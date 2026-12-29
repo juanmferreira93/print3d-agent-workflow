@@ -39,3 +39,5 @@ Datos para el soporte en dos partes (contexto, no cambia la cuna): "el fondo de 
 "3 monitores. puedo pero no quiero porque me quedan cómodos a los ojos" (los monitores no se mueven).
 
 "me gusta las idea de ponerlo a la izq. hay que ver tamaño de impresión y como sería, que no quede tapado por la mano, etc" (ubicación elegida: a la izquierda del volante; el soporte en dos partes sobre las aletas queda en suspenso).
+
+"capaz q lo podemos agarrar a la base del soporte next level racing GT track" (cockpit Next Level Racing GT Track; el pie de la izquierda se fijaría a su placa o estructura).
