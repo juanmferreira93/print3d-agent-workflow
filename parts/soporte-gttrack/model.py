@@ -1,10 +1,11 @@
 """Soporte fijo de la cuna del celular para el caño de 35 del GT Track. Spec: spec.md.
 
-Cuerpos: `prueba` (solo la C) y `soporte` (C + brazo + canaleta, una pieza).
+Cuerpos: `prueba` (solo la C), `encastre` (solo la canaleta, con la inclinación de `soporte`) y
+`soporte` (C + brazo + canaleta, una pieza).
 Ejes del caño (los de impresión): X = x, lateral, + hacia la izquierda del conductor, 0 en el centro
 del caño; Y = b, + hacia el conductor; Z = t, a lo largo del caño, 0 en el extremo inferior de la C.
 Ejes de la canaleta: c = hacia la izquierda de la cuna, s = del conductor al fondo, h = sobre el piso.
-`soporte` se exporta girado sobre la cama; `bed_pose` da ese giro.
+`soporte` y `encastre` se exportan girados sobre la cama; `bed_pose` da ese giro.
 """
 from math import asin, atan2, cos, hypot, radians, sin, sqrt, tan
 
@@ -18,7 +19,7 @@ PARAMS = dict(
     giro=20.0,              # spec Parámetros — ° de la pantalla hacia el conductor (0 a 22)
     fondo=0.0,              # spec Parámetros — hacia el conductor (+); cambiarlo exige revisar otra vez
     caida_lateral=0.0,      # spec Parámetros — ° si el caño, visto de frente, se va arriba a la izquierda (+) (−3 a 3)
-    phone_h=50.24,          # centro del celular sobre el piso de la canaleta, medido en la cuna (la spec dice ≈ 49)
+    phone_h=50.24,          # centro del celular sobre el piso de la canaleta, medido en la cuna
     phone_s=19.0,           # ídem, desde el frente de la canaleta
     # --- caño y C: compartidos por prueba y soporte ---
     tube_w=35.0,            # spec Interfaces — caño interior
@@ -26,7 +27,6 @@ PARAMS = dict(
     c_t=12.0,               # spec #2 — de la cara del caño al apoyo de la arandela
     m8_hole=11.0,           # spec #3 — en gota
     m8_pitch=30.0,          # spec #3 — dos agujeros de 15 mm
-    m8_seat_d=25.0,         # spec #4 — asiento plano
     groove_w=20.0,          # spec #5 — canal para las roscas
     groove_d=2.0,           # spec #5
     c_below=15.0,           # spec #6 (13 a 15) — bajo el tornillo inferior
@@ -60,7 +60,7 @@ PARAMS = dict(
     stop_edge=1.0,          # chaflán del canto delantero del tope: sin él cada capa termina en una punta fina
     ch_len=48.0,            # spec #20
     ch_under=6.5,           # spec #25 (≥ 6) — material bajo el piso
-    ch_lead=0.5,            # boca de atrás a 45°: guía la cola de la cuna y evita que cada riel termine en punta
+    ch_lead_s=45.0,         # spec Segunda prueba (≥ 45) — s donde la boca empieza a abrirse a 45°, como guía de entrada
     pin_d=6.0,              # spec #21 — gota, punta hacia +s
     pin_s=8.0,              # spec #21
     pin_depth=5.0,          # spec #22 (≥ 4.5)
@@ -68,6 +68,8 @@ PARAMS = dict(
     rail_half=31.2,         # spec #23 y #30 — con el chaflán queda plano hasta 29.2; raíz de 10.2
     rail_edge=4.0,          # canto recto de los rieles, antes de los 45°
     column_s=24.0,          # s del piso por donde pasa el eje de la pared
+    # --- encastre ---
+    test_base=1.0,          # la cama de `encastre` corta la canaleta esta altura bajo su canto más bajo
     # --- cama ---
     bed=214.0,              # spec Printer constraints — lado útil
     bed_h=250.0,            # printers/ender3-v3.yaml
@@ -192,7 +194,8 @@ def _wall_line(p):
 
 def _channel_block(p):
     """Bloque de la canaleta, sin la ranura, ensanchado a 45° desde la pared. Devuelve también los planos
-    que cierran la pared por afuera y el plano a 45° del borde inferior."""
+    que cierran la pared por afuera, el plano a 45° del borde inferior y el bloque de abajo sin ensanches,
+    que rellena la cuña entre el canto de arriba del brazo y el ensanche."""
     fr, t = frame(p), Vector(0, 0, 1)
     f, u, n, _ = _wall_line(p)
     r, l, e, top = p["rail_half"], p["ch_len"], p["edge"], p["ch_h"]
@@ -232,17 +235,19 @@ def _channel_block(p):
     for d, face in ((n, f), (-n, f - n * p["arm_t"])):
         far = max(lean(d).dot(v) for v in keep)
         feet.append(face + t * ((lean(d).dot(face) - far) / sin(k)))
+    core = lower
     for d in (n, -n, u):
         normal = lean(d)
         under = (max(keep if d is u else keep + feet, key=normal.dot), normal)
         upper, lower = _cut(upper, *under), _cut(lower, *under)
     # la quilla de la pared sobresale lo que mide su chaflán, para que el ensanche nazca de su cara plana
     under = (under[0] + under[1] * (e + 0.2), under[1])
-    return upper + lower, outer, under
+    return upper + lower, outer, under, core
 
 
-def _wall(p, under):
-    """Pared parada en la cama, de la C a la canaleta, con el mismo chaflán en todas sus aristas."""
+def _wall(p, under, core):
+    """Pared parada en la cama, de la C a la canaleta, con el mismo chaflán en todas sus aristas. Bajo la
+    canaleta (`core`) sube a pleno espesor hasta el ensanche: sin eso queda una entalla en V."""
     fr, e, w = frame(p), p["edge"], p["arm_t"]
     f, u, n, a = _wall_line(p)
     zs = m8_z(p)[1] + p["c_above_side"]
@@ -266,7 +271,10 @@ def _wall(p, under):
     rear = [ed for ed in wall.edges() if abs(depth(ed) + w) < 0.01]
     bed = [ed for ed in rear if ed.bounding_box().max.Z < 0.01]
     wall = chamfer([ed for ed in rear if ed not in bed], e)
-    return chamfer([ed for ed in wall.edges() if ed.bounding_box().max.Z < 0.01 and abs(depth(ed) + w) < 0.01], p["foot"])
+    wall = chamfer([ed for ed in wall.edges() if ed.bounding_box().max.Z < 0.01 and abs(depth(ed) + w) < 0.01], p["foot"])
+    fill = [(knee, zs - 2 * e), (uc, zc - 2 * e), (uc, 400), (knee, 400)]     # 2e: tapa también el chaflán
+    fill = extrude(make_face(Polyline(*[pl.from_local_coords((x, y, 0)) for x, y in fill], close=True)), amount=w, dir=-n)
+    return wall + (fill & core)
 
 
 def _gusset(p):
@@ -289,15 +297,22 @@ def _gusset(p):
 def _channel_cuts(p):
     """Ranura de cola de milano, su boca de entrada y agujero del perno, en los ejes de la canaleta (X = −c, Y = s, Z = h)."""
     m, f, h, l = p["ch_mouth"] / 2, p["ch_floor"] / 2, p["ch_h"], p["ch_len"]
+    s0 = p["ch_lead_s"]
     o = 1.0                                         # la herramienta sigue el flanco por encima del riel
     groove = _prism([(-f, 0), (f, 0), (m - o, h + o), (o - m, h + o)], p["ch_stop"], l + 60, "Y")
     r, y = p["pin_d"] / 2, p["pin_s"]
     k = r / sqrt(2)
     pin = Pos(0, y, -p["pin_depth"]) * Cylinder(r, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
     pin += _prism([(-k, y + k), (k, y + k), (0, y + r * sqrt(2))], -p["pin_depth"], 20 - p["pin_depth"], "Z")
-    w = f + p["ch_lead"]                            # boca de entrada, a 45° en planta
-    lead = _prism([(-w - 1, l + 1), (0, l - w), (w + 1, l + 1)], 0, h + o, "Z")
+    w = m + l + 1 - s0                              # guía de entrada, a 45° en planta: abre la boca desde s0
+    lead = _prism([(-w, l + 1), (0, s0 - m), (w, l + 1)], 0, h + o, "Z")
     return [groove, pin, lead]
+
+
+def _cut_channel(p, body):
+    fr = frame(p)
+    pl = Plane(origin=fr["o"], x_dir=-fr["c"], z_dir=fr["h"])
+    return (body - [pl * x for x in _channel_cuts(p)]).clean()
 
 
 def support_on_tube(p):
@@ -305,8 +320,8 @@ def support_on_tube(p):
     fr = frame(p)
     half, wi = p["tube_w"] / 2, p["tube_w"] / 2 + p["tube_gap"]
     f, u, n, a = _wall_line(p)
-    block, outer, under = _channel_block(p)
-    wall = _cut(_wall(p, under), fr["o"] - fr["h"] * 0.5, fr["h"])
+    block, outer, under, core = _channel_block(p)
+    wall = _cut(_wall(p, under, core), fr["o"] - fr["h"] * 0.5, fr["h"])
     for point, normal in outer:
         wall = _cut(wall, point, normal)
     # la pared empieza en el plano que parte al medio el ángulo con el frente: los chaflanes se encuentran ahí
@@ -315,9 +330,23 @@ def support_on_tube(p):
     wall -= Pos(0, half - 100, 0) * Box(2 * (wi + 1), 200.2, 1000)
     c = _foot_c(p, _c_body(p, p["embrace"]) - _c_cuts(p))
     corner = _cut(Pos(60 + wi, half + 30.5, 0) * Box(120, 60, 400), f, miter)
-    body = (c - corner) + wall + _gusset(p) + block
-    pl = Plane(origin=fr["o"], x_dir=-fr["c"], z_dir=fr["h"])
-    return (body - [pl * x for x in _channel_cuts(p)]).clean()
+    return _cut_channel(p, (c - corner) + wall + _gusset(p) + block)
+
+
+def channel_test(p):
+    """`encastre`: el bloque de la canaleta de `soporte`, cortado por la cama a `test_base` bajo el canto
+    más bajo de los rieles, o más abajo si hace falta para dejar `pin_under` bajo el agujero del perno."""
+    fr = frame(p)
+    bed = min((fr["o"] + fr["c"] * (sg * p["rail_half"]) + fr["s"] * s).Z for sg in (1, -1) for s in (0, p["ch_len"]))
+    bed = min(bed - p["test_base"], (fr["o"] + fr["s"] * p["pin_s"] - fr["h"] * (p["pin_depth"] + p["pin_under"])).Z)
+    body = _cut_channel(p, _channel_block(p)[0])
+    body = Pos(0, 0, -bed) * _cut(body, Vector(0, 0, bed), Vector(0, 0, -1))
+    # chaflán de cama, salvo donde la cara ya se abre hacia afuera: ahí no hay pie de elefante que roce
+    bottom = body.faces().sort_by(Axis.Z)[0]
+    upright = [fc for fc in body.faces() if fc.normal_at().Z > -0.01]
+    edges = [ed for ed in bottom.edges() if any((ed.center() - x.center()).length < 1e-4 for fc in upright for x in fc.edges())]
+    body = chamfer(edges, p["foot"] * p["slope"], p["foot"], reference=bottom)
+    return bed_pose(p, body) * body
 
 
 def bed_pose(p, body):
@@ -345,4 +374,4 @@ def support(p):
 
 
 def build(p):
-    return {"prueba": test_c(p), "soporte": support(p)}
+    return {"prueba": test_c(p), "encastre": channel_test(p), "soporte": support(p)}

@@ -14,7 +14,6 @@
     "c_t": 12.0,
     "m8_hole": 11.0,
     "m8_pitch": 30.0,
-    "m8_seat_d": 25.0,
     "groove_w": 20.0,
     "groove_d": 2.0,
     "c_below": 15.0,
@@ -46,7 +45,7 @@
     "stop_edge": 1.0,
     "ch_len": 48.0,
     "ch_under": 6.5,
-    "ch_lead": 0.5,
+    "ch_lead_s": 45.0,
     "pin_d": 6.0,
     "pin_s": 8.0,
     "pin_depth": 5.0,
@@ -54,6 +53,7 @@
     "rail_half": 31.2,
     "rail_edge": 4.0,
     "column_s": 24.0,
+    "test_base": 1.0,
     "bed": 214.0,
     "bed_h": 250.0
   },
@@ -151,12 +151,147 @@
       "printer": "ender3-v3",
       "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-prueba.stl"
     },
+    "encastre": {
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "thin-detail",
+          "msg": "3 short stretch(es) under 1.20 mm, less than 2 mm tall: z=27.7–28.3 near x=-2.5, y=-1.9 (0.25 mm); z=32.9–32.9 near x=-7.1, y=-19.1 (0.01 mm); z=44.9–44.9 near x=-6.0, y=25.2 (0.45 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+        },
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        65.994,
+        66.399,
+        45.055
+      ],
+      "bounds_mm": [
+        [
+          -32.997,
+          -33.2,
+          0.0
+        ],
+        [
+          32.997,
+          33.2,
+          45.055
+        ]
+      ],
+      "volume_cm3": 65.794,
+      "area_cm2": 126.07,
+      "triangles": 486,
+      "bed_contact_mm2": 1813.6,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 1813.6,
+          "height_mm": 45.06,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 3359.1,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 45.06,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 1641.3,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 65.99,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 650.9,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 65.99,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 1289.1,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 66.4,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 1121.0,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 66.4,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 0.657,
+        "p1_mm": 3.255,
+        "p5_mm": 5.088,
+        "median_mm": 20.138,
+        "samples": 486
+      },
+      "layers": {
+        "thin": [
+          {
+            "z_min": 27.7,
+            "z_max": 28.3,
+            "layers": 4,
+            "center": [
+              -2.5,
+              -1.9
+            ],
+            "kind": "wall",
+            "width_mm": 0.25,
+            "length_mm": 3.7
+          },
+          {
+            "z_min": 32.9,
+            "z_max": 32.9,
+            "layers": 1,
+            "center": [
+              -7.1,
+              -19.1
+            ],
+            "kind": "wall",
+            "width_mm": 0.01,
+            "length_mm": 104.2
+          },
+          {
+            "z_min": 44.9,
+            "z_max": 44.9,
+            "layers": 1,
+            "center": [
+              -6.0,
+              25.2
+            ],
+            "kind": "wall",
+            "width_mm": 0.45,
+            "length_mm": 2.0
+          }
+        ],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-encastre.stl"
+    },
     "soporte": {
       "findings": [
         {
           "level": "WARN",
           "code": "thin-detail",
-          "msg": "3 short stretch(es) under 1.20 mm, less than 2 mm tall: z=112.9–113.6 near x=54.1, y=58.0 (0.23 mm); z=118.5–118.5 near x=46.6, y=41.2 (0.01 mm); z=130.2–130.2 near x=53.9, y=85.1 (0.60 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+          "msg": "2 short stretch(es) under 1.20 mm, less than 2 mm tall: z=112.9–113.6 near x=54.1, y=58.0 (0.23 mm); z=130.2–130.2 near x=53.9, y=85.1 (0.60 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
         },
         {
           "level": "INFO",
@@ -183,8 +318,8 @@
           130.431
         ]
       ],
-      "volume_cm3": 311.916,
-      "area_cm2": 492.71,
+      "volume_cm3": 312.113,
+      "area_cm2": 493.02,
       "triangles": 1548,
       "bed_contact_mm2": 2522.7,
       "overhang_mm2": 0.0,
@@ -199,35 +334,35 @@
         },
         {
           "side": "+Z",
-          "overhang_mm2": 6231.6,
+          "overhang_mm2": 6245.3,
           "bed_contact_mm2": 0.0,
           "height_mm": 130.43,
           "fits_height": true
         },
         {
           "side": "-X",
-          "overhang_mm2": 4170.3,
+          "overhang_mm2": 4188.7,
           "bed_contact_mm2": 0.0,
           "height_mm": 185.71,
           "fits_height": true
         },
         {
           "side": "+X",
-          "overhang_mm2": 4438.6,
+          "overhang_mm2": 4448.3,
           "bed_contact_mm2": 0.0,
           "height_mm": 185.71,
           "fits_height": true
         },
         {
           "side": "-Y",
-          "overhang_mm2": 12329.9,
+          "overhang_mm2": 12306.6,
           "bed_contact_mm2": 0.0,
           "height_mm": 184.86,
           "fits_height": true
         },
         {
           "side": "+Y",
-          "overhang_mm2": 12454.1,
+          "overhang_mm2": 12563.7,
           "bed_contact_mm2": 0.0,
           "height_mm": 184.86,
           "fits_height": true
@@ -236,8 +371,8 @@
       "supports_needed": [],
       "thickness": {
         "min_mm": 2.762,
-        "p1_mm": 5.011,
-        "p5_mm": 7.005,
+        "p1_mm": 5.005,
+        "p5_mm": 6.679,
         "median_mm": 17.95,
         "samples": 1548
       },
@@ -254,18 +389,6 @@
             "kind": "wall",
             "width_mm": 0.23,
             "length_mm": 2.8
-          },
-          {
-            "z_min": 118.47,
-            "z_max": 118.47,
-            "layers": 1,
-            "center": [
-              46.6,
-              41.2
-            ],
-            "kind": "wall",
-            "width_mm": 0.01,
-            "length_mm": 100.3
           },
           {
             "z_min": 130.21,

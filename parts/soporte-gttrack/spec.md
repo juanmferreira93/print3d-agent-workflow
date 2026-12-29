@@ -233,6 +233,12 @@ Con B − 50, el borde superior del celular queda unos 7 mm por debajo de la ima
 
 `soporte` no se imprime hasta cargar A y B. Si A queda fuera de 0–45°, B fuera de 170–250 mm, o el caño se inclina hacia el otro lado, hay que revisar la spec.
 
+### Segunda prueba: `encastre`
+
+Solo la canaleta con su tope y el agujero del perno, tomada de la misma geometría de `soporte` y **con la misma inclinación de impresión**, para comprobar la cola de milano y el perno antes de la pieza grande. Base mínima que apoye plana en la cama, sin soportes, y lo más chica y rápida posible (resultó de 65,8 cm³ macizos; se imprime con relleno de 10 a 15 %). La cuna debe entrar desde atrás con la mano, sin juego apreciable, y el perno trabarla.
+
+Ajustes aceptados en la canaleta (dimensiones 19, 20 y 23): chaflán de 1 mm en la arista delantera superior del tope, y guía de entrada a 45° en la boca trasera, que empieza en s ≥ 45. Las medidas de la canaleta valen hasta donde empieza la guía.
+
 ## Open questions
 
 Ninguna frena el modelo: rigen los valores por defecto, y `prueba` los verifica antes de imprimir la pieza grande.
@@ -261,6 +267,7 @@ min_wall_mm: 1.2
 supports: false
 parts:
   prueba: {bodies: 1, bbox: {x: 46.8, y: 27.0, z: 58.0}, max_overhang_mm2: 10}
+  encastre: {bodies: 1}
   soporte: {bodies: 1, max_overhang_mm2: 420}
 ```
 

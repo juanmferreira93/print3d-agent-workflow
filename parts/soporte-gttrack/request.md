@@ -46,3 +46,11 @@ Sin confirmar: si los 37,3° son desde la vertical (caño más bien parado) o de
 - Ángulo medido en la foto lateral con puntos de fuga: 36 a 38° desde la vertical, hacia el conductor. Confirma los 37,3°.
 - El nivel está justo debajo del borde del monitor izquierdo. Estimación gruesa: 4 a 6 cm por encima del centro del volante y a unos 29 cm de él, unos 13 cm por detrás del aro. La `altura` podría subir de 150 a cerca de 200 mm: falta medirla desde la C.
 - Obstáculos nuevos, a la izquierda del caño: la pata redonda del soporte de monitores (hacia adelante) y el gabinete de la PC (abajo). La placa del volante tiene techo ancho hasta el caño, además del ala lateral modelada.
+
+"no es necesario. no hay nada q se toque o obstruya el paso del brazo" / "haz una foto final y luego el modelado. mientras imprimo la c"
+
+Corrección de la estimación anterior: con las dos fotos calibradas por perspectiva, el centro del nivel queda 125 a 155 mm por encima de R, 120 a 165 mm a la izquierda del centro del caño y a ±40 mm en adelante/atrás. Coincide con los 15 cm del usuario: se mantienen `altura` 150, `alcance` 165, `fondo` 0. El fotomontaje con la pieza cae sobre el nivel.
+
+## Change 2026-12-29: versión final
+
+Mismos parámetros. Se corrigen los hallazgos menores 1 y 4 de review-1 y se agrega un cuerpo chico, `encastre`, para probar la canaleta con la cuna y el perno antes de imprimir la pieza grande (hallazgo 3).
