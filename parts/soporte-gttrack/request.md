@@ -58,3 +58,5 @@ Mismos parámetros. Se corrigen los hallazgos menores 1 y 4 de review-1 y se agr
 ### C de prueba montada (2026-12-29, source/c-montada.jpg)
 
 "la c quedó espectacular". Impresa y atornillada al caño con los dos M8 y sus arandelas, justo encima del caño de 40 y debajo de la placa.
+
+"hay q hacer menos pruebas de este tipo. [...] no hay q probar nada": se saltean `encastre` y el corte de la cuna. Se imprimen directo cuna, perno y soporte.
