@@ -43,3 +43,10 @@ Datos para el soporte en dos partes (contexto, no cambia la cuna): "el fondo de 
 "capaz q lo podemos agarrar a la base del soporte next level racing GT track" (cockpit Next Level Racing GT Track; el pie de la izquierda se fijaría a su placa o estructura).
 
 "no tengo nada de ese lado, mañana te paso las medidas. ve haciendo fotos de la idea" (lado izquierdo del GT Track libre).
+
+## Montaje en el caño del GT Track (2026-12-29)
+
+El usuario mandó dos fotos del parante izquierdo: caño interior telescópico dentro de otro de 40 × 40, con una fila de agujeros roscados de boca hexagonal sin usar por encima del caño exterior.
+"Capaz que podemos usar estos caños, incluso aprovechar los tornillos. Pues esos tornillos tienen rosca adentro. [...] podemos hacer un acople para ahí, que se enrosque ahí y de ahí salga el soporte [...]. Ese caño está metido enfundado dentro de un caño de 4x4 [...] ese caño tiene 35 milímetros, 35 por 35, y la saliente de ahí de la arandela de los tornillos es de 1 milímetro más o menos. Pero podemos hacer algo para que encastre ahí, que no tiene que ser cerrado, que lo podamos meter por el costado, tipo una C, y lo apretamos con esos mismos tornillos."
+"Del centro de un tornillo al otro hay 15 milímetros."
+"Capaz que usamos dos." (interpretado como dos tornillos)
