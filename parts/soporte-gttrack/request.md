@@ -22,3 +22,9 @@ Desconocido y sin preguntar otra vez: inclinación del caño (por las fotos se i
 Ubicación buscada: centro del celular a ~320 mm a la izquierda del centro del volante (mínimo 300, o la mano lo tapa), detrás del aro, borde superior cerca del borde inferior de la imagen del monitor, pantalla girada ~20° hacia el conductor.
 
 - "no lo sé. haz sido y luego lo ajustamos" (distancia del caño al centro del volante y altura: sin medir; usar el boceto, ~120 mm de salida lateral, y dejarlo ajustable o fácil de cambiar por parámetro).
+
+## Change 2026-12-29: soporte fijo
+
+"no, no sirve. tiene q ser algo fijo. eso se suelta con el tiempo" (rechaza las uniones regulables: eslabón, dentados, cabezal giratorio).
+
+El soporte pasa a ser rígido, sin ninguna unión que gire o se regule. Los datos que faltan (inclinación del caño, altura, alcance) son parámetros del modelo: se fijan con valores estimados y se cambian antes de imprimir la pieza grande, después de probar la C. Valores del boceto: caño inclinado 25° con la parte de arriba hacia el conductor (sin medir), centro del celular ~160 mm por encima del punto medio entre los dos tornillos, ~165 mm a la izquierda del centro del caño, pantalla girada 20° hacia el conductor (normal de la pantalla hacia su derecha).

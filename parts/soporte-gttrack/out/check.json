@@ -1,0 +1,793 @@
+{
+  "slug": "soporte-gttrack",
+  "params": {
+    "tube_w": 35.0,
+    "tube_gap": 0.4,
+    "c_t": 12.0,
+    "m8_hole": 11.0,
+    "m8_pitch": 30.0,
+    "m8_seat_d": 25.0,
+    "groove_w": 20.0,
+    "groove_d": 2.0,
+    "c_below": 15.0,
+    "c_above": 13.0,
+    "c_above_side": 8.0,
+    "tab_half": 8.0,
+    "embrace": 30.0,
+    "embrace_test": 15.0,
+    "side_t": 5.5,
+    "entry": 1.5,
+    "arrow_w": 6.0,
+    "arrow_h": 13.0,
+    "arrow_x": -16.0,
+    "arrow_depth": 0.6,
+    "bar_w": 45.0,
+    "slope": 0.92,
+    "edge": 2.0,
+    "foot": 0.5,
+    "joint_d": 41.0,
+    "teeth_u1": 40,
+    "teeth_u2": 36,
+    "tooth_in": 15.0,
+    "tooth_c": 0.4,
+    "hub_gap": 0.4,
+    "ef_relief": 0.3,
+    "ef_from": 0.1,
+    "u1_clear": 20.5,
+    "m6_len": 40.0,
+    "m6_hole_v": 6.6,
+    "m6_hole_h": 6.7,
+    "m6_washer_t": 1.6,
+    "m6_washer_r": 9.0,
+    "nut_af": 10.0,
+    "nut_gap": 0.2,
+    "nut_h": 6.0,
+    "nut_past": 1.2,
+    "link_l": 110.0,
+    "link_t": 20.0,
+    "arm_t": 24.0,
+    "arm_flange": 18.8,
+    "arm_drop": 10.5,
+    "arm_rib": 20.0,
+    "reach0": 130.0,
+    "reach1": 200.0,
+    "reach_n": 5,
+    "lateral_deg": 0.0,
+    "ch_mouth": 30.0,
+    "ch_floor": 42.0,
+    "ch_h": 6.0,
+    "ch_stop": 3.0,
+    "ch_len": 48.0,
+    "pin_d": 6.0,
+    "pin_s": 8.0,
+    "pin_depth": 5.0,
+    "rail_half": 29.6,
+    "rail_edge": 4.0,
+    "u3_s": 24.0,
+    "floor_z": 22.0,
+    "head_seat": 7.0,
+    "nut_slot_gap": 0.5,
+    "sp_d": 24.0,
+    "sp_h": 12.0,
+    "sp_hole": 9.0,
+    "sp_edge": 0.4
+  },
+  "bodies": {
+    "prueba": {
+      "findings": [
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        46.8,
+        27.0,
+        58.0
+      ],
+      "bounds_mm": [
+        [
+          -23.4,
+          2.5,
+          -0.0
+        ],
+        [
+          23.4,
+          29.5,
+          58.0
+        ]
+      ],
+      "volume_cm3": 34.803,
+      "area_cm2": 111.65,
+      "triangles": 940,
+      "bed_contact_mm2": 530.2,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 530.2,
+          "height_mm": 58.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 553.2,
+          "bed_contact_mm2": 160.0,
+          "height_mm": 58.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 1017.5,
+          "bed_contact_mm2": 1233.8,
+          "height_mm": 46.8,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 1017.5,
+          "bed_contact_mm2": 1233.8,
+          "height_mm": 46.8,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 1809.3,
+          "bed_contact_mm2": 262.5,
+          "height_mm": 27.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 29.0,
+          "bed_contact_mm2": 2022.2,
+          "height_mm": 27.0,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 4.6,
+        "p1_mm": 6.364,
+        "p5_mm": 9.396,
+        "median_mm": 11.153,
+        "samples": 940
+      },
+      "layers": {
+        "thin": [],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-prueba.stl"
+    },
+    "acople": {
+      "findings": [
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        62.2,
+        45.0,
+        58.0
+      ],
+      "bounds_mm": [
+        [
+          -23.4,
+          -15.5,
+          -0.0
+        ],
+        [
+          38.8,
+          29.5,
+          58.0
+        ]
+      ],
+      "volume_cm3": 73.104,
+      "area_cm2": 180.69,
+      "triangles": 3442,
+      "bed_contact_mm2": 1249.3,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 1249.3,
+          "height_mm": 58.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 1312.5,
+          "bed_contact_mm2": 160.0,
+          "height_mm": 58.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 1805.4,
+          "bed_contact_mm2": 2021.2,
+          "height_mm": 62.2,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 3334.3,
+          "bed_contact_mm2": 117.6,
+          "height_mm": 62.2,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 2386.1,
+          "bed_contact_mm2": 391.8,
+          "height_mm": 45.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 420.8,
+          "bed_contact_mm2": 2424.4,
+          "height_mm": 45.0,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 1.07,
+        "p1_mm": 5.5,
+        "p5_mm": 10.0,
+        "median_mm": 19.7,
+        "samples": 2500
+      },
+      "layers": {
+        "thin": [],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-acople.stl"
+    },
+    "eslabon": {
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "thin-detail",
+          "msg": "10 short stretch(es) under 1.20 mm, less than 2 mm tall: z=0.1–0.3 near x=45.0, y=-14.3 (0.26 mm); z=0.1–0.3 near x=37.6, y=1.5 (0.26 mm); z=0.1–0.3 near x=38.2, y=4.5 (0.26 mm) … — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+        },
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        154.986,
+        45.0,
+        20.0
+      ],
+      "bounds_mm": [
+        [
+          -77.493,
+          -22.5,
+          0.0
+        ],
+        [
+          77.493,
+          22.5,
+          20.0
+        ]
+      ],
+      "volume_cm3": 126.809,
+      "area_cm2": 209.02,
+      "triangles": 3276,
+      "bed_contact_mm2": 5227.1,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 5227.1,
+          "height_mm": 20.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 123.9,
+          "bed_contact_mm2": 5087.7,
+          "height_mm": 20.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 832.9,
+          "bed_contact_mm2": 53.9,
+          "height_mm": 154.99,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 830.6,
+          "bed_contact_mm2": 53.9,
+          "height_mm": 154.99,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 1084.9,
+          "bed_contact_mm2": 1795.9,
+          "height_mm": 45.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 1084.9,
+          "bed_contact_mm2": 1795.9,
+          "height_mm": 45.0,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 5.514,
+        "p1_mm": 11.101,
+        "p5_mm": 16.945,
+        "median_mm": 20.0,
+        "samples": 2500
+      },
+      "layers": {
+        "thin": [
+          {
+            "z_min": 0.1,
+            "z_max": 0.3,
+            "layers": 29,
+            "center": [
+              45.0,
+              -14.3
+            ],
+            "kind": "wall",
+            "width_mm": 0.26,
+            "length_mm": 7.1
+          },
+          {
+            "z_min": 0.1,
+            "z_max": 0.3,
+            "layers": 31,
+            "center": [
+              37.6,
+              1.5
+            ],
+            "kind": "wall",
+            "width_mm": 0.26,
+            "length_mm": 7.1
+          },
+          {
+            "z_min": 0.1,
+            "z_max": 0.3,
+            "layers": 5,
+            "center": [
+              38.2,
+              4.5
+            ],
+            "kind": "wall",
+            "width_mm": 0.26,
+            "length_mm": 7.1
+          },
+          {
+            "z_min": 19.7,
+            "z_max": 19.9,
+            "layers": 13,
+            "center": [
+              -53.8,
+              -15.8
+            ],
+            "kind": "wall",
+            "width_mm": 0.58,
+            "length_mm": 4.5
+          },
+          {
+            "z_min": 19.7,
+            "z_max": 19.9,
+            "layers": 35,
+            "center": [
+              -44.7,
+              12.1
+            ],
+            "kind": "wall",
+            "width_mm": 0.58,
+            "length_mm": 4.5
+          },
+          {
+            "z_min": 19.7,
+            "z_max": 19.9,
+            "layers": 5,
+            "center": [
+              -42.9,
+              10.3
+            ],
+            "kind": "wall",
+            "width_mm": 0.58,
+            "length_mm": 4.5
+          },
+          {
+            "z_min": 0.3,
+            "z_max": 0.3,
+            "layers": 6,
+            "center": [
+              40.1,
+              1.3
+            ],
+            "kind": "wall",
+            "width_mm": 0.26,
+            "length_mm": 2.9
+          },
+          {
+            "z_min": 0.3,
+            "z_max": 0.3,
+            "layers": 1,
+            "center": [
+              40.5,
+              3.9
+            ],
+            "kind": "wall",
+            "width_mm": 0.26,
+            "length_mm": 2.9
+          },
+          {
+            "z_min": 19.9,
+            "z_max": 19.9,
+            "layers": 25,
+            "center": [
+              -43.0,
+              14.1
+            ],
+            "kind": "wall",
+            "width_mm": 0.68,
+            "length_mm": 8.7
+          },
+          {
+            "z_min": 19.9,
+            "z_max": 19.9,
+            "layers": 2,
+            "center": [
+              -40.9,
+              12.0
+            ],
+            "kind": "wall",
+            "width_mm": 0.69,
+            "length_mm": 8.6
+          }
+        ],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-eslabon.stl"
+    },
+    "brazo": {
+      "findings": [
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        165.293,
+        45.0,
+        57.0
+      ],
+      "bounds_mm": [
+        [
+          -83.57,
+          -22.5,
+          0.0
+        ],
+        [
+          81.723,
+          22.5,
+          57.0
+        ]
+      ],
+      "volume_cm3": 194.235,
+      "area_cm2": 298.33,
+      "triangles": 6728,
+      "bed_contact_mm2": 6238.1,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 6238.1,
+          "height_mm": 57.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 5912.5,
+          "bed_contact_mm2": 42.0,
+          "height_mm": 57.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 2512.7,
+          "bed_contact_mm2": 104.4,
+          "height_mm": 165.29,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 2143.4,
+          "bed_contact_mm2": 67.3,
+          "height_mm": 165.29,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 2162.9,
+          "bed_contact_mm2": 3035.7,
+          "height_mm": 45.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 2163.5,
+          "bed_contact_mm2": 3035.1,
+          "height_mm": 45.0,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 1.384,
+        "p1_mm": 1.872,
+        "p5_mm": 11.609,
+        "median_mm": 24.0,
+        "samples": 2500
+      },
+      "layers": {
+        "thin": [],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-brazo.stl"
+    },
+    "cabezal": {
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "overhang",
+          "msg": "2 mm² steeper than 45° in 2 region(s); spec allows 70 — supports, chamfers or reorientation"
+        },
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        59.2,
+        48.0,
+        28.0
+      ],
+      "bounds_mm": [
+        [
+          -29.6,
+          -24.0,
+          0.0
+        ],
+        [
+          29.6,
+          24.0,
+          28.0
+        ]
+      ],
+      "volume_cm3": 50.891,
+      "area_cm2": 123.48,
+      "triangles": 2494,
+      "bed_contact_mm2": 1481.0,
+      "overhang_mm2": 2.0,
+      "overhang_regions": [
+        {
+          "area_mm2": 1.0,
+          "z_mm": 19.63,
+          "horizontal": false,
+          "z_min_mm": 19.36,
+          "z_max_mm": 19.76,
+          "max_deg": 46.0,
+          "center": [
+            -28.9,
+            -17.9,
+            19.6
+          ]
+        },
+        {
+          "area_mm2": 1.0,
+          "z_mm": 19.63,
+          "horizontal": false,
+          "z_min_mm": 19.36,
+          "z_max_mm": 19.76,
+          "max_deg": 46.0,
+          "center": [
+            28.9,
+            -17.9,
+            19.6
+          ]
+        }
+      ],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 2.0,
+          "bed_contact_mm2": 1481.0,
+          "height_mm": 28.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 2134.5,
+          "bed_contact_mm2": 1491.6,
+          "height_mm": 28.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 612.4,
+          "bed_contact_mm2": 480.0,
+          "height_mm": 59.2,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 615.6,
+          "bed_contact_mm2": 479.9,
+          "height_mm": 59.2,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 300.9,
+          "bed_contact_mm2": 812.8,
+          "height_mm": 48.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 622.2,
+          "bed_contact_mm2": 521.7,
+          "height_mm": 48.0,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 1.408,
+        "p1_mm": 4.379,
+        "p5_mm": 7.0,
+        "median_mm": 19.199,
+        "samples": 2494
+      },
+      "layers": {
+        "thin": [],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-cabezal.stl"
+    },
+    "separador": {
+      "findings": [
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        24.0,
+        23.993,
+        12.0
+      ],
+      "bounds_mm": [
+        [
+          -12.0,
+          -11.996,
+          -0.0
+        ],
+        [
+          12.0,
+          11.996,
+          12.0
+        ]
+      ],
+      "volume_cm3": 4.656,
+      "area_cm2": 19.98,
+      "triangles": 1638,
+      "bed_contact_mm2": 350.5,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 350.5,
+          "height_mm": 12.0,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 388.6,
+          "height_mm": 12.0,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 282.1,
+          "bed_contact_mm2": 27.8,
+          "height_mm": 24.0,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 282.1,
+          "bed_contact_mm2": 27.8,
+          "height_mm": 24.0,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 272.9,
+          "bed_contact_mm2": 27.8,
+          "height_mm": 23.99,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 272.9,
+          "bed_contact_mm2": 27.8,
+          "height_mm": 23.99,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 7.498,
+        "p1_mm": 7.498,
+        "p5_mm": 7.498,
+        "median_mm": 9.946,
+        "samples": 1638
+      },
+      "layers": {
+        "thin": [],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-gttrack/out/soporte-gttrack-separador.stl"
+    }
+  }
+}
