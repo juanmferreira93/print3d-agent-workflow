@@ -1,199 +1,247 @@
 <!-- print3d: stage=spec status=approved updated=2026-12-29 -->
 
-# Cuna para S23 Ultra sobre el arco RS50: brazo derecho con ventana USB-C y cable por atrás
+# Cuna v3 para S23 Ultra: firme, con encastre a la izquierda y cable retenido
 
 ## Summary
 
-Cambio sobre la cuna ya aprobada (`archive/2026-12-29/`): Samsung Galaxy S23 Ultra **sin funda**, horizontal, inclinado **15° hacia atrás**, sobre el **arco original** de Printables 1959251, trabado con un perno de PLA.
+Cuna de PLA para un Samsung Galaxy S23 Ultra **sin funda**, horizontal, inclinado **15° hacia atrás**. Se monta en la cola de milano del soporte ya entregado (`../soporte-gttrack`) y se traba con el **mismo perno ya impreso**. La v2 quedó floja. La v3 cambia cuatro cosas:
 
-Cambian tres cosas:
+1. **Asiento de abajo en cuña:** el peso del celular lo empuja contra los labios delanteros, sin juego.
+2. **Brazo izquierdo macizo hasta arriba**, sin resorte ni ranura, con una **nariz** que encastra sobre la esquina superior del celular.
+3. **Cable en un canal en S** con paredes gruesas, en lugar del anclaje y los ganchos.
+4. **Caras en ángulo más limpias**, por geometría y no con soportes.
 
-1. El **brazo derecho** (−x, lado USB-C) sube hasta la altura del izquierdo y sostiene también la parte alta del celular. Tiene una **ventana abierta hacia atrás** para la ficha.
-2. El **cable** va por detrás de la cuna, de derecha a izquierda, en ganchos integrados. Un anclaje evita que un tirón llegue a la ficha. Sale por la izquierda, hacia la PC.
-3. Se corrigen cuatro hallazgos menores de la revisión anterior (ver "Hallazgos que se incorporan").
-
-Todo lo demás queda igual. Se entregan dos cuerpos, `cuna` y `perno`, en PLA y sin soportes.
+No cambian la cola, el tope, el agujero del perno, el perno, los 15°, la ventana USB-C respecto del celular ni la orientación de impresión.
 
 ### Ejes
 
-Montado, igual que en la spec anterior:
-
-- **x**: a lo ancho, 0 en el centro. La derecha del conductor es **−x**.
-- **h**: altura sobre el piso de la canaleta del arco.
-- **s**: del conductor hacia el fondo, 0 en la cara delantera del arco.
-
-De impresión (los de `model.py`, antes de centrar en la cama): **y** hacia arriba por la pantalla, **z** perpendicular a la pantalla hacia atrás, con z = 0 en la cama. El celular apoya en y = 14,4 y ocupa z = 2,4 a 11,3. "Sobre el apoyo" significa y − 14,4.
+- Montado: **x** a lo ancho (la derecha del conductor es −x), **h** altura sobre el piso de la canaleta, **s** hacia el fondo.
+- De impresión, los de `model.py` antes de centrar: **y** hacia arriba por la pantalla, **z** desde la pantalla hacia atrás, con z = 0 en la cama.
+- **Piso del asiento:** y = 14,4, igual que en v2. "Sobre el piso" significa y − 14,4.
+- El celular ya no toca ese piso: queda unos **0,7 mm más arriba**. "Sobre el celular" se mide desde su borde inferior.
 
 ## Function and loads
 
-Sigue valiendo:
+### Por qué la v2 quedó floja
 
-- **Peso:** celular 234 g. La carga que manda es el toque en la pantalla: 10 N en el borde superior, 1 N·m sobre la cola de milano. Hay vibración continua del force feedback.
-- **Uso:** el celular entra y sale **desde arriba, con una mano**, en cada sesión.
-- **Retención:** gravedad, 15°, labios delante, apoyos detrás y resorte de PLA integrado en +x. El respaldo queda abierto.
-- **Traba:** el perno entra desde arriba por el apoyo y se saca haciendo palanca, sin el celular.
+| Causa | Cuánto | Evidencia |
+|---|---|---|
+| **Abajo:** el apoyo trasero es una rampa a 45° que se aleja del celular al subir, y el canto es redondeado | juego real ≈ 1,9 mm, contra 0,6 nominal | cálculo con radio 2,2; fotos 5 y 6 |
+| **Brazos:** misma geometría en los lados cortos | ≈ 0,9 mm a la izquierda y 1,3 a la derecha, contra 0,4 a 0,8 nominal | cálculo con radio 0,8 |
+| **Brazo izquierdo:** pared de 4,5 mm en los primeros 34 mm | con 10 N a 50 mm de alto cede ≈ 1,6 mm: 1,1 del brazo y **0,5 del travesaño** | cálculo; foto 1 |
 
-Requisitos nuevos:
+- La hoja del resorte **no** era lo que abría la pared: nace del travesaño y solo toca el brazo a tope. El problema es que su ranura dejaba la pared fina.
+- El labio delantero contribuye poco. El juego viene sobre todo de atrás.
+- Engrosar solo el brazo no alcanza: el travesaño también se tuerce y hay que reforzarlo.
 
-1. **Brazo derecho alto.** Por encima de la ventana hay otro tramo con labio delantero y apoyo trasero, como los del brazo izquierdo. El tramo de abajo se mantiene, porque ahí empuja el resorte. Los dos tramos llevan entrada achaflanada: al bajar, el celular pasa por el de arriba y vuelve a entrar en el de abajo.
-2. **Ventana USB-C.** La ficha se enchufa con el celular ya puesto y se desenchufa antes de sacarlo. El cuerpo de la ficha atraviesa la pared y llega hasta el celular.
-   - Queda **abierta hacia atrás**. Los dos tramos del brazo se unen solo por una **franja delantera**, que es la continuación del labio.
-   - Admite ficha recta y ficha a 90° con el cable **hacia atrás**.
-   - No admite ficha a 90° con el cable hacia arriba o hacia abajo: su cuerpo choca con el brazo.
-3. **Franja delantera.** Es el punto débil nuevo. Con 8 N hacia atrás en el tramo de arriba (la mitad de un toque de 10 N, con palanca), la tensión debe ser ≤ 20 MPa. Con 13 mm de ancho × 2,4 mm de espesor da unos 16 MPa y cede unos 0,9 mm. Con los 6,8 mm actuales (pared más labio) daría 30 MPa y 1,7 mm: **no alcanza**. Se ensancha hacia afuera (−x), por delante de la ficha.
-4. **Recorrido del cable.** Ventana → bucle flojo → anclaje en el travesaño, del lado derecho → por encima de la lengua trasera → gancho de salida en el travesaño, del lado izquierdo → PC.
-   - Sobre la lengua el cable solo apoya. No se le hace ranura, porque es la sección más cargada.
-   - Los tramos entre ganchos quedan sostenidos por la lengua y por la gravedad.
-5. **Anclaje (alivio de tensión).** Sostiene el cable por fricción o cuña. Criterio de diseño: un tirón de **10 N** a lo largo del cable, desde el lado de la PC, no lo hace correr. No alcanza con un gancho que solo evite que se salga. Entre el anclaje y la ficha queda un bucle flojo.
-6. **Ganchos.** El cable se pone y se saca a mano, sin herramientas, desde atrás.
-   - Lo que flexa es **el cable, no el plástico**. Los ganchos crecen en z, así que un clip elástico flexaría separando capas.
-   - Formas que imprimen y admiten un rango de diámetros: postes rígidos alternados con uña a 45°, y una ranura en V para el anclaje. El modelador decide.
-   - El gancho de salida retiene también cuando el cable tira hacia atrás o hacia abajo.
-7. **Lo que el cable no puede estorbar:** entrada y salida del celular, perno, deslizamiento de la cuna en la cola desde atrás, y el borde superior del celular con encendido y volumen.
+### Cómo se sostiene ahora
 
-**Capas:** quedan paralelas a la pantalla. No deben cargarse en z. Brazos, franja, travesaño y resorte flexan a lo largo de las capas. Los ganchos son la única carga nueva entre capas: van cortos y de raíz gruesa (dimensión 27).
+1. **Adelante:** todos los labios (abajo y los dos brazos) en el mismo plano, z = 2,4. Es la referencia del celular.
+2. **Abajo:** la rampa trasera se adelanta. El canto trasero apoya en ella antes de llegar al piso, y el peso lo lleva hacia adelante hasta los labios. Una segunda rampa delantera no hace falta: los labios coplanares imprimen exactos y dan el mismo efecto.
+3. **Arriba:** una zona de contacto maciza por brazo, en el apoyo trasero, aprieta levemente el canto corto. Su cara inclinada empuja a la vez hacia el centro y hacia adelante. El resto del apoyo queda con holgura chica y hace de tope.
+4. **Encastre izquierdo:** al bajar, el celular separa apenas todo el brazo macizo. Al llegar abajo la nariz vuelve sobre la esquina y lo mantiene contra la cuña. No hay lengüeta ni pieza que flexe aparte.
 
-### Hallazgos que se incorporan
+**Tolerancia a ±0,2 mm.** Un error de impresión solo cambia cuánto sube el celular (0,3 a 1,2 mm sobre el piso) o cuánto aprieta la zona de contacto. El diseño se inclina a favor del aprieto: si queda duro se lijan dos zonas chicas, mientras que el juego no se corrige sin reimprimir.
 
-| Hallazgo de la revisión | Decisión |
-|---|---|
-| 1. Perno Ø5,5 justo en agujeros Ø6,0 horizontales | **Sí:** perno Ø5,3 (dimensión 5). Los agujeros no cambian |
-| 2. Cabeza del perno sin entrada ni margen para el techo en puente | **Sí:** chaflán de 0,3–0,4 mm en el extremo inferior de los nervios y 0,15 mm más de holgura en el lado +s del alojamiento (dimensión 28) |
-| 3. Resorte en el piso del rango de fuerza | **Sí:** hoja de 1,8 mm. Da unos 2,8 N, con 0,42 % de deformación en trabajo y 0,73 % a tope |
-| 4. Cresta fina en el remate trasero de la cola | **No:** no carga ni encastra, y no se toca la interfaz |
-| 5. Falta chaflán de cama en el resorte | **No:** las separaciones medidas (≥ 1,4 mm) alcanzan, y el chaflán afinaría la hoja en sus primeras capas |
-| 6. Muesca en V de 0,5 mm en la punta de las paredes | **Sí:** en todas las puntas, incluidas las nuevas |
-| 7. Números sueltos en `model.py` | **Parcial:** todo número nuevo va a `PARAMS`. De los viejos, al menos `slot_in`, el radio de la raíz de la hoja y el chaflán del perno |
+### Encastre: valores de cálculo
+
+E = 3000 MPa, a lo largo de las capas. Son estimaciones; el modelador las recalcula con sus secciones.
+
+| Caso | v2 | v3 |
+|---|---|---|
+| 10 N hacia afuera, a 50 mm de alto | ≈ 1,6 mm | ≈ 0,3 mm; **máximo 0,5** |
+| 10 N hacia afuera, en la punta (79 mm) | no llega | ≈ 0,9 mm; máximo 1,3 |
+| Fuerza lateral para pasar la nariz (1,0 ± 0,3 mm) | — | ≈ 11 N (8 a 14) |
+| Tensión y deformación al pasar | — | ≈ 5 MPa y 0,15 % |
+| Tirón hacia arriba para sacarlo | — | ≈ 7 a 12 N; aceptable 5 a 15 |
+| Empuje para meterlo, con el roce | — | ≈ 14 N; máximo 20 |
+
+- Un brazo de 6 mm con el travesaño actual cedería 3,0 mm en la punta con 10 N. Por eso va de ≥ 9 mm en la raíz a ≥ 6,5 arriba, **con travesaño reforzado**.
+- **Fluencia del PLA:** en reposo la nariz queda casi descargada (0 a 2 N nominal, 5 N en el peor caso, unos 2 MPa). Retiene por forma: si la precarga se relaja, el encastre sigue.
+- **Sacar el celular:** tirar de él hacia arriba desde el lado izquierdo, o abrir la punta del brazo con el pulgar. Sin herramientas.
+
+### Por qué la nariz va de un solo lado
+
+El usuario la quería en los dos si se podía. A la derecha no es robusta:
+
+- La ventana USB-C deja solo la franja de 14 × 2,4 mm como unión. Con un brazo de 79 mm, 10 N adelante o atrás en la punta dan **37 MPa y 6,7 mm**, contra un límite de 20 MPa. Con el alto actual da 19 MPa. La franja no puede engrosarse: detrás pasa la ficha.
+- Dos narices obligan a vencer unos 20 N o a abrir dos brazos separados 164 mm mientras se levanta el celular.
+- El brazo derecho taparía la tapa que asoma sobre él (S Pen o bandeja SIM).
+
+**Con una alcanza:** con la esquina izquierda trabada, para levantar el lado derecho el celular tendría que girar, y su canto choca con la pared derecha tras unos 0,8 mm.
+
+### Cargas
+
+- Celular 234 g. Toque de 10 N en el borde superior: 1 N·m sobre la cola. Vibración continua.
+- Franja derecha: ≤ 20 MPa con 8 N en el tramo de arriba.
+- **Tirón del cable: 10 N desde la PC sin que se mueva la ficha.**
+- **Capas:** paralelas a la pantalla. Brazos, nariz y travesaño flexan a lo largo de ellas. No cargar en z piezas finas.
+
+### Cable
+
+En las fotos 8 y 9 el cable queda apoyado encima del anclaje y de los ganchos: la V era demasiado abierta y poco profunda, y el cable rígido se sale solo. Requisitos nuevos:
+
+1. **Canal de retención a la derecha**, en S vista desde atrás, abierto hacia atrás. Aprovecha la cara trasera del tramo bajo del brazo derecho, ahora más ancho, y sigue por el travesaño. Se entra por el lado de afuera.
+2. Retiene por dos efectos: las curvas (≥ 110° sumados) y un ancho que se cierra apenas hacia el fondo. El cable queda **hundido por completo** y no se sale al soltarlo.
+3. Las paredes no flexan: cede la funda del cable. Se mete con el pulgar, sin herramientas.
+4. **Pasaje para precinto** bajo el canal, como respaldo opcional. El canal debe funcionar sin él.
+5. **Guía de salida a la izquierda:** un tramo corto con la misma sección, hacia la PC. Reemplaza la uña y el poste.
+6. Entre ficha y canal queda un bucle flojo. El cable no estorba al celular, al perno ni a la entrada de la cuna desde atrás.
 
 ## Interfaces and measurements
 
-La interfaz con el arco no cambia. La tabla completa medida sobre las mallas está en `archive/2026-12-29/spec.md`.
-
 | Objeto | Dimensión | Valor | De dónde sale |
 |---|---|---|---|
-| Arco, canaleta | boca / piso / profundidad | 30,0 / 42,0 / 6,0 mm, lados a 45° | malla |
-| Arco, tope y final de la canaleta | s | 0 a 3,0 / 48,0 | malla |
-| Arco, agujero del perno | gota Ø6,0, centro | x = 0, s = 8,0 | malla |
-| Arco, parte más alta | h | 6,0 (rieles); nada por encima | malla |
-| S23 Ultra sin funda | largo × ancho × espesor | 163,4 × 78,1 × 8,9 mm, sin cámaras | ficha de Samsung |
-| Puerto USB-C | centro sobre el apoyo | 39 mm (mitad de 78,1) | **supuesto** centrado; sin medir |
-| Puerto USB-C | centro en el espesor | z = 6,85 (mitad de 8,9 más el labio) | **supuesto** centrado; sin medir |
-| Ficha USB-C, cuerpo plástico | ancho × espesor | máximo de la norma 12,35 × 6,5 mm; hay más grandes. La ventana admite hasta 13 × 8 | norma USB-C; **la del usuario no está medida** |
-| Ficha recta | cuánto sobresale del celular | 25–35 mm, más la curva del cable | estimado |
-| Cable | diámetro | 3,0 a 5,0 mm | rango por defecto; **sin medir** |
-| Cuna actual, cara trasera del travesaño | franja disponible en z = 16,4 | y = 10,2 a 17,2: 7 mm de alto | medido en `out/` |
-| Cuna actual, lengua trasera | cara superior | h ≈ 12,8 junto al celular y 10,5 atrás: baja hacia el fondo, así que el cable tiende a alejarse del celular | medido en `out/` |
-| Botones de encendido y volumen | posición | borde superior, sin nada encima | orientación ya elegida |
+| Soporte, canaleta | boca / piso / profundidad | 30,0 / 42,0 / 6,0 mm, a 45° | malla y `soporte-gttrack` |
+| Soporte, tope; agujero del perno | s = 0 a 3,0; gota Ø6,0 en x = 0, s = 8,0 | — | ídem |
+| Soporte fuera de la canaleta | rieles hasta \|x\| = 31,2; más afuera, nada sobre h = 1 | — | su spec (33) y modelo |
+| Arco original, fuera de los rieles | desde \|x\| = 34, h ≤ 0 | — | medido en la malla |
+| S23 Ultra | largo × ancho × espesor | 163,4 × 78,1 × 8,9 mm, sin cámaras | Samsung |
+| Cantos largos | radio delantero / trasero | 2,8 / 2,2 mm (±0,5), con unos 4 mm planos entre ambos | **medido en foto 6**, escala 8,9 mm |
+| Cantos cortos | radio | 0,8 mm (±0,4) | **medido en foto 6** |
+| Esquina en el plano de la pantalla | radio exterior | 2 mm (±1) | **estimado de foto 1**; la tapa un dedo |
+| Puerto USB-C | altura sobre el celular | 39 mm nominal; en la foto, 40 a 41 (±2) | **medido en foto 6** |
+| Puerto USB-C | en el espesor | centrado (±0,5) | **medido en foto 6** |
+| Ficha real | ancho del cuerpo | ≈ 12 mm (±1); entra hasta el fondo en la ventana v2 | **medido en foto 8** |
+| Cable real, blanco y redondo | diámetro | ≈ 4,1 mm (±0,4) | **medido en foto 9**, escala: uña de 8 mm |
+| Aro de cámara de la esquina | distancia a la punta izquierda | ≈ 3,3 mm (±0,8) | **medido en foto 9**, suponiendo un aro de 15 a 16 mm |
+| Aro de cámara de la esquina | altura sobre el celular | ≈ 58 a 74 mm (±3); sobresale 1 a 2 mm | **estimado de foto 9** |
+| Volumen y encendido | primer botón | ≈ 33 mm desde la punta izquierda | **medido en fotos 1 y 2** |
+| Espalda del celular | stickers | 0,1 a 0,2 mm; alguno llega cerca del borde derecho | **visto en fotos 7 a 9** |
 
-A la altura del puerto, el plano del celular está unos 15–19 mm detrás de s = 0. El aro completo queda delante de ese plano, y ni la ficha ni el cable deben cruzarlo.
+- **Puerto descentrado en la ventana:** parece estar 1 a 2 mm por encima del centro. No se corrige: la medida no es más precisa que ese corrimiento, la ficha real entra y la ventana admite ±3,7 mm con una ficha de 13 mm.
+- **Ningún encaje depende de un radio exacto.** Se comprueba con las variantes de Checks.
 
 ## Critical dimensions
 
-Se conserva la numeración anterior, porque `model.py` la cita. Cambian la 5 y la 14; las 19 a 28 son nuevas.
+Se conserva la numeración que cita `model.py`. Las 22 a 27 se redefinen; las 29 a 38 son nuevas.
 
 | # | Dimensión | Valor | Tolerancia | Fuente | Encaje |
 |---|---|---|---|---|---|
-| 1 | Cola macho: ancho abajo / en el hombro | 41,13 / 29,43 mm, 45° | ±0,1 | cuna original | `sliding` (ajuste original) |
-| 2 | Cola macho: alto | 5,85 mm | ±0,1 | cuna original | `sliding` |
-| 3 | Cola macho: tramo | s = 3,2 a 48,0 | +0 / −0,3 atrás | cuna original | libre |
-| 4 | Agujero del perno en la cuna | Ø6,0; x = 0, s = 8,0 | ±0,1 | cuna original y arco | ver 5 y 6 |
-| 5 | **Perno: Ø del vástago (antes 5,5)** | **5,3 mm** | ±0,1 | revisión, hallazgo 1 | `sliding` |
-| 6 | Perno: interferencia de la cabeza | 0,1–0,2 mm, solo en los nervios | ±0,05 | criterio | `press_fit` leve |
-| 7 | Perno: cuánto entra en el arco | 3,5 mm bajo el piso; **nunca más de 3,9** | +0,4 / −0,5 | malla | libre |
-| 8 | Perno: cabeza bajo el apoyo | hundida 0,2–0,8 mm | — | criterio | libre |
-| 9 | Inclinación de la pantalla | 15° hacia +s | ±0,5° | usuario | — |
-| 10 | Hueco, espesor: juego real | 0,4–0,8 mm sobre 8,9, también en el tramo nuevo | — | Samsung + `tolerances.yaml` | `loose` |
-| 11 | Hueco, largo | 163,4 + 0,4 del lado rígido; el resorte invade 1–2 mm y cede hasta 0,4 más allá del borde | ±0,2 | Samsung + `tolerances.yaml` | `loose` + resorte |
-| 12 | Labios sobre la pantalla | ≤ 3,0 mm, también en la franja y el tramo nuevo | — | criterio | libre |
-| 13 | Apoyos traseros sobre el respaldo | ≤ 3,0 mm | — | criterio | libre |
-| 14 | **Brazo derecho (−x), alto total (antes ≤ 28)** | 57–60 mm sobre el apoyo; quedan ≥ 18 mm de celular libres arriba | — | pedido | libre |
-| 15 | Brazo izquierdo (+x), alto | 55–60 mm sobre el apoyo | — | criterio | libre |
-| 16 | Frente de la cuna, la ficha y el cable | nada delante de s = 0 | +0 | aro completo | libre |
-| 17 | Material entre el apoyo y el hombro | ≥ 4 mm | — | cuna original | libre |
-| 18 | Ancho total de la cuna, sin ficha ni cable | ≤ 193,6 mm | — | cuna original | libre |
-| 19 | Ventana USB-C, a lo alto | de 29 a 49 mm sobre el apoyo: 20 mm, centrada en 39 | ±0,5 | puerto supuesto + ficha de 13 mm, ±3,5 de margen | libre |
-| 20 | Ventana USB-C, en z | desde la cara trasera de la franja (z = 2,4) hacia atrás, **sin nada que la cierre** | ±0,1 | ficha de 8 mm de espesor | libre |
-| 21 | Franja delantera junto a la ventana | ≥ 13 mm de ancho en x (labio incluido) × 2,4 mm de espesor, en todo el alto de la ventana | +0,1 / −0 en el espesor | cálculo de flexión | libre |
-| 22 | Diámetro de cable que aceptan anclaje y ganchos | 3,0 a 5,0 mm | — | por defecto | sin flexar plástico |
-| 23 | Zona del cable y de los ganchos | z ≥ 16,4 (≥ 5 mm detrás del celular) y h ≥ 6,0, sin pasar de s = 48 | — | entrada del celular, arco y soporte futuro | libre |
-| 24 | Anclaje | entre x = −80 y −50 | — | criterio | cuña o fricción, 10 N |
-| 25 | Gancho de salida | entre x = +50 y +80 | — | PC a la izquierda | libre |
-| 26 | Radio de curva que imponen las guías | ≥ 10 mm; ≥ 20 mm en los primeros 30 mm desde la ficha. Sin aristas vivas contra el cable | — | criterio para cable de 5 mm | libre |
-| 27 | Ganchos y anclaje: raíz / alto | ≥ 3,0 mm de espesor × ≥ 8 mm de largo / ≤ 12 mm sobre la cara trasera | — | ≤ 10 MPa entre capas con 10 N | libre |
-| 28 | Alojamiento de la cabeza: holgura en el lado +s | 0,40 mm (antes 0,25) | ±0,05 | revisión, hallazgo 2 | `loose` |
+| 1 | Cola: ancho abajo / en el hombro | 41,13 / 29,43 mm, 45° | ±0,1 | sin cambio | `sliding` |
+| 2 | Cola: alto | 5,85 mm | ±0,1 | sin cambio | `sliding` |
+| 3 | Cola: tramo | s = 3,2 a 48,0 | +0 / −0,3 atrás | sin cambio | libre |
+| 4 | Agujero del perno | Ø6,0; x = 0, s = 8,0 | ±0,1 | sin cambio | ver 5 |
+| 5 a 7 | Perno: Ø5,3; interferencia 0,1 a 0,2; entra 3,5 mm | **idéntico al impreso** | — | sin cambio | v2 |
+| 8 | Cabeza del perno | 0,4 mm bajo el piso; no toca el celular | — | sin cambio | libre |
+| 9 | Inclinación | 15° | ±0,5° | usuario | — |
+| 10 | Juego adelante/atrás, celular asentado | **0** abajo; ≤ 0,1 nominal arriba y ≤ 0,3 en el peor caso | — | pedido | contacto |
+| 11 | Hueco, largo: paredes laterales | 0,3 mm por lado; no son la referencia | ±0,1 | Samsung | `loose` |
+| 12 | Labios sobre la pantalla | ≤ 3,0 mm; el de abajo, 3,0 sobre el piso | — | criterio | libre |
+| 13 | Apoyos traseros sobre la espalda | ≤ 2,5 mm; izquierdo por encima de 54 mm: **≤ 1,5 mm** | — | aro de cámara a 3,3 ± 0,8 | libre |
+| 14 | Brazo derecho, alto | 57 a 59 mm sobre el piso | — | flexión de la franja | libre |
+| 15 | **Brazo izquierdo, alto** | hasta ≤ **5 mm** sobre el borde superior del celular | — | pedido; monitor arriba | libre |
+| 16 | Frente | nada delante de s = 0; hasta 1 mm solo en el refuerzo (29) | — | v2 | libre |
+| 17 | Material entre el piso y el hombro | ≥ 4 mm | — | v2 | libre |
+| 18 | Ancho total | ≤ 193,6 mm; se espera 184,7 | — | v2 | libre |
+| 19 | Ventana USB-C, alto | 28,8 a 49,2 mm **sobre el celular** (29,5 a 49,9 sobre el piso) | ±0,3 | v2 | libre |
+| 20 | Ventana USB-C, en z | abierta hacia atrás desde z = 2,4 | ±0,1 | v2 | libre |
+| 21 | Franja delantera | ≥ 13 mm netos × 2,4 mm | +0,1 / −0 | v2 | libre |
+| 22 | **Cable admitido** | Ø3,6 a 4,6 mm (4,1 ± 0,5) | — | foto 9 | apriete |
+| 23 | **Canal: ancho** | ≈ 3,2 mm en el fondo, ≈ 5,0 en la boca; cada pared se inclina ≤ 6° | ±0,1 | cubre 22 con ±0,2 | cuña |
+| 24 | **Canal: profundidad** | ≥ 9 mm; con Ø4,6 el cable queda ≥ 1 mm bajo el borde | — | v2 se salía | libre |
+| 25 | **Canal de retención** | x = −93 a −55; curvas ≥ 110° en total; radio del eje ≥ 10 mm; entrada con y ≤ 30 mm sobre el piso | — | 10 N | — |
+| 26 | Bucle entre ficha y canal | radio ≥ 20 mm; bocas redondeadas ≥ 1,5 mm | — | cable | libre |
+| 27 | **Paredes del canal** | ≥ 3,0 mm, macizas, con la cara exterior vertical | — | limpieza y 10 N | — |
+| 28 | Alojamiento de la cabeza, lado +s | 0,40 mm | ±0,05 | sin cambio | `loose` |
+| 29 | **Travesaño reforzado** | entre \|x\| ≥ 34 y los brazos baja hasta h = 2,5; nunca menos | ±0,2 | libra soporte (h ≤ 1) y arco (h ≤ 0) | libre |
+| 30 | **Asiento:** altura del celular sobre el piso | 0,7 mm nominal; 0,3 a 1,2 con las variantes | — | cálculo | contacto |
+| 31 | Asiento: rampa trasera | 40° desde la vertical de impresión; cruza el piso 2,25 mm por delante del plano de la espalda | ±0,1 | da la 30 | contacto |
+| 32 | **Zonas de contacto** en los apoyos | 0,15 mm de aprieto lateral por lado; ≥ 6 mm de alto; una por brazo, lo más arriba posible | ±0,05 | cálculo | aprieto leve |
+| 33 | Resto de los apoyos traseros | 0,3 mm de holgura real | ±0,1 | tope | libre |
+| 34 | **Brazo izquierdo, espesor en x** | ≥ 9 mm hasta 30 mm de alto; ≥ 6,5 arriba, en transición gradual | — | rigidez | — |
+| 35 | **Nariz: cuánto pasa la punta del celular** | 1,0 mm | ±0,1 en el modelo; 0,7 a 1,3 real | 5 a 15 N | encastre |
+| 36 | Nariz: caras | la de abajo a 50–60° de la horizontal, apoyada en la esquina; entrada a ≤ 25° de la vertical; punta con radio ≥ 1 | — | absorbe ±0,4 mm de altura | contacto |
+| 37 | Nariz: dónde toca | solo el marco metálico, z ≥ 5; ocupa ≤ 10 mm desde la punta | — | pantalla y botones | libre |
+| 38 | Brazo derecho, tramo bajo | ≥ 9 mm de espesor en x, sin pasar el ancho de la franja | — | rigidez y canal | — |
 
 ## Material and environment
 
-**PLA para la cuna y el perno**, lo único que tiene el usuario. Sirve: uso interior, sin sol directo, y el resorte trabaja con ≤ 1 % de deformación. El respaldo sigue abierto para que el celular ventile mientras carga.
-
-El PLA cede con carga sostenida y es frágil en flexión repetida. Por eso ningún gancho depende de un clip que flexe, y el anclaje se prueba con el cable real.
-
-**Sigue vigente el riesgo del arco en PLA:** va cerca del calor del motor y sus clips flexan. Se recomienda PETG para el arco. Si va en PLA, usarlo primero sin celular, revisarlo tras una hora de juego y luego cada semana.
+**PLA**, lo único que tiene el usuario. Sirve en interior, lejos del motor y sin sol directo. Es frágil en flexión repetida, por eso el encastre se mantiene por debajo de 0,3 % de deformación. No usa fieltro, TPU ni partes móviles.
 
 ## Printer constraints
 
-- **Cama:** entra (214 × 214 mm útiles). El ancho pasa de 177 a unos 184 mm. El alto sigue en 47,9 mm, fijado por la cola.
-- **Orientación de la cuna: no cambia.** La pantalla va contra la cama y la cola hacia arriba. Los brazos, la ventana y la franja son paredes verticales, y las capas quedan a lo largo de la flexión.
-- **Perno:** acostado sobre su cara plana.
-- **Soportes: ninguno**, en ninguna de las dos piezas.
-- **Por qué la ventana no lleva puente trasero.** Se evaluó cerrar el brazo por detrás de la ventana con un puente de 20–28 mm:
-  - Imprime en PLA, pero deja al menos 80 mm² de techo plano, contra el tope de 30 mm².
-  - Bloquea la ficha a 90° hacia atrás, que es la que mejor acomoda este cable.
-  - La ventana abierta no agrega ningún voladizo. El costo es una unión más flexible, y por eso la franja se ensancha (dimensión 21).
-- **Apoyo trasero del tramo nuevo:** cara interna a 45°, como los existentes.
-- **Ganchos y anclaje:** crecen desde la cara trasera del travesaño (z = 16,4), que en la cama mira hacia arriba, y abren hacia +z. Las uñas van a ≤ 45°.
-  - La franja disponible tiene solo 7 mm. Si hace falta más, se ensancha hacia +y con una rampa a 45° por encima de z = 16,4.
-  - Hacia abajo no se puede ensanchar: limita h = 6.
-- **Voladizos ya aceptados:** agujero del perno en gota, techo del alojamiento de la cabeza (20,5 mm²) y rampa delantera de la cola a 45°. La holgura nueva del alojamiento no debe pasar el tope de 30 mm².
-- **Paredes:** ≥ 2,4 mm en travesaño, brazos, franja y raíz de labios; ≥ 3,0 mm en la raíz de los ganchos; ≥ 1,2 mm en el resto. Se aceptan los nervios del perno (0,8 mm) y los filos cortos que explica la revisión anterior.
-- **Curvas:** solo las que guían el cable, y en planta (paredes verticales). Borde de cama con chaflán de 0,4–0,6 mm, salvo en el resorte.
-- **Prueba barata:** cortar una primera impresión a los 15 mm de alto. Ya incluye labios, franja, ventana y casi todos los apoyos traseros. Verificar el calce del celular, que la ficha entre hasta el fondo y que el perno pase. Los ganchos quedan más arriba y no entran en esa prueba.
+- **Cama:** unos 185 × 90 mm de planta y 47,9 mm de alto. Entra en los 214 × 214 útiles.
+- **Orientación:** la misma, pantalla contra la cama. Los brazos y la nariz quedan como paredes verticales y flexan a lo largo de las capas.
+- **Soportes: ninguno.** El usuario los acepta, pero marcan la cara que tocan, y aquí esas caras son de contacto o internas.
+- **Objetivo para caras nuevas o visibles: ≤ 40° desde la vertical**, sin islas, filos ni puntas de menos de 1,2 mm. `check.py` solo avisa desde 45°, así que lo mide el revisor.
+
+### Repaso de los detalles en ángulo
+
+| Detalle | v2 | v3 |
+|---|---|---|
+| Anclaje y ganchos | placas inclinadas, base a 45° y dientes de 0,3 mm: capas levantadas en la foto 7 | se eliminan; canal macizo (22 a 27), que nace de caras ya sólidas |
+| Base del canal donde sobresale del travesaño | rampa a 45° con escalón | rampa ≤ 40° continua desde el apoyo trasero, sin escalón, a ≥ 1,5 mm de la espalda |
+| Apoyos traseros y rampa del asiento | 45° | ≤ 40° |
+| Nariz | — | arranca desde la pared con rampa ≤ 40° |
+| Pasaje para precinto | — | techo a dos aguas, ≤ 40° |
+| Refuerzo del travesaño | — | transición en planta o ≤ 40° |
+| **Flancos de la cola** | en la impresión se inclinan solo **≈ 10°**: la cola crece casi vertical | sin cambio; salen limpios con pared exterior lenta |
+| Rampa delantera de la cola | 45°, oculta en la canaleta | sin cambio, es la interfaz. Bajar velocidad; si queda un reborde, lijarlo |
+| Remate trasero de la cola | cresta fina en las últimas capas | sin cambio; repasar con lija |
+| Techo del alojamiento del perno | puente de 20 mm², oculto | sin cambio; un soporte no se podría sacar bien |
+
+Si alguna cara no puede bajar de 40°, la única con sentido para un soporte es la rampa delantera de la cola: tocaría una cara oculta. No se recomienda, porque puede dejar restos en el encaje.
+
+### Recomendaciones para el slicer
+
+Las define el print-engineer; estos son los puntos de partida.
+
+- **Voladizos:** activar la reducción de velocidad: ≈ 50 mm/s al 25 %, 30 al 50 % y 15 a 20 al 75 % o más. Ventilador al 100 % en voladizos.
+- **Pared exterior:** 50 a 80 mm/s y constante, aceleración moderada. Las líneas desparejas del costado (foto 7) suelen venir de cambios de velocidad entre capas.
+- **Orden de paredes:** interior, exterior, interior, o interior primero. ≥ 5 paredes en brazos y travesaño.
+- **Capa:** 0,16 a 0,20 mm. Tiempo mínimo por capa ≥ 8 s.
+- **Refrigeración:** 100 % desde la capa 3. Nada de abanico reducido en el canal.
+- **Costura:** en las aristas exteriores traseras. Nunca en labios, asiento, zonas de contacto, nariz ni flancos de la cola.
+- **Hilos:** filamento seco, temperatura en la parte baja del rango y evitar cruzar paredes.
 
 ## Open questions
 
-1. ¿Qué parte se diseña? Define todo el modelo. Por defecto: solo la cuna. [blocking]
-   **Answer:** Solo la cuna, sobre el arco original sin modificar.
-2. ¿Celular con funda o sin funda? Define el hueco. Por defecto: sin funda. [blocking]
-   **Answer:** Sin funda, 163,4 × 78,1 × 8,9 mm.
-3. ¿Qué inclinación de pantalla? Define el hueco y la orientación de impresión. Por defecto: 15° fija. [blocking]
-   **Answer:** Fija, 15° hacia atrás.
-4. ¿Qué filamentos hay? Define la traba y la retención. Por defecto: PLA. [blocking]
-   **Answer:** Solo PLA.
-5. ¿Se invierte el celular para que el USB-C quede a la izquierda? Define qué brazo lleva la ventana. Por defecto: no; el encendido quedaría abajo, cerca del centro, sobre el perno y la cola. [blocking]
-   **Answer:** No se invierte. USB-C a la derecha, botones arriba, cable por atrás de derecha a izquierda (request.md, Change 2026-12-29).
-6. ¿Qué ficha tiene el cable, recta o a 90°, y cuánto mide el cuerpo plástico (ancho × espesor)? Define la ventana. Por defecto: hasta 13 × 8 mm, recta o a 90° con salida hacia atrás. En la de 90°, el cuerpo no puede sobresalir más de 4,2 mm hacia la pantalla desde el centro del conector. Conviene la de 90° hacia atrás: la recta sobresale 25–35 mm a la derecha del celular, más la curva. Si la ficha es más grande, medirla con calibre antes de imprimir. [non-blocking]
-   **Answer:** Ficha recta (el usuario no tiene cable en ángulo). Cuerpo de hasta 13 × 8 mm (default). La recta es el caso principal; la de 90° es opcional.
-7. ¿Qué diámetro tiene el cable? Define anclaje y ganchos. Por defecto: de 3,0 a 5,0 mm. Un cable mallado grueso o plano puede no entrar; en ese caso, medirlo con calibre. [non-blocking]
-   **Answer:** Cable estándar: 3,0 a 5,0 mm.
-8. ¿El puerto USB-C está a 39 mm del borde largo? Ubica la ventana. Por defecto: centrado; la ventana tolera ±3,5 mm con una ficha de 13 mm. Se confirma con calibre en un minuto. [non-blocking]
-   **Answer:** (default) centrado, a 39 mm.
-9. El tramo alto del brazo derecho puede tapar parte de los orificios del lado corto (micrófono, parlante o bandeja SIM); no se midió dónde caen. Por defecto: se acepta, porque como dashboard no se usan. [non-blocking]
-   **Answer:** (default) se acepta.
-10. ¿Hay vidrio templado o lámina en la pantalla o el respaldo? Suma espesor y consume el juego. Por defecto: no; se admiten hasta unos 0,4 mm. [non-blocking]
-    **Answer:** (default) sin vidrio ni lámina.
-11. Las holguras de `tolerances.yaml` son genéricas (`calibrated: false`). `/calibrate` haría más confiables la cola, el perno y el hueco. Por defecto: valores genéricos y la prueba de 15 mm. [non-blocking]
-    **Answer:** (default) valores genéricos y prueba de 15 mm.
+Ninguna frena el modelo. Las respuestas anteriores siguen vigentes: solo la cuna, sin funda, 15° fijos, solo PLA, sin invertir el celular y ficha recta.
+
+1. ¿Los radios de los cantos y de la esquina son los de las fotos? Cambian la altura del asiento y la nariz. Por defecto: 2,8 / 2,2 / 0,8 / 2 mm; el diseño admite las variantes de Checks. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
+2. ¿El cable mide 4,1 mm? Define el canal. Por defecto: Ø3,6 a 4,6, medido en foto. Fuera de ese rango se usa el pasaje para precinto. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
+3. ¿El aro de la cámara está a 3,3 mm de la punta? Limita el apoyo izquierdo. Por defecto: apoyo ≤ 1,5 mm desde 54 mm de alto, con al menos 1 mm libre en el peor caso medido. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
+4. ¿Los stickers llegan hasta el borde? Un borde de sticker bajo el apoyo derecho puede rozar y despegarse. Por defecto: se acepta, porque el contacto queda en el primer medio milímetro del canto. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
+5. ¿La tapa que asoma sobre el brazo derecho es la del S Pen o la bandeja SIM? No cambia el modelo. Por defecto: no se tapa más que en v2. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
+6. `tolerances.yaml` no está calibrado. `/calibrate` haría más confiables los aprietos. Por defecto: valores genéricos y diseño inclinado hacia el aprieto, que se corrige lijando. Sin piezas de prueba, por pedido del usuario. [non-blocking]
+   **Answer:** (default) el usuario pidió asumir y no preguntar.
 
 ## Checks
-
-`bodies: 1` vale para cada archivo exportado: `cuna` y `perno` se verifican por separado. No se declara `bbox`, porque la spec solo fija máximos (dimensión 18). El revisor verifica con secciones la interfaz, la ventana, la franja y los ganchos, y comprueba que las dimensiones 1 a 4 sigan iguales a las del modelo archivado.
 
 ```yaml
 bodies: 1
 tolerance: 0.1
 min_wall_mm: 1.2
 supports: false
-max_overhang_mm2: 30   # solo el techo del alojamiento de la cabeza y el agujero del perno
+max_overhang_mm2: 30   # solo el techo del alojamiento y el agujero del perno
+parts:
+  cuna: {bodies: 1, bbox: {z: 47.9}}
+  perno: {bodies: 1, bbox: {x: 16.87, y: 7.6, z: 6.6}}
 ```
+
+El revisor comprueba además:
+
+1. **Interfaz:** cola, agujero y alojamiento iguales a `archive/2026-12-29/model-v2.py`; perno idéntico al de v2.
+2. **Celular simulado** de 163,4 × 78,1 × 8,9 con los radios nominales, asentado contra los labios y la rampa. Repetir con radio trasero 1,8 y 2,6, radio corto 0,4 y 1,2, y esquina 1 y 3. Informar altura, juego y aprieto. Debe haber siempre contacto abajo y nariz enganchada.
+3. **Entrada desde arriba:** el recorrido solo interfiere en las zonas de contacto y la nariz, con los valores de 32 y 35. Los aros de cámara, con 2 mm de saliente, no tocan nada.
+4. **Rigidez** recalculada con las secciones reales, incluido el travesaño: ≤ 0,5 mm con 10 N a 50 mm.
+5. **Ficha** de 13 × 8 mm corrida ±3,5 mm: pasa por la ventana.
+6. **Cable** Ø3,6, 4,1 y 4,6 en el canal: aprieta en las dos paredes y queda bajo el borde.
+7. **Montaje:** cuna deslizada desde atrás en el `soporte` real, con 0 mm³ de intersección en todo el recorrido.
+8. **Caras visibles** a más de 40°: listarlas con posición y área.
 
 ## Out of scope
 
-- **Cordón de seguridad y apoyos de fieltro:** descartados por el usuario. No se proponen de nuevo ni se les deja lugar.
-- **Soporte propio en dos mitades atornilladas, con unos 45 mm de elevación.** Es el próximo paso y espera las medidas de la base que tiene que tomar el usuario. Condiciona este cambio solo en dos puntos:
-  - La cola de milano y el perno **no cambian** (dimensiones 1 a 4 y 7).
-  - El cable queda por encima de h = 6 y no pasa de s = 48, para que la cuna sirva sin cambios sobre ese soporte.
-- Modificar el arco original (licencia CC BY-NC-ND) o usar sus piezas de TPU.
-- El cable, su largo y su recorrido desde la cuna hasta la PC. Tiene que ser de datos si SimHub se conecta por USB.
-- Fichas a 90° con salida hacia arriba o hacia abajo, cables planos, carga inalámbrica y MagSafe.
-- Sacar el S Pen con el celular puesto: puede quedar tapado por el tramo bajo del brazo derecho.
-- Otros celulares, uso con funda, inclinación ajustable, uso vertical y configurar SimHub.
+- Cambiar el soporte del GT Track, la cola, el tope o el perno. No hace falta reimprimir el perno.
+- Nariz en el brazo derecho, por las razones de "Por qué la nariz va de un solo lado".
+- Resorte, partes móviles o regulables, fieltro, TPU y cordón de seguridad.
+- Piezas de prueba y cortes parciales de impresión.
+- Fichas a 90° hacia arriba o abajo, cables planos o de más de 4,6 mm sin precinto, y el precinto en sí.
+- Usar el S Pen o la bandeja SIM con el celular puesto.
+- Otros celulares, uso con funda o vertical, y configurar SimHub.

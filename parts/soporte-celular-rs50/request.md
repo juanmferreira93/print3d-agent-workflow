@@ -50,3 +50,26 @@ El usuario mandó dos fotos del parante izquierdo: caño interior telescópico d
 "Capaz que podemos usar estos caños, incluso aprovechar los tornillos. Pues esos tornillos tienen rosca adentro. [...] podemos hacer un acople para ahí, que se enrosque ahí y de ahí salga el soporte [...]. Ese caño está metido enfundado dentro de un caño de 4x4 [...] ese caño tiene 35 milímetros, 35 por 35, y la saliente de ahí de la arandela de los tornillos es de 1 milímetro más o menos. Pero podemos hacer algo para que encastre ahí, que no tiene que ser cerrado, que lo podamos meter por el costado, tipo una C, y lo apretamos con esos mismos tornillos."
 "Del centro de un tornillo al otro hay 15 milímetros."
 "Capaz que usamos dos." (interpretado como dos tornillos)
+
+## Change 2026-12-29 (v3): la cuna impresa queda suelta
+
+"el soporte en general quedó bastante bien. pero esta cono muy suelto. tiene juego. sobre todo abajo no aprieta. también boto q donde está el botón (izq) para aflojar. queda muy débil y se abre. tiene juego esa pared"
+
+Video y fotogramas de la cuna v2 impresa con el celular puesto: cuna-v2-impresa.mp4 y .png, en la carpeta de originales. Se ve:
+- brazo izquierdo: junto a la lengüeta queda solo una pared fina; el brazo se abre y deja luz contra el celular;
+- borde de abajo: el canto largo del S23 Ultra es redondeado y el labio de 2,5 mm casi no lo toca, así que el celular cabecea;
+- el celular se mueve adelante y atrás con la mano.
+
+Preferencias ya dichas: fijo, sin partes que se aflojen, sin fieltro, solo PLA, sin funda, menos pruebas de impresión. La interfaz con el soporte (cola, tope, perno) NO cambia: el soporte ya está entregado y puede estar imprimiéndose.
+
+Seis fotos más de la cuna v2 con el celular (cuna-v2-foto-1.jpg a -6.jpg): en la 1 el brazo izquierdo se abre al tirar con el dedo; en la 5 y la 6 se ve de costado el perfil del celular, la luz contra el labio delantero y el puerto USB-C dentro de la ventana.
+
+"me gustaría también q al menos en uno de los bordes llegue hasta arriba y lo apriete. cono q entre encastrado"
+
+Interpretación: el brazo izquierdo (+x, sin USB-C) llega hasta el borde de arriba del celular y lo retiene con un encastre leve al bajar ("clic").
+
+"si se puede meter ese mecanismo de los dos lados genial. sino con uno está bien"
+
+Foto cuna-v2-foto-7.jpg (atrás, anclaje del cable): "También sigo teniendo algunos detalles de impresión con esas cosas en ángulo y demás. Ahí o revisemos los modelos para evitar ese tipo de cosas, o mejoremos la configuración del slicer poniéndole algún soporte o algo de eso. O sea, no hay problema de usar soportes, pero ese tipo de superficies que quedan feas así no me convencen."
+
+Fotos cuna-v2-foto-8.jpg y -9.jpg (cable real puesto, desde atrás): "Y esta parte de donde agarra el cable quedó más o menos, la verdad que no cumple bien su función. Habría que rediseñar o buscar alguna otra vuelta."
