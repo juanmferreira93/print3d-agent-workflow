@@ -73,3 +73,5 @@ Interpretación: el brazo izquierdo (+x, sin USB-C) llega hasta el borde de arri
 Foto cuna-v2-foto-7.jpg (atrás, anclaje del cable): "También sigo teniendo algunos detalles de impresión con esas cosas en ángulo y demás. Ahí o revisemos los modelos para evitar ese tipo de cosas, o mejoremos la configuración del slicer poniéndole algún soporte o algo de eso. O sea, no hay problema de usar soportes, pero ese tipo de superficies que quedan feas así no me convencen."
 
 Fotos cuna-v2-foto-8.jpg y -9.jpg (cable real puesto, desde atrás): "Y esta parte de donde agarra el cable quedó más o menos, la verdad que no cumple bien su función. Habría que rediseñar o buscar alguna otra vuelta."
+
+Sobre las fotos del modelo v3: "dale, me gusta así, pasame el archivo cuando esté". Se corrige lo que pidió la revisión sin cambiar el aspecto.

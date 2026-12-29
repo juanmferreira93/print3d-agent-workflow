@@ -32,7 +32,7 @@ PARAMS = dict(
     ramp_deg=45.0,          # rampa del frente de la cola, en impresión
     # --- marco ---
     rest_y=14.4,            # spec Ejes — piso del asiento; da spec #17 (≥ 4 mm)
-    body_z=16.4,            # fondo de travesaño y brazos
+    body_over=5.1,          # travesaño y brazos: cuánto pasan la espalda del celular
     side_gap=0.3,           # spec #11 — hueco lateral, por lado
     lean=40.0,              # spec #31 y Printer constraints — inclinación máxima de las rampas, desde la vertical
     brace_x=34.0,           # spec #29 — desde acá hacia afuera baja el travesaño
@@ -59,10 +59,13 @@ PARAMS = dict(
     back_right=2.0,         # spec #13 (≤ 2.5)
     back_left=1.5,          # spec #13 (≤ 1.5 por encima de 54 mm): igual en todo el brazo, sin escalón
     back_gap=0.3,           # spec #33 — holgura real en el espesor
-    grip=0.20,              # spec #32 (0.15 ±0.05) — aprieto lateral; del lado firme: con esquina de radio 1 el juego queda ≤ 0.3
+    grip=0.30,              # spec #32 (0.30 ±0.05) — aprieto lateral, por lado
     grip_left_y=(68.0, 75.5),   # spec #32 (≥ 6 mm) — zona izquierda sobre el piso; la derecha es el tramo alto
-    grip_lead=1.8,          # entrada de los apoyos: cuánto abren en z ...
-    grip_lead_len=2.2,      # ... y en qué alto
+    grip_ramp=2.0,          # la zona izquierda empieza con una rampa de este alto
+    grip_ease=0.7,          # entrada suave del tramo alto derecho: cuánto abre en z ...
+    grip_ease_len=1.6,      # ... y en qué alto, justo encima de su zona (≈ 20° en planta)
+    grip_lead=1.8,          # entrada de los apoyos: cuánto abren en z en la punta ...
+    grip_lead_len=2.5,      # ... y en qué alto, contando la entrada suave; deja la zona derecha en ≥ 6 mm
     # --- brazo derecho y ventana USB-C ---
     right_h=58.5,           # spec #14 (57 a 59)
     window_y0=29.5,         # spec #19 — sobre el piso
@@ -77,16 +80,18 @@ PARAMS = dict(
     left_thick_h=32.0,      # desde acá se afina
     taper_r=60.0,           # radio del quiebre de la cara exterior
     nose_in=1.1,            # spec #35 (1.0 ±0.1) — cuánto pasa la punta del celular; del lado firme
-    nose_grip=0.0,          # invasión lateral de la nariz sobre la esquina, en reposo: justo apoyada; retiene por forma
+    nose_grip=0.10,         # invasión lateral de la nariz sobre la esquina, en reposo: compensa lo que la zona abre el brazo
     nose_deg=55.0,          # spec #36 (50 a 60) — cara de abajo, desde la horizontal
     nose_entry_deg=25.0,    # spec #36 (≤ 25) — cara de entrada, desde la vertical
+    nose_entry_min=0.35,    # la cara de entrada termina en la pared, al menos esto por debajo de la punta del brazo
     nose_r=1.2,             # spec #36 (≥ 1)
     nose_z=5.0,             # spec #37 — la nariz completa empieza acá
     nose_lean=38.0,         # su arranque desde la pared (≤ 40)
     # --- canal del cable (spec #22 a #27) ---
     chan_floor_w=3.1,       # spec #23 (3.2 ±0.1): lo más angosto, para que Ø3.6 apriete
     chan_slope=0.19,        # spec #23 — cuánto abre por mm; 5.4° por pared (≤ 6)
-    chan_depth=10.5,        # spec #24 (≥ 9)
+    chan_mouth_w=5.0,       # spec #23 — ancho en la boca: desde ahí las paredes siguen paralelas
+    chan_depth=12.5,        # spec #24 (≥ 9) — en el eje; la pared de abajo queda ≈ 1 mm más corta
     chan_wall=3.0,          # spec #27 (≥ 3)
     wave_len=38.0,          # spec #25 — largo de la retención, desde el borde exterior derecho
     wave_n=4,               # curvas en ese largo
@@ -239,10 +244,14 @@ def layout(p):
     ent = cx * m[0] + cy * m[1] + rt
     det = n[0] * m[1] - n[1] * m[0]
     tip = ((low * m[1] - n[1] * ent) / det, (n[0] * ent - m[0] * low) / det)
+    entry_y = (ent - wall * m[0]) / m[1]
+    if entry_y > y_top - p["nose_entry_min"]:
+        raise ValueError(f"left_h={p['left_h']} no deja lugar a la nariz y su entrada: "
+                         f"mínimo {entry_y - rest + p['nose_entry_min']:.2f}")
     # canal del cable, en (h, s) montados
     wave = p["wave_len"] / (2 * p["wave_n"] * p["wave_r"])          # seno del ángulo de cada curva
     amp = p["wave_r"] * (1 - sqrt(1 - wave ** 2))
-    w1 = p["chan_floor_w"] + p["chan_depth"] * p["chan_slope"]
+    w1 = p["chan_mouth_w"]
     hc = p["brace_h"] + p["chan_wall"] + w1 / 2 + amp
     # el piso deja chan_wall hasta la rampa del asiento, en la cresta de la onda
     a, h_hi = radians(p["tilt"]), hc + p["chan_floor_w"] / 2 + amp
@@ -252,9 +261,9 @@ def layout(p):
     h_up = hc + w1 / 2 + amp
     s_up = (zt + (h_up - p["rail_h"]) * sin(a)) / cos(a)
     y_pad = to_print(p, s_up, h_up)[0] + p["chan_wall"] / cos(a + p["chan_slope"] / 2)
-    return dict(half=half, wall=wall, back=back, x_out=x_out, x_r=x_r, y_top=y_top, rise=rise, side_z=side_z,
+    return dict(half=half, wall=wall, back=back, top=back + p["body_over"], x_out=x_out, x_r=x_r, y_top=y_top, rise=rise, side_z=side_z,
                 nose_tip=tip, nose_wall_y=(low - wall * n[0]) / n[1], nose_y=cy,
-                entry_y=(ent - wall * m[0]) / m[1], entry_x=(ent - y_top * m[1]) / m[0],
+                entry_y=entry_y, entry_x=(ent - y_top * m[1]) / m[0],
                 wave=wave, amp=amp, hc=hc, s_f=s_f, zt=zt, y_pad=y_pad,
                 pad_r=(x_r, x_r + p["wave_len"]), pad_l=(x_out - p["wave_len"] * p["exit_n"] / p["wave_n"], x_out))
 
@@ -264,7 +273,7 @@ def cradle(p):
     a = radians(p["tilt"])
     g = layout(p)
     half, wall, back, x_out, x_r, y_top = (g[k] for k in ("half", "wall", "back", "x_out", "x_r", "y_top"))
-    rest, top, lt, ls = p["rest_y"], p["body_z"], p["lip_t"], p["lip_side"]
+    rest, top, lt, ls = p["rest_y"], g["top"], p["lip_t"], p["lip_side"]
     y_w0, y_w1, y_r = rest + p["window_y0"], rest + p["window_y1"], rest + p["right_h"]
     c, e, ey, wr = p["corner"], p["entry"], p["entry_len"], p["window_r"]
 
@@ -282,7 +291,8 @@ def cradle(p):
     strip = _plate([(x_r, rest), (-wall + ls, rest), (-wall + ls, y_r, p["lip_r"]), (x_r, y_r, c)], 0, lt)
     body = frame + upper + strip
     roots = [ed for ed in body.edges() if abs(ed.bounding_box().min.Z - lt) < 1e-4 and abs(ed.bounding_box().max.Z - lt) < 1e-4
-             and ed.length > 5 and ed.center().X < -wall and min(abs(ed.center().Y - y) for y in (y_w0, y_w1)) < 0.01]
+             and ed.center().X < -wall and (ed.length > 5 and min(abs(ed.center().Y - y) for y in (y_w0, y_w1)) < 0.01
+                                            or abs(ed.center().Y - y_w0 + ey / 2) < 0.01)]  # y al pie del chaflán de entrada
     body = fillet(roots, p["window_root_r"])
     corners = [ed for ed in body.edges().filter_by(Axis.Z) if ed.length > 5 and abs(ed.center().X - x_r) < 0.01
                and min(abs(ed.center().Y - y) for y in (y_w0, y_w1)) < 0.01]
@@ -309,9 +319,9 @@ def cradle(p):
     # Apoyos de los brazos: tope con back_gap y, arriba, la zona de contacto con grip
     loose, tight, lead, n = p["back_gap"], -p["grip"] / t, p["grip_lead"], p["grip_lead_len"]
     zone0, zone1 = (rest + y for y in p["grip_left_y"])
-    body += _ledge(p, +1, p["back_left"], [(rest, loose), (zone0 - 2, loose), (zone0, tight), (zone1, tight), (y_top, lead)])
+    body += _ledge(p, +1, p["back_left"], [(rest, loose), (zone0 - p["grip_ramp"], loose), (zone0, tight), (zone1, tight), (y_top, lead)])
     body += _ledge(p, -1, p["back_right"], [(rest, loose), (y_w0 - n, loose), (y_w0, lead)])
-    body += _ledge(p, -1, p["back_right"], [(y_w1, tight), (y_r - n, tight), (y_r, lead)])
+    body += _ledge(p, -1, p["back_right"], [(y_w1, tight), (y_r - n, tight), (y_r - n + p["grip_ease_len"], tight + p["grip_ease"]), (y_r, lead)])
 
     # Nariz: nace de la pared con una rampa y encastra sobre la esquina del celular
     nose = _plate([(wall + 2, g["nose_wall_y"]), (wall, g["nose_wall_y"]), (*g["nose_tip"], p["nose_r"]),
@@ -383,12 +393,12 @@ def _ledge(p, sign, reach, stops):
     x_in, x_w = g["half"] - reach, g["wall"] + p["entry"]
     z_at = lambda x, dz: g["side_z"] + dz + (g["half"] - x) / t
     secs = [make_face(Polyline(*[(sign * x, y, z) for x, z in (
-        (x_w, z_at(x_w, dz)), (x_in, z_at(x_in, dz)), (x_in, p["body_z"]), (x_w, p["body_z"]))], close=True)) for y, dz in stops]
+        (x_w, z_at(x_w, dz)), (x_in, z_at(x_in, dz)), (x_in, g["top"]), (x_w, g["top"]))], close=True)) for y, dz in stops]
     out = loft(secs[:2], ruled=True)
     for i in range(1, len(secs) - 1):
         out += loft(secs[i:i + 2], ruled=True)
     # las puntas llevan el mismo chaflán trasero que el brazo
-    top, k = p["body_z"], p["rear_edge"]
+    top, k = g["top"], p["rear_edge"]
     for (y, _), d in ((stops[0], -1), (stops[-1], 1)):
         if y > p["rest_y"]:
             xs = sorted((sign * (x_in - 1), sign * (x_w + 1)))
@@ -435,16 +445,18 @@ def _cable_pad(p, g, body, x0, x1, n, up):
     z_s = g["back"] - p["seat_in"]
     pad = _yz([(-20, z_s), (rest, z_s), (y1, z_s + (y1 - rest) / t), (y1, zt), (-20, zt)], x0, x1)
     pad = chamfer([ed for ed in pad.edges().group_by(Axis.Z)[-1] if ed.center().Y > 0], p["rear_edge"])
-    s1, w0 = p["chan_depth"] + 4, p["chan_floor_w"]
+    s1, w0, w1 = p["chan_depth"] + 4, p["chan_floor_w"], p["chan_mouth_w"]
+    sm = (w1 - w0) / p["chan_slope"]                # hasta acá abre en cuña; después, paredes paralelas
     m = _mounted(p)
-    cut = loft([_wave(p, g, x0, x1, n, up, w0, g["s_f"]), _wave(p, g, x0, x1, n, up, w0 + s1 * p["chan_slope"], g["s_f"] + s1)], ruled=True)
+    at = lambda w, d: _wave(p, g, x0, x1, n, up, w, g["s_f"] + d)
+    cut = loft([at(w0, 0), at(w1, sm)], ruled=True) + extrude(at(w1, sm), amount=s1 - sm, dir=(0, 0, 1))
     body = body + pad - (m * cut & Pos((x0 + x1) / 2, 0, 0) * Box(x1 - x0, 400, 400))
     rim = [ed for ed in body.edges() if abs(ed.bounding_box().min.Z - zt) < 1e-4 and x0 < ed.center().X < x1 and _in_channel(p, g, ed)]
     body = fillet(rim, p["rim_r"])
     if up > 0:                                      # pasaje para precinto, en el primer valle de la retención
         r, sn = p["wave_r"], g["wave"]
         xt, w, d = x0 + 3 * r * sn, p["tie_w"] / 2, p["tie_t"]
-        s0, h1 = g["s_f"] - p["tie_sink"], g["hc"] - g["amp"] + (w0 + p["chan_depth"] * p["chan_slope"]) / 2 + p["tie_notch"]
+        s0, h1 = g["s_f"] - p["tie_sink"], g["hc"] - g["amp"] + w1 / 2 + p["tie_notch"]
         prof = [(xt - w, s0), (xt + w, s0), (xt + w, s0 + d), (xt, s0 + d + w / tan(radians(p["tie_roof"]))), (xt - w, s0 + d)]
         hole = extrude(make_face(Polyline(*[(x, -20, s) for x, s in prof], close=True)), amount=20 + g["hc"], dir=(0, 1, 0))
         slot = Pos(xt, (g["hc"] + h1) / 2 - 1, s0 + 20) * Box(2 * w, h1 - g["hc"] + 2, 40)
@@ -456,7 +468,7 @@ def _in_channel(p, g, ed):
     """El centro de la arista está cerca del eje del canal."""
     a, c = radians(p["tilt"]), ed.center()
     h = c.Y * cos(a) - (c.Z - p["rail_h"] * sin(a)) * sin(a)
-    return abs(h - g["hc"]) < g["amp"] + 0.5 + (p["chan_floor_w"] + p["chan_depth"] * p["chan_slope"]) / 2
+    return abs(h - g["hc"]) < g["amp"] + 0.5 + p["chan_mouth_w"] / 2
 
 
 def pin(p):

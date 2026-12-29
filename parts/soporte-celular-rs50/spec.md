@@ -147,12 +147,12 @@ Se conserva la numeración que cita `model.py`. Las 22 a 27 se redefinen; las 29
 | 29 | **Travesaño reforzado** | entre \|x\| ≥ 34 y los brazos baja hasta h = 2,5; nunca menos | ±0,2 | libra soporte (h ≤ 1) y arco (h ≤ 0) | libre |
 | 30 | **Asiento:** altura del celular sobre el piso | 0,7 mm nominal; 0,3 a 1,2 con las variantes | — | cálculo | contacto |
 | 31 | Asiento: rampa trasera | 40° desde la vertical de impresión; cruza el piso 2,25 mm por delante del plano de la espalda | ±0,1 | da la 30 | contacto |
-| 32 | **Zonas de contacto** en los apoyos | 0,15 mm de aprieto lateral por lado; ≥ 6 mm de alto; una por brazo, lo más arriba posible | ±0,05 | cálculo | aprieto leve |
+| 32 | **Zonas de contacto** en los apoyos | 0,30 mm de aprieto lateral (antes 0,15; revisión v3, hallazgo 2: la queja del usuario es el juego) por lado; ≥ 6 mm de alto; una por brazo, lo más arriba posible | ±0,05 | cálculo | aprieto leve |
 | 33 | Resto de los apoyos traseros | 0,3 mm de holgura real | ±0,1 | tope | libre |
 | 34 | **Brazo izquierdo, espesor en x** | ≥ 9 mm hasta 30 mm de alto; ≥ 6,5 arriba, en transición gradual | — | rigidez | — |
 | 35 | **Nariz: cuánto pasa la punta del celular** | 1,0 mm | ±0,1 en el modelo; 0,7 a 1,3 real | 5 a 15 N | encastre |
 | 36 | Nariz: caras | la de abajo a 50–60° de la horizontal, apoyada en la esquina; entrada a ≤ 25° de la vertical; punta con radio ≥ 1 | — | absorbe ±0,4 mm de altura | contacto |
-| 37 | Nariz: dónde toca | solo el marco metálico, z ≥ 5; ocupa ≤ 10 mm desde la punta | — | pantalla y botones | libre |
+| 37 | Nariz: dónde toca | solo el marco metálico, z ≥ 3,5 (antes 5; revisión v3-2, hallazgo 1); ocupa ≤ 10 mm desde la punta | — | pantalla y botones | libre |
 | 38 | Brazo derecho, tramo bajo | ≥ 9 mm de espesor en x, sin pasar el ancho de la franja | — | rigidez y canal | — |
 
 ## Material and environment
