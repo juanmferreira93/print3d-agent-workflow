@@ -54,3 +54,7 @@ Corrección de la estimación anterior: con las dos fotos calibradas por perspec
 ## Change 2026-12-29: versión final
 
 Mismos parámetros. Se corrigen los hallazgos menores 1 y 4 de review-1 y se agrega un cuerpo chico, `encastre`, para probar la canaleta con la cuna y el perno antes de imprimir la pieza grande (hallazgo 3).
+
+### C de prueba montada (2026-12-29, source/c-montada.jpg)
+
+"la c quedó espectacular". Impresa y atornillada al caño con los dos M8 y sus arandelas, justo encima del caño de 40 y debajo de la placa.
