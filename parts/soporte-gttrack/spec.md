@@ -21,7 +21,7 @@ Se eliminan `acople`, `eslabon`, `brazo`, `cabezal`, `separador` y toda la torni
 - **t**: a lo largo del caño, hacia arriba. **b**: perpendicular a la cara de agujeros, positivo hacia el conductor.
 - **Punto de referencia (R)**: punto medio entre los dos M8, sobre la cara de agujeros, en x = 0. Altura, alcance y fondo se miden desde R, con ejes **horizontales y verticales reales**, no con los del caño.
 - **Cara exterior**: la izquierda, donde apoya la placa del volante. **Cara interior**: la derecha, del lado de las piernas.
-- **s, h**: los de la cuna. s va del conductor hacia el fondo; h es la altura sobre el piso de la canaleta. El centro del celular está en h ≈ 49, s ≈ 19.
+- **s, h**: los de la cuna. s va del conductor hacia el fondo; h es la altura sobre el piso de la canaleta. El centro del celular está en h ≈ 50,2, s ≈ 19.
 
 ### Parámetros de posición
 
@@ -46,7 +46,7 @@ El usuario rechazó las uniones regulables porque se sueltan con el tiempo. Una 
 
 - **Resistencia:** con el eje del caño vertical en la impresión, el brazo es una pared parada. El peso y el empuje lateral trabajan a lo largo de las capas.
 - **Soportes:** el brazo arranca apoyado en la cama y su borde inferior sube a 45° hasta la canaleta. No hacen falta.
-- **Cama:** con los valores por defecto entra girada en diagonal: unos 185 × 185 mm de planta y 150 mm de alto.
+- **Cama:** con los valores por defecto entra girada en diagonal: unos 186 × 185 mm de planta y 130 mm de alto.
 - **Aflojamiento:** desaparecen tres uniones y nueve piezas de ferretería.
 
 La contra es que un valor equivocado obliga a reimprimir la pieza grande. Por eso `prueba` va primero.

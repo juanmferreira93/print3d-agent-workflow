@@ -1,16 +1,26 @@
-"""Soporte regulable de la cuna del celular para el caño de 35 del GT Track. Spec: spec.md.
+"""Soporte fijo de la cuna del celular para el caño de 35 del GT Track. Spec: spec.md.
 
-Ejes del caño (los de impresión de `prueba` y `acople`): X = x, lateral, + hacia la izquierda del
-conductor, 0 en el centro del caño; Y = b, + hacia el conductor; Z = t, a lo largo del caño, 0 en el
-extremo inferior de la C. Las posiciones x de todos los cuerpos se calculan una sola vez, en `stack`.
-Tornillos de U1, U2 y U3: M6 × 40.
+Cuerpos: `prueba` (solo la C) y `soporte` (C + brazo + canaleta, una pieza).
+Ejes del caño (los de impresión): X = x, lateral, + hacia la izquierda del conductor, 0 en el centro
+del caño; Y = b, + hacia el conductor; Z = t, a lo largo del caño, 0 en el extremo inferior de la C.
+Ejes de la canaleta: c = hacia la izquierda de la cuna, s = del conductor al fondo, h = sobre el piso.
+`soporte` se exporta girado sobre la cama; `bed_pose` da ese giro.
 """
-from math import cos, pi, radians, sin, sqrt
+from math import asin, atan2, cos, hypot, radians, sin, sqrt, tan
 
 from build123d import *
 
 PARAMS = dict(
-    # --- caño y C: compartidos por prueba y acople ---
+    # --- posición del celular: lo único que se cambia al volver a medir ---
+    inclinacion=37.3,       # request.md, Medidas del usuario — ° desde la vertical, arriba hacia el conductor (0 a 45)
+    altura=150.0,           # request.md, Medidas del usuario — centro del celular sobre R (120 a 200)
+    alcance=165.0,          # spec Parámetros — centro del celular a la izquierda de R (130 a 200)
+    giro=20.0,              # spec Parámetros — ° de la pantalla hacia el conductor (0 a 22)
+    fondo=0.0,              # spec Parámetros — hacia el conductor (+); cambiarlo exige revisar otra vez
+    caida_lateral=0.0,      # spec Parámetros — ° si el caño, visto de frente, se va arriba a la izquierda (+) (−3 a 3)
+    phone_h=50.24,          # centro del celular sobre el piso de la canaleta, medido en la cuna (la spec dice ≈ 49)
+    phone_s=19.0,           # ídem, desde el frente de la canaleta
+    # --- caño y C: compartidos por prueba y soporte ---
     tube_w=35.0,            # spec Interfaces — caño interior
     tube_gap=0.4,           # spec #1, tolerances: loose — por lado
     c_t=12.0,               # spec #2 — de la cara del caño al apoyo de la arandela
@@ -23,7 +33,7 @@ PARAMS = dict(
     c_above=13.0,           # spec #7 (≤ 13) — lengüeta central, sobre el tornillo superior
     c_above_side=8.0,       # spec #7 (≤ 8) — costados y todo lo que queda afuera del caño
     tab_half=8.0,           # medio ancho de la lengüeta arriba; baja a 45° hasta los costados
-    embrace=30.0,           # spec #8 (25 a 32) — cuánto abraza el acople
+    embrace=30.0,           # spec #8 (25 a 32) — cuánto abraza `soporte`
     embrace_test=15.0,      # spec Primera prueba — costados cortos de la prueba
     side_t=5.5,             # spec #9 (5 a 6)
     entry=1.5,              # chaflán de entrada de los costados
@@ -31,93 +41,41 @@ PARAMS = dict(
     arrow_h=13.0,
     arrow_x=-16.0,
     arrow_depth=0.6,        # tolerances: text_emboss_mm
-    # --- barras: mismas medidas en acople, eslabon y brazo ---
-    bar_w=45.0,             # ancho de barras y uniones (spec #14: ≥ 40)
-    slope=0.92,             # avance de conos y chaflanes redondos por mm de alto: el facetado no pasa de 45°
-    edge=2.0,               # spec Printer constraints — chaflán ≥ 2 hacia la pierna
+    edge=2.0,               # spec Printer constraints — chaflán ≥ 2 hacia la pierna; el mismo en todo el brazo
     foot=0.5,               # spec Printer constraints — chaflán de cama (0.4 a 0.6)
-    # --- dentado de U1 y U2 ---
-    joint_d=41.0,           # spec #11 (≥ 40)
-    teeth_u1=40,            # spec #11 — paso 9°
-    teeth_u2=36,            # spec #11 — paso 10°; con U1 a 9° se nivela de a 1°
-    tooth_in=15.0,          # radio interior del dentado, a la altura del centro de la otra pieza
-    tooth_c=0.4,            # crestas truncadas a esta altura del plano medio
-    hub_gap=0.4,            # aire entre los centros, dentro del dentado
-    ef_relief=0.3,          # alivio de pie de elefante: ensancha el fondo de los valles del brazo
-    ef_from=0.1,            # el alivio empieza a esta profundidad bajo el plano medio
-    u1_clear=20.5,          # spec #10 (≥ 20) — de la cara exterior del caño al eslabon
-    # --- tornillos M6 ---
-    m6_len=40.0,            # spec Tornillería — un solo largo
-    m6_hole_v=6.6,          # spec #16, tolerances: 6 + 0.4 + 0.2
-    m6_hole_h=6.7,          # spec #16, tolerances: 6 + 0.4 + 0.3, en gota
-    m6_washer_t=1.6,        # arandela ancha DIN 9021
-    m6_washer_r=9.0,
-    nut_af=10.0,            # spec #17
-    nut_gap=0.2,            # spec #17 (0.15 a 0.25) — por lado
-    nut_h=6.0,              # spec #17 — autofrenante
-    nut_past=1.2,           # cuánto asoma la punta después de la tuerca
-    # --- eslabon ---
-    link_l=110.0,           # spec #12
-    link_t=20.0,            # spec #14 (≥ 16)
+    slope=0.92,             # avance del chaflán de cama por mm de alto: apenas más parado que 45°
     # --- brazo ---
-    arm_t=24.0,             # espesor del tramo horizontal
-    arm_flange=18.8,        # espesor de la brida de U2: la punta del M6 queda dentro del eslabon
-    arm_drop=10.5,          # del lado de abajo del tramo al eje de U2: entran arandela, cabeza y llave
-    arm_rib=20.0,           # cartelas a 45° entre brida y tramo
-    reach0=130.0,           # spec #15 — primer agujero de U3
-    reach1=200.0,           # spec #15 — último
-    reach_n=5,              # spec #15 — paso de 17.5 mm (≤ 20)
-    lateral_deg=0.0,        # spec pregunta 2 — corrección si el caño no está vertical visto de frente
-    # --- cabezal: canaleta del arco RS50 ---
+    arm_t=20.0,             # spec #28 (≥ 18)
+    lean=44.5,              # ° desde la vertical de lo que sube en voladizo (≤ 45)
+    plate_x=37.5,           # spec #27 — lo que sube más que los costados de la C empieza acá
+    foot_min=40.0,          # apoyo mínimo del brazo en la cama, desde la C
+    knee_r=20.0,            # radio donde el brazo deja la altura de la C y empieza a subir
+    gusset=16.0,            # cartela en planta entre el costado de la C y el brazo, a lo largo del brazo
+    arm_under=3.0,          # el canto de arriba del brazo llega a la canaleta esta altura bajo el piso
+    # --- canaleta del arco RS50 ---
     ch_mouth=30.0,          # spec #19
     ch_floor=42.0,          # spec #19
     ch_h=6.0,               # spec #19
     ch_stop=3.0,            # spec #20
+    stop_edge=1.0,          # chaflán del canto delantero del tope: sin él cada capa termina en una punta fina
     ch_len=48.0,            # spec #20
+    ch_under=6.5,           # spec #25 (≥ 6) — material bajo el piso
+    ch_lead=0.5,            # boca de atrás a 45°: guía la cola de la cuna y evita que cada riel termine en punta
     pin_d=6.0,              # spec #21 — gota, punta hacia +s
     pin_s=8.0,              # spec #21
     pin_depth=5.0,          # spec #22 (≥ 4.5)
-    rail_half=29.6,         # spec #23 (≥ 29)
-    rail_edge=4.0,          # canto vertical de los rieles
-    u3_s=24.0,              # spec #24 (20 a 28)
-    floor_z=22.0,           # altura del piso de la canaleta sobre el brazo; da spec #25
-    head_seat=7.0,          # material bajo la tuerca de U3
-    nut_slot_gap=0.5,       # altura libre sobre la tuerca de U3, antes del techo a 45°
-    # --- separador ---
-    sp_d=24.0,              # spec #26
-    sp_h=12.0,              # spec #26
-    sp_hole=9.0,            # spec #26
-    sp_edge=0.4,            # chaflán de cama
+    pin_under=3.5,          # spec #25 (≥ 3) — material bajo el agujero del perno
+    rail_half=31.2,         # spec #23 y #30 — con el chaflán queda plano hasta 29.2; raíz de 10.2
+    rail_edge=4.0,          # canto recto de los rieles, antes de los 45°
+    column_s=24.0,          # s del piso por donde pasa el eje de la pared
+    # --- cama ---
+    bed=214.0,              # spec Printer constraints — lado útil
+    bed_h=250.0,            # printers/ender3-v3.yaml
 )
-
-
-def stack(p):
-    """Posiciones x (desde el centro del caño) de las caras que se apilan en U1 y U2."""
-    c, w, n = p["tooth_c"], p["m6_washer_t"], p["nut_past"] + p["nut_h"]
-    link_in = p["tube_w"] / 2 + p["u1_clear"]
-    link_out = link_in + p["link_t"]
-    u1, u2 = link_in + c, link_out - c              # planos medios de los dentados
-    rise = p["edge"] * p["slope"]                   # cuánto sobresale el dentado de su pared
-    arm_face = u2 - c + rise                        # cara de la brida
-    arm_seat = arm_face + p["arm_flange"]
-    return dict(link_in=link_in, link_out=link_out, u1=u1, u2=u2, ear_face=u1 + c - rise,
-                arm_face=arm_face, arm_seat=arm_seat, arm_end=p["reach1"] + p["bar_w"] / 2,
-                nut1=link_out + w - p["m6_len"] + n,     # asiento de la tuerca de U1, en el acople
-                nut2=arm_seat + w - p["m6_len"] + n)     # asiento de la tuerca de U2, en el eslabon
-
-
-def u1_yz(p):
-    """(b, t) del eje de U1: la oreja queda al ras del frente de la C y a media altura entre los M8."""
-    return p["tube_w"] / 2 + p["c_t"] - p["bar_w"] / 2, p["c_below"] + p["m8_pitch"] / 2
 
 
 def m8_z(p):
     return p["c_below"], p["c_below"] + p["m8_pitch"]
-
-
-def reaches(p):
-    step = (p["reach1"] - p["reach0"]) / (p["reach_n"] - 1)
-    return [p["reach0"] + step * i for i in range(p["reach_n"])]
 
 
 # ---------------------------------------------------------------- prismas
@@ -128,13 +86,6 @@ def _prism(points, a0, a1, axis):
               "Z": (lambda u, v: (u, v, 0), (0, 0, 1))}[axis]
     face = make_face(Polyline(*[to3(u, v) for u, v in points], close=True))
     return Pos(*[a0 * k for k in d]) * extrude(face, amount=a1 - a0, dir=d)
-
-
-def _cyl_x(r, x0, x1, y, z, r1=None):
-    """Cilindro o cono a lo largo de X."""
-    pl = Plane(origin=(x0, y, z), z_dir=(1, 0, 0))
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    return pl * (Cylinder(r, x1 - x0, align=al) if r1 is None else Cone(r, r1, x1 - x0, align=al))
 
 
 def _drop(d, a0, a1, u, z, axis):
@@ -152,61 +103,10 @@ def _drop(d, a0, a1, u, z, axis):
     return extrude(Face(outline), amount=a1 - a0, dir=dirn)
 
 
-def _post(p, x0, x1, y, z):
-    """Placa parada en la cama, con ancho bar_w y cabeza semicircular de eje (y, z), a lo largo de X."""
-    r = p["bar_w"] / 2
-    return _prism([(y - r, 0), (y + r, 0), (y + r, z), (y - r, z)], x0, x1, "X") + _cyl_x(r, x0, x1, y, z)
-
-
-# ---------------------------------------------------------------- dentado
-
-def _grooves(p, n, first, r0, r1, relief=False, down=None):
-    """Valles en V con vértice en el centro: flancos planos a 45°. Plano medio en z = 0, la pieza
-    queda debajo de z = tooth_c. Con `relief`, el fondo es más ancho para el pie de elefante de la
-    otra pieza; `r1` puede depender del ángulo; `down` es la dirección hacia la cama, para no crear techos."""
-    s, q = sin(pi / n / 2), cos(pi / n / 2)
-    top, lo = p["tooth_c"] + 0.6, -p["ef_from"]
-    deep = -(p["tooth_c"] + 0.05)
-    tools = []
-    for i in range(n):
-        a = first + 360.0 / n * i
-        ta = (-sin(radians(a)), cos(radians(a)))    # dirección tangencial
-        secs = []
-        for rho in (r0, r1(a) if callable(r1) else r1):
-            wt, wl = (top + rho * s) / q, (lo + rho * s) / q
-            if not relief:
-                pts = [(-wt, top), (0, -rho * s), (wt, top)]
-            else:
-                e, side = p["ef_relief"], {}
-                for sg in (1, -1):
-                    # la pared del lado sg mira hacia −sg·ta: es techo si eso apunta a la cama
-                    faces_down = -sg * (ta[0] * down[0] + ta[1] * down[1]) > 0.6
-                    side[sg] = ([(sg * (wt + e), top), (sg * (wl + e), lo), (sg * (wl + e - (lo - deep) / q), deep)]
-                                if faces_down else [(sg * wt, top), (sg * wl, lo), (sg * wl, deep)])
-                floor = 0.8 * min(abs(side[1][2][0]), abs(side[-1][2][0]))      # fondo más plano que 45°
-                pts = side[-1] + [(0, deep - floor)] + side[1][::-1]
-            secs.append(make_face(Polyline(*[(rho, y, z) for y, z in pts], close=True)))
-        tools.append(Rot(0, 0, a) * loft(secs, ruled=True))
-    return tools
-
-
-def _joint_ring(p, n, crest, relief=False, down=None):
-    """Dentado saliente para una pared vertical: cono a 45°, dientes y centro hundido. z = 0 es el
-    plano medio; hacia +z está la otra pieza. Hay cresta en el ángulo `crest`."""
-    c, r, e = p["tooth_c"], p["joint_d"] / 2, p["edge"]
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    rise = e * p["slope"]                           # en pared vertical, el cono va más plano que 45°
-    ring = Pos(0, 0, c - rise) * Cone(r + e, r, rise, align=al)
-    ring += Pos(0, 0, c - rise - 1) * Cylinder(r + e, 1, align=al)      # solape con la pared
-    h = 2 * c + p["hub_gap"]                                        # centro hundido, paredes a 45°
-    ring -= Pos(0, 0, c - h) * Cone(p["tooth_in"] - p["hub_gap"], p["tooth_in"] - p["hub_gap"] + h + 1, h + 1, align=al)
-    return ring - _grooves(p, n, crest + 180.0 / n, p["tooth_in"] - 2.5, r + e + 1.5, relief, down)
-
-
 # ---------------------------------------------------------------- C
 
 def _c_body(p, embrace):
-    """La C: única geometría de contacto con el caño, para prueba y acople."""
+    """La C: única geometría de contacto con el caño, para prueba y soporte."""
     half, wi = p["tube_w"] / 2, p["tube_w"] / 2 + p["tube_gap"]
     wo, front = wi + p["side_t"], half + p["c_t"]
     back = half - embrace
@@ -257,141 +157,192 @@ def test_c(p):
     return _foot_c(p, _c_body(p, p["embrace_test"]) - _c_cuts(p))
 
 
-def _nut_poly(p, gable):
-    """Hexágono con caras planas arriba y abajo; con gable, el techo sube a 45° y no hace puente."""
-    a = p["nut_af"] / 2 + p["nut_gap"]
-    k = a / sqrt(3)
-    top = [(k, a), (0, a + k), (-k, a)] if gable else [(k, a), (-k, a)]
-    return [(-k, -a), (k, -a), (2 * k, 0)] + top + [(-2 * k, 0)]
+# ---------------------------------------------------------------- posición
+
+def frame(p):
+    """Canaleta en los ejes del caño: origen `o` (c = s = h = 0) y direcciones unitarias c, s, h."""
+    a, f, g = (radians(p[k]) for k in ("inclinacion", "caida_lateral", "giro"))
+    left = Vector(cos(f), -sin(a) * sin(f), cos(a) * sin(f))        # izquierda del conductor, horizontal
+    front = Vector(0, cos(a), sin(a))                               # hacia el conductor, horizontal
+    up = Vector(-sin(f), -sin(a) * cos(f), cos(a) * cos(f))         # vertical real
+    ref = Vector(0, p["tube_w"] / 2, p["c_below"] + p["m8_pitch"] / 2)
+    phone = ref + up * p["altura"] + left * p["alcance"] + front * p["fondo"]
+    s = left * sin(g) - front * cos(g)
+    return dict(o=phone - up * p["phone_h"] - s * p["phone_s"], c=left * cos(g) + front * sin(g), s=s, h=up,
+                left=left, front=front, ref=ref, phone=phone)
 
 
-def coupling(p):
-    s, e = stack(p), p["edge"]
-    wi = p["tube_w"] / 2 + p["tube_gap"]
-    r, (b, z) = p["bar_w"] / 2, u1_yz(p)
-    face, back = s["ear_face"], p["tube_w"] / 2 - p["embrace"]
-    front = b + r
-    step = back - (b - r)                           # la oreja sigue detrás del costado, a 45°
-    ear = _post(p, wi, face, b, z)
-    ear &= _prism([(wi, front), (face - e, front), (face, front - e), (face, b - r + e), (face - e, b - r),
-                   (wi + p["entry"] + step, b - r), (wi + p["entry"], back), (wi, back + p["entry"])], -1, 200, "Z")
-    ear -= _prism([(front - e, -1), (front + 1, -1), (front + 1, e + 1), (front, e), (front - e, 0)], wi, 60, "X")
-    body = _c_body(p, p["embrace"]) + ear
-    # plano local: z hacia el eslabon, x hacia arriba por el caño
-    pl = Plane(origin=(s["u1"], b, z), x_dir=(0, 0, 1), z_dir=(1, 0, 0))
-    body += pl * _joint_ring(p, p["teeth_u1"], 0)
-    cuts = _c_cuts(p) + [_drop(p["m6_hole_h"], 0, 60, b, z, "X"),
-                         _prism([(b + u, z + v) for u, v in _nut_poly(p, True)], 0, s["nut1"], "X")]
-    return _foot_c(p, body - cuts)
+def _cut(body, point, normal):
+    """Saca lo que está del lado de `normal` del plano que pasa por `point`."""
+    return split(body, bisect_by=Plane(origin=point, z_dir=normal), keep=Keep.BOTTOM)
 
 
-# ---------------------------------------------------------------- eslabon
-
-def link(p):
-    """Cara exterior (U2) en la cama. U1 en −X, U2 en +X, los dos sobre el eje X."""
-    s, r, e, t, h = stack(p), p["bar_w"] / 2, p["edge"], p["link_t"], p["link_l"] / 2
-    c = p["tooth_c"]
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    body = Box(2 * h, 2 * r, t, align=al) + Pos(-h, 0, 0) * Cylinder(r, t, align=al) + Pos(h, 0, 0) * Cylinder(r, t, align=al)
-    body = body.clean()
-    body = chamfer(body.faces().sort_by(Axis.Z)[-1].edges(), e)
-    body = _bevel(p, body, e)
-    r0, past = p["tooth_in"] - 0.6, p["joint_d"] / 2 + 1.5
-
-    def r1(out):
-        """Hasta dónde llega cada valle: sale por el borde de la barra o termina lejos de él, para no
-        dejar una lámina fina contra el chaflán. `out` es el lado de la punta redonda (+1 o −1 en X)."""
-        def reach(a):
-            side = abs(sin(radians(a)))
-            if out * cos(radians(a)) > 0:
-                return r + 1.5
-            return (r + 1.5) / side if side > 0.8 else past
-        return reach
-
-    # U1: valles en la cara de arriba; U2: en la cara de abajo
-    cuts = [Pos(-h, 0, t - c) * g for g in _grooves(p, p["teeth_u1"], 0, r0, r1(-1))]
-    cuts += [Pos(h, 0, c) * Rot(180, 0, 0) * g for g in _grooves(p, p["teeth_u2"], 0, r0, r1(1))]
-    cuts += [Pos(x, 0, -1) * Cylinder(p["m6_hole_v"] / 2, t + 2, align=al) for x in (-h, h)]
-    seat = s["link_out"] - s["nut2"]                # la tuerca de U2 entra por la cara interior
-    cuts.append(Pos(h, 0, 0) * _prism(_nut_poly(p, False), seat, t + 1, "Z"))
-    return body - cuts
+def _wall_line(p):
+    """Pared del brazo en planta: punto f donde deja el frente de la C, dirección u, normal delantera n y
+    ángulo. El eje de la pared pasa por el centro de la canaleta."""
+    fr = frame(p)
+    q = fr["o"] + fr["s"] * p["column_s"]
+    f = Vector(p["tube_w"] / 2 + p["tube_gap"] + p["side_t"] - p["edge"], p["tube_w"] / 2 + p["c_t"], 0)
+    dx, dy = q.X - f.X, q.Y - f.Y
+    a = -atan2(dy, dx) - asin(p["arm_t"] / 2 / hypot(dx, dy))
+    return f, Vector(cos(a), -sin(a), 0), Vector(sin(a), cos(a), 0), a
 
 
-# ---------------------------------------------------------------- brazo
+# ---------------------------------------------------------------- soporte
 
-def arm(p):
-    """Impreso con la cara de U3 en la cama: Z = hacia abajo en el cockpit, X = x."""
-    s, r, e, t = stack(p), p["bar_w"] / 2, p["edge"], p["arm_t"]
-    za, x0, x1, end = t + p["arm_drop"], s["arm_face"], s["arm_seat"], s["arm_end"]
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    # brida de U2 con sus cartelas; gira lateral_deg respecto del apoyo de U3
-    pl = Plane(origin=(s["u2"], 0, za), x_dir=(0, 0, 1), z_dir=(-1, 0, 0))
-    flange = _post(p, x0, x1, 0, za)
-    flange &= _prism([(x0 + e, -r), (x0, -r + e), (x0, r - e), (x0 + e, r), (x1 + 1, r), (x1 + 1, -r)], -1, 200, "Z")
-    flange += pl * _joint_ring(p, p["teeth_u2"], 0, relief=True, down=(-1, 0))
-    k, w = p["arm_rib"], p["m6_washer_r"] + 1.5
-    rib = _prism([(x1 - 1, t - 1), (x1 + k + 1, t - 1), (x1, t + k), (x1 - 1, t + k)], e - r, r - e, "Y") & _post(p, x0, end, 0, za)
-    flange += rib - Pos(x1, 0, t) * Box(200, 2 * w, 100, align=(Align.MIN, Align.CENTER, Align.MIN))
-    flange -= _drop(p["m6_hole_h"], x0 - 10, x1 + 1, 0, za, "X")
-    if p["lateral_deg"]:
-        flange = Pos(s["u2"], 0, za) * Rot(0, p["lateral_deg"], 0) * Pos(-s["u2"], 0, -za) * flange
-        flange &= Pos(100, 0, 0) * Box(400, 200, 200, align=al)
-    # tramo: extremo redondo con centro en el último agujero
-    xs, xe = (x0 + x1) / 2, end - r
-    beam = Pos((xs + xe) / 2, 0, 0) * Box(xe - xs, 2 * r, t, align=al) + Pos(xe, 0, 0) * Cylinder(r, t, align=al)
-    beam = beam.clean()
-    beam = chamfer([ed for ed in beam.faces().sort_by(Axis.Z)[-1].edges() if ed.center().X > xs + 1], e)
-    beam = _bevel(p, beam, e)
-    # la brida también lleva el chaflán de cama a los costados y al frente
-    flange -= _prism([(-r - 1, -1), (-r + e, -1), (-r + e, 0), (-r, e), (-r - 1, e + 1)], 0, 300, "X")
-    flange -= _prism([(r + 1, -1), (r - e, -1), (r - e, 0), (r, e), (r + 1, e + 1)], 0, 300, "X")
-    flange -= _prism([(x0 - 1, -1), (x0 + e, -1), (x0 + e, 0), (x0, e), (x0 - 1, e + 1)], -60, 60, "Y")
-    body = flange + beam
-    body -= [Pos(x, 0, -1) * Cylinder(p["m6_hole_v"] / 2, t + 2, align=al) for x in reaches(p)]
-    return Pos(-arm_x0(p), 0, 0) * body
+def _channel_block(p):
+    """Bloque de la canaleta, sin la ranura, ensanchado a 45° desde la pared. Devuelve también los planos
+    que cierran la pared por afuera y el plano a 45° del borde inferior."""
+    fr, t = frame(p), Vector(0, 0, 1)
+    f, u, n, _ = _wall_line(p)
+    r, l, e, top = p["rail_half"], p["ch_len"], p["edge"], p["ch_h"]
+
+    def at(c, s, h):
+        return fr["o"] + fr["c"] * c + fr["s"] * s + fr["h"] * h
+
+    block = Pos(*at(0, l / 2, 0)) * Box(600, 600, 600)
+    upper = _cut(_cut(block, at(0, 0, 0), -fr["h"]), at(0, 0, top), fr["h"])
+    lower = _cut(_cut(block, at(0, 0, 0), fr["h"]), Vector(0, 0, 0), -t)
+    # contorno del bloque: (punto, normal) en (c, s), con las cuatro esquinas achaflanadas
+    sides = [((r, 0), (1, 0)), ((-r, 0), (-1, 0)), ((0, l), (0, 1)), ((0, 0), (0, -1))]
+    sides += [((sg * r, s), (sg, ns)) for sg in (1, -1) for s, ns in ((l - e, 1), (e, -1))]
+    outer = []
+    for (c, s), (nc, ns) in sides:
+        normal = (fr["c"] * nc + fr["s"] * ns).normalized()
+        upper = _cut(upper, at(c, s, 0), normal)
+        if normal.Z < 0:                            # la cara que quedaría en voladizo baja derecho desde el piso
+            across = (fr["s"] * nc - fr["c"] * ns).cross(t).normalized()
+            normal = across if across.dot(normal) > 0 else -across
+        lower = _cut(lower, at(c, s, 0), normal)
+        if normal.dot(u) > 1e-6:
+            outer.append((at(c, s, 0), normal))
+    for sg in (1, -1):
+        upper = _cut(upper, at(sg * (r - e), 0, top), fr["c"] * sg + fr["h"])
+    upper = _cut(upper, at(0, p["stop_edge"], top), fr["h"] - fr["s"])
+    # lo que tiene que quedar adentro del ensanche: cantos de los rieles, piso y agujero del perno
+    m, hf, rp = p["ch_floor"] / 2, top - p["rail_edge"], p["pin_d"] / 2
+    keep = [at(sg * c, s, hf) for sg in (1, -1) for c, s in ((r, e), (r - e, 0), (r, l - e), (r - e, l))]
+    keep += [at(sg * m, s, -p["ch_under"]) for sg in (1, -1) for s in (0, l)]
+    keep += [at(c, p["pin_s"] + s, -p["pin_depth"] - p["pin_under"])
+             for c, s in ((rp, 0), (-rp, 0), (0, -rp), (0, rp * sqrt(2)))]
+    k = radians(p["lean"])
+    lean = lambda d: d * cos(k) - t * sin(k)
+    # cada ensanche nace de su cara de la pared; el otro no puede cortarlo antes de llegar a ella
+    feet = []
+    for d, face in ((n, f), (-n, f - n * p["arm_t"])):
+        far = max(lean(d).dot(v) for v in keep)
+        feet.append(face + t * ((lean(d).dot(face) - far) / sin(k)))
+    for d in (n, -n, u):
+        normal = lean(d)
+        under = (max(keep if d is u else keep + feet, key=normal.dot), normal)
+        upper, lower = _cut(upper, *under), _cut(lower, *under)
+    # la quilla de la pared sobresale lo que mide su chaflán, para que el ensanche nazca de su cara plana
+    under = (under[0] + under[1] * (e + 0.2), under[1])
+    return upper + lower, outer, under
 
 
-def arm_x0(p):
-    """x del origen de impresión del brazo."""
-    s = stack(p)
-    return (s["arm_face"] + s["arm_end"]) / 2
+def _wall(p, under):
+    """Pared parada en la cama, de la C a la canaleta, con el mismo chaflán en todas sus aristas."""
+    fr, e, w = frame(p), p["edge"], p["arm_t"]
+    f, u, n, a = _wall_line(p)
+    zs = m8_z(p)[1] + p["c_above_side"]
+    # el borde inferior sigue el plano `under`, o sube más parado si así apoya al menos foot_min
+    reach, k = (under[0] - f).dot(u), tan(radians(p["lean"]))
+    foot, far = max(reach - under[0].Z * k, p["foot_min"]), reach + 60
+    k = (reach - foot) / under[0].Z
+    knee = (p["plate_x"] + w * sin(a) - f.X) / cos(a) + p["knee_r"] / 2
+    mid = fr["o"] + fr["s"] * p["column_s"]
+    uc = (mid - f).dot(u)
+    zc = min(mid.Z - (p["arm_under"] + (n * v).dot(fr["h"])) / fr["h"].Z for v in (w / 2, -w / 2))
+    pl = Plane(origin=f, x_dir=u, z_dir=-n)
+    pts = [(-30, 0), (foot, 0), (far, (far - foot) / k), (far, 400), (uc, 400), (uc, zc), (knee, zs), (-30, zs)]
+    wall = extrude(make_face(Polyline(*[pl.from_local_coords((x, y, 0)) for x, y in pts], close=True)), amount=w, dir=-n)
+    at_knee = pl.from_local_coords((knee, zs, w / 2))
+    if p["knee_r"] * tan(abs(atan2(zc - zs, uc - knee)) / 2) > 1.5:   # con un quiebre menor no hace falta
+        wall = fillet([ed for ed in wall.edges() if (ed.center() - at_knee).length < 0.01], p["knee_r"])
+    # el chaflán de cama es fino atrás; adelante sigue el de la C
+    depth = lambda ed: (ed.center() - f).dot(n)
+    wall = chamfer([ed for ed in wall.edges() if abs(depth(ed)) < 0.01], e)
+    rear = [ed for ed in wall.edges() if abs(depth(ed) + w) < 0.01]
+    bed = [ed for ed in rear if ed.bounding_box().max.Z < 0.01]
+    wall = chamfer([ed for ed in rear if ed not in bed], e)
+    return chamfer([ed for ed in wall.edges() if ed.bounding_box().max.Z < 0.01 and abs(depth(ed) + w) < 0.01], p["foot"])
 
 
-# ---------------------------------------------------------------- cabezal
+def _gusset(p):
+    """Cartela en planta: une todo el costado de la C con la cara trasera del brazo."""
+    f, u, n, _ = _wall_line(p)
+    zs, e = m8_z(p)[1] + p["c_above_side"], p["edge"]
+    wo = p["tube_w"] / 2 + p["tube_gap"] + p["side_t"]
+    a = Vector(wo, p["tube_w"] / 2 - p["embrace"] + p["entry"] + 1, 0)
+    wall_rear = lambda x: f - n * p["arm_t"] + u * ((x - f.X + n.X * p["arm_t"]) / u.X)
+    b = wall_rear(wo) + u * p["gusset"]
+    d = (b - a).normalized()
+    pts = [a - d * 2, b + d * 8, f + u * 10 - n * 5, Vector(wo - 2, p["tube_w"] / 2, 0)]
+    body = extrude(make_face(Polyline(*pts, close=True)), amount=zs, dir=(0, 0, 1))
+    for ed_z, size in ((zs, e), (0, p["foot"])):
+        ed = [x for x in body.edges() if abs(x.center().Z - ed_z) < 0.01 and abs((x.center() - a).cross(d).Z) < 0.01]
+        body = chamfer(ed, size)
+    return body
 
-def head(p):
-    """Base en la cama. X = −x (derecha del conductor), Y = s − u3_s, Z = arriba."""
-    r, zf, top, rh = p["bar_w"] / 2, p["floor_z"], p["floor_z"] + p["ch_h"], p["rail_half"]
-    y0, y1 = -p["u3_s"], p["ch_len"] - p["u3_s"]
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    corner = sqrt(rh ** 2 + max(-y0, y1) ** 2)      # el cono a 45° llega a las esquinas bajo el canto recto
-    z1 = top - p["rail_edge"] - (corner - r) / p["slope"]
-    pedestal = Cylinder(r, z1, align=al) + Pos(0, 0, z1) * Cone(r, r + (top - z1) * p["slope"], top - z1, align=al)
-    pedestal &= Pos(0, (y0 + y1) / 2, 0) * Box(2 * rh, y1 - y0, top, align=al)
-    m, f = p["ch_mouth"] / 2, p["ch_floor"] / 2
+
+def _channel_cuts(p):
+    """Ranura de cola de milano, su boca de entrada y agujero del perno, en los ejes de la canaleta (X = −c, Y = s, Z = h)."""
+    m, f, h, l = p["ch_mouth"] / 2, p["ch_floor"] / 2, p["ch_h"], p["ch_len"]
     o = 1.0                                         # la herramienta sigue el flanco por encima del riel
-    channel = _prism([(-f, zf), (f, zf), (m, top), (m, top + o), (-m, top + o), (-m, top)], y0 + p["ch_stop"], y1 + 1, "Y")
-    # agujero del perno: gota con la punta hacia +s
-    rp, yp = p["pin_d"] / 2, p["pin_s"] - p["u3_s"]
-    k = rp / sqrt(2)
-    pin = Pos(0, 0, zf - p["pin_depth"]) * (
-        Pos(0, yp, 0) * Cylinder(rp, top, align=al) + _prism([(-k, yp + k), (k, yp + k), (0, yp + rp * sqrt(2))], 0, top, "Z"))
-    # tuerca de U3: ranura desde atrás, techo a 45°
-    a = p["nut_af"] / 2 + p["nut_gap"]
-    n0 = p["head_seat"]
-    zw = n0 + p["nut_h"] + p["nut_slot_gap"]
-    slot = _prism([(-a, n0), (a, n0), (a, zw), (0, zw + a), (-a, zw)], -20, y1 + 1, "Y")
-    slot &= _prism([(-a, y1 + 1), (-a, -a / sqrt(3)), (0, -2 * a / sqrt(3)), (a, -a / sqrt(3)), (a, y1 + 1)], 0, top, "Z")
-    bore = Pos(0, 0, -1) * Cylinder(p["m6_hole_v"] / 2, n0 + 2, align=al)
-    return _bevel(p, pedestal - [channel, pin, slot, bore], p["foot"])
+    groove = _prism([(-f, 0), (f, 0), (m - o, h + o), (o - m, h + o)], p["ch_stop"], l + 60, "Y")
+    r, y = p["pin_d"] / 2, p["pin_s"]
+    k = r / sqrt(2)
+    pin = Pos(0, y, -p["pin_depth"]) * Cylinder(r, 20, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    pin += _prism([(-k, y + k), (k, y + k), (0, y + r * sqrt(2))], -p["pin_depth"], 20 - p["pin_depth"], "Z")
+    w = f + p["ch_lead"]                            # boca de entrada, a 45° en planta
+    lead = _prism([(-w - 1, l + 1), (0, l - w), (w + 1, l + 1)], 0, h + o, "Z")
+    return [groove, pin, lead]
 
 
-def spacer(p):
-    al = (Align.CENTER, Align.CENTER, Align.MIN)
-    body = Cylinder(p["sp_d"] / 2, p["sp_h"], align=al) - Cylinder(p["sp_hole"] / 2, p["sp_h"], align=al)
-    return _bevel(p, body, p["sp_edge"])
+def support_on_tube(p):
+    """`soporte` en los ejes del caño."""
+    fr = frame(p)
+    half, wi = p["tube_w"] / 2, p["tube_w"] / 2 + p["tube_gap"]
+    f, u, n, a = _wall_line(p)
+    block, outer, under = _channel_block(p)
+    wall = _cut(_wall(p, under), fr["o"] - fr["h"] * 0.5, fr["h"])
+    for point, normal in outer:
+        wall = _cut(wall, point, normal)
+    # la pared empieza en el plano que parte al medio el ángulo con el frente: los chaflanes se encuentran ahí
+    miter = Vector(-cos(a / 2), sin(a / 2), 0)
+    wall = _cut(wall, f, miter)
+    wall -= Pos(0, half - 100, 0) * Box(2 * (wi + 1), 200.2, 1000)
+    c = _foot_c(p, _c_body(p, p["embrace"]) - _c_cuts(p))
+    corner = _cut(Pos(60 + wi, half + 30.5, 0) * Box(120, 60, 400), f, miter)
+    body = (c - corner) + wall + _gusset(p) + block
+    pl = Plane(origin=fr["o"], x_dir=-fr["c"], z_dir=fr["h"])
+    return (body - [pl * x for x in _channel_cuts(p)]).clean()
+
+
+def bed_pose(p, body):
+    """Giro alrededor de Z y centrado con los que `soporte` ocupa menos cama."""
+    pts = [(v.X, v.Y) for v in body.vertices()]
+
+    def box(deg):
+        c, s = cos(radians(deg)), sin(radians(deg))
+        xs, ys = [x * c - y * s for x, y in pts], [x * s + y * c for x, y in pts]
+        return min(xs), max(xs), min(ys), max(ys)
+
+    size = lambda b: max(b[1] - b[0], b[3] - b[2])
+    deg = min((i * 0.5 for i in range(180)), key=lambda d: (round(size(box(d)), 2), d))
+    b = box(deg)
+    high = max(v.Z for v in body.vertices())
+    if size(b) > p["bed"] or high > p["bed_h"]:
+        raise ValueError(f"soporte no entra en la cama: necesita {b[1] - b[0]:.0f} × {b[3] - b[2]:.0f} × {high:.0f} mm y hay "
+                         f"{p['bed']:.0f} × {p['bed']:.0f} × {p['bed_h']:.0f}. Bajar `alcance` o `altura`; no se recorta nada.")
+    return Pos(-(b[0] + b[1]) / 2, -(b[2] + b[3]) / 2, 0) * Rot(0, 0, deg)
+
+
+def support(p):
+    body = support_on_tube(p)
+    return bed_pose(p, body) * body
 
 
 def build(p):
-    return {"prueba": test_c(p), "acople": coupling(p), "eslabon": link(p), "brazo": arm(p),
-            "cabezal": head(p), "separador": spacer(p)}
+    return {"prueba": test_c(p), "soporte": support(p)}
