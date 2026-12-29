@@ -28,3 +28,9 @@ Ubicación buscada: centro del celular a ~320 mm a la izquierda del centro del v
 "no, no sirve. tiene q ser algo fijo. eso se suelta con el tiempo" (rechaza las uniones regulables: eslabón, dentados, cabezal giratorio).
 
 El soporte pasa a ser rígido, sin ninguna unión que gire o se regule. Los datos que faltan (inclinación del caño, altura, alcance) son parámetros del modelo: se fijan con valores estimados y se cambian antes de imprimir la pieza grande, después de probar la C. Valores del boceto: caño inclinado 25° con la parte de arriba hacia el conductor (sin medir), centro del celular ~160 mm por encima del punto medio entre los dos tornillos, ~165 mm a la izquierda del centro del caño, pantalla girada 20° hacia el conductor (normal de la pantalla hacia su derecha).
+
+### Medidas del usuario (2026-12-29)
+
+"inclinación 37.3 grados / 70mm de espacio entre la placa y el caño de 40mm (donde va la c) / más o menos 15 CM de altura y queda a la altura del volante (medio)"
+
+Sin confirmar: si los 37,3° son desde la vertical (caño más bien parado) o desde la horizontal (serían 52,7° desde la vertical), y si los 15 cm son la altura del celular o la del borde del monitor. Por ahora: `inclinacion` 37,3° y `altura` 150 mm.
