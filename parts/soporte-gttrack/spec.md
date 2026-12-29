@@ -27,7 +27,7 @@ Se eliminan `acople`, `eslabon`, `brazo`, `cabezal`, `separador` y toda la torni
 
 | Parámetro | Qué es | Por defecto | Rango válido |
 |---|---|---|---|
-| `inclinacion` | ángulo del caño respecto de la vertical, con la parte de arriba hacia el conductor | 52,7° (medido) | 40 a 58° |
+| `inclinacion` | ángulo del caño respecto de la vertical, con la parte de arriba hacia el conductor | 37,3° (medido) | 0 a 45° |
 | `altura` | centro del celular sobre R, en vertical | 150 mm (medido, aproximado) | 120 a 200 mm |
 | `alcance` | centro del celular a la izquierda de R | 165 mm | 130 a 200 mm |
 | `giro` | pantalla girada hacia el conductor: su normal apunta hacia la derecha de él | 20° | 0 a 22° |
@@ -131,7 +131,7 @@ Con M8 × 60 harían falta tres tuercas M10 por tornillo, y el conjunto sobresal
 | Placa del volante | cuánto avanza hacia el conductor | ~65 mm | **estimado de foto** |
 | Tornillos de la placa | cuánto sobresalen de la cara exterior | ~15 mm | **estimado**: placa 4 + arandela 2 + cabeza 8 |
 | Tornillos M8 sobrantes | largo | desconocido, quizá 60 mm | sin confirmar |
-| Caño | inclinación | 52,7° desde la vertical | usuario: 37,3° desde la horizontal, app de nivel con 0° en una mesa |
+| Caño | inclinación | 37,3° desde la vertical | usuario, app de nivel: marca 0° en vertical y 90° en horizontal |
 | Monitor | borde inferior de la imagen sobre R | ~205 mm, implícito en el boceto | boceto; **se lee con `prueba`** |
 | Caño a centro del volante | distancia | ~155 mm, implícita en el boceto | sin medir; `alcance` por defecto |
 | Cuna, cola macho | ancho abajo / hombro, alto | 41,13 / 29,43 / 5,85 mm; s = 3,2 a 48,0 | `soporte-celular-rs50/model.py` |
@@ -237,7 +237,7 @@ Con B − 50, el borde superior del celular queda unos 7 mm por debajo de la ima
 
 Ninguna frena el modelo: rigen los valores por defecto, y `prueba` los verifica antes de imprimir la pieza grande.
 
-1. ¿Cuánto se inclina el caño y a qué altura está el borde inferior de la imagen? Definen la forma del brazo; con un valor equivocado hay que reimprimir `soporte`. Por defecto: 52,7° y 150 mm de `altura`, medidos por el usuario, para modelar y revisar. Los definitivos salen de los números A y B. [non-blocking]
+1. ¿Cuánto se inclina el caño y a qué altura está el borde inferior de la imagen? Definen la forma del brazo; con un valor equivocado hay que reimprimir `soporte`. Por defecto: 37,3° y 150 mm de `altura`, medidos por el usuario, para modelar y revisar. Los definitivos salen de los números A y B. [non-blocking]
    **Answer:** (default) el usuario pidió asumir y medir después con la C de prueba.
 2. ¿Qué largo tienen los dos M8 sobrantes? No cambia el modelo, solo si se usan o se compran otros. Por defecto: comprar dos M8 × 40 si pasan de 40 mm. [non-blocking]
    **Answer:** (default) el usuario pidió asumir y medir después con la C de prueba.
