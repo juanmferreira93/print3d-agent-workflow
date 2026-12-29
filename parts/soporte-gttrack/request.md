@@ -38,3 +38,11 @@ Sin confirmar: si los 37,3° son desde la vertical (caño más bien parado) o de
 "son parados sobre la cara de arriba del caño, apoyando el largo del cel" / "en la mesa marca 0". Resuelto: 37,3° es respecto de la horizontal, así que `inclinacion` = 52,7° desde la vertical.
 
 "te dije al revés. horizontal marca 90 vertical 0". Corrige lo anterior: 37,3° es respecto de la vertical, `inclinacion` = 37,3°.
+
+### Fotos del cockpit (2026-12-29, source/lateral.jpeg y source/asiento.jpeg)
+
+"aca te deoj fotos delc año de costado y una foto sentado en el asiento, creo q a la altural de lo q esta el nivel estaria ideal q este el celular". La C de prueba está imprimiéndose.
+
+- Ángulo medido en la foto lateral con puntos de fuga: 36 a 38° desde la vertical, hacia el conductor. Confirma los 37,3°.
+- El nivel está justo debajo del borde del monitor izquierdo. Estimación gruesa: 4 a 6 cm por encima del centro del volante y a unos 29 cm de él, unos 13 cm por detrás del aro. La `altura` podría subir de 150 a cerca de 200 mm: falta medirla desde la C.
+- Obstáculos nuevos, a la izquierda del caño: la pata redonda del soporte de monitores (hacia adelante) y el gabinete de la PC (abajo). La placa del volante tiene techo ancho hasta el caño, además del ala lateral modelada.
