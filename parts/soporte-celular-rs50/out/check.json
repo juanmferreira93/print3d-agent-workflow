@@ -2,7 +2,11 @@
   "slug": "soporte-celular-rs50",
   "params": {
     "phone_l": 163.4,
+    "phone_w": 78.1,
     "phone_t": 8.9,
+    "phone_r_back": 2.2,
+    "phone_r_short": 0.8,
+    "phone_r_corner": 2.0,
     "tilt": 15.0,
     "rail_h": 6.0,
     "tail_w_base": 41.13,
@@ -12,75 +16,77 @@
     "tail_s1": 48.0,
     "ramp_deg": 45.0,
     "rest_y": 14.4,
+    "body_z": 16.4,
+    "side_gap": 0.3,
+    "lean": 40.0,
+    "brace_x": 34.0,
+    "brace_h": 2.5,
+    "bottom_r": 2.0,
+    "corner": 4.0,
+    "rear_edge": 0.8,
+    "entry": 1.2,
+    "entry_len": 2.5,
+    "root_r": 1.2,
+    "foot": 0.5,
     "lip_t": 2.4,
     "lip_side": 2.8,
-    "lip_bottom": 2.5,
-    "lip_gap_half": 30.0,
-    "lip_edge": 0.5,
-    "back_reach": 2.8,
-    "back_gap_rest": 0.6,
-    "back_gap_right": 0.4,
-    "back_gap_left": 0.0,
-    "body_z": 16.4,
-    "side_gap": 0.4,
-    "right_wall": 4.0,
-    "right_h": 57.0,
-    "window_y0": 28.8,
-    "window_y1": 49.2,
+    "lip_bottom": 3.0,
+    "lip_gap_half": 14.0,
+    "lip_edge": 0.3,
+    "lip_r": 2.5,
+    "lip_lead": 0.6,
+    "lip_lead_y": 4.0,
+    "seat_in": 2.25,
+    "back_bottom": 2.5,
+    "back_right": 2.0,
+    "back_left": 1.5,
+    "back_gap": 0.3,
+    "grip": 0.2,
+    "grip_left_y": [
+      68.0,
+      75.5
+    ],
+    "grip_lead": 1.8,
+    "grip_lead_len": 2.2,
+    "right_h": 58.5,
+    "window_y0": 29.5,
+    "window_y1": 49.9,
     "strip_w": 14.0,
+    "window_r": 0.8,
     "window_root_r": 0.8,
-    "strip_below": 10.0,
-    "back_lead": 1.2,
-    "left_wall": 4.5,
-    "left_h": 57.0,
-    "left_grip_from": 34.0,
-    "corner": 4.0,
-    "entry": 1.5,
-    "leaf_t": 1.8,
-    "leaf_z": 11.0,
-    "leaf_bump_y": 25.0,
-    "leaf_root": 1.6,
-    "leaf_offset": 0.8,
-    "leaf_preload": 1.5,
-    "leaf_overtravel": 0.4,
-    "leaf_root_r": 0.65,
-    "slot_in": 1.4,
+    "left_h": 83.3,
+    "left_wall": 10.0,
+    "left_wall_top": 7.2,
+    "left_thick_h": 32.0,
+    "taper_r": 60.0,
+    "nose_in": 1.1,
+    "nose_grip": 0.0,
+    "nose_deg": 55.0,
+    "nose_entry_deg": 25.0,
+    "nose_r": 1.2,
+    "nose_z": 5.0,
+    "nose_lean": 38.0,
+    "chan_floor_w": 3.1,
+    "chan_slope": 0.19,
+    "chan_depth": 10.5,
+    "chan_wall": 3.0,
+    "wave_len": 38.0,
+    "wave_n": 4,
+    "wave_r": 12.0,
+    "exit_n": 4,
+    "mouth_r": 1.5,
+    "rim_r": 0.6,
+    "tie_w": 4.5,
+    "tie_t": 1.6,
+    "tie_roof": 38.0,
+    "tie_sink": 0.8,
+    "tie_notch": 1.2,
     "tongue_rear_h": 10.5,
     "tongue_w_beam": 90.0,
-    "tongue_w_mid": 56.0,
-    "tongue_mid_z": 32.0,
+    "tongue_w_mid": 60.0,
+    "tongue_mid_z": 30.0,
     "tongue_w_rear": 44.0,
-    "cable_d_max": 5.0,
-    "cable_gap": 0.15,
-    "hook_h": 12.0,
-    "hook_t": 2.4,
-    "hook_post": 3.0,
-    "cable_r": 1.5,
-    "mouth_r": 0.5,
-    "clamp_x": [
-      -79.5,
-      -58.0
-    ],
-    "clamp_axis_h": 10.5,
-    "clamp_floor_w": 1.9,
-    "clamp_half_deg": 13.3,
-    "clamp_rib": 0.3,
-    "clamp_rib_r": 1.2,
-    "clamp_rib_pitch": 5.0,
-    "clamp_rib_deg": 30.0,
-    "claw_x": [
-      52.5,
-      60.5
-    ],
-    "post_x": [
-      71.5,
-      79.5
-    ],
-    "post_support_h": 10.6,
-    "post_lip": 3.6,
-    "claw_over": 1.0,
-    "hook_tip": 1.4,
-    "tongue_edge": 1.0,
+    "tongue_edge": 1.5,
     "hole_d": 6.0,
     "hole_s": 8.0,
     "pin_d": 5.3,
@@ -108,8 +114,7 @@
       -2.5,
       2.3
     ],
-    "pry_x": 3.8,
-    "foot": 0.5
+    "pry_x": 3.8
   },
   "bodies": {
     "cuna": {
@@ -117,17 +122,12 @@
         {
           "level": "WARN",
           "code": "overhang",
-          "msg": "20 mm² steeper than 45° in 1 region(s), 1 curved surface(s) leaning out to 75° (they start almost flat: chamfer them or support them); spec allows 30 — supports, chamfers or reorientation"
-        },
-        {
-          "level": "WARN",
-          "code": "thin-wall",
-          "msg": "walls down to 1.14 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
+          "msg": "27 mm² steeper than 45° in 1 region(s), 1 curved surface(s) leaning out to 75° (they start almost flat: chamfer them or support them); spec allows 30 — supports, chamfers or reorientation"
         },
         {
           "level": "WARN",
           "code": "thin-detail",
-          "msg": "5 short stretch(es) under 1.20 mm, less than 2 mm tall: z=46.3–46.3 near x=18.7, y=-17.4 (0.25 mm); z=46.3–46.3 near x=-18.7, y=-17.4 (0.25 mm); z=5.3–5.5 near x=-0.0, y=-30.9 (0.22 mm) … — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+          "msg": "7 short stretch(es) under 1.20 mm, less than 2 mm tall: z=10.1–10.1 near x=1.3, y=-33.6 (0.04 mm); z=16.7–16.7 near x=-78.9, y=-42.1 (0.12 mm); z=46.3–46.3 near x=18.4, y=-30.5 (0.25 mm) … — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
         },
         {
           "level": "INFO",
@@ -138,143 +138,167 @@
       "watertight": true,
       "bodies": 1,
       "size_mm": [
-        184.686,
-        69.553,
+        185.2,
+        95.853,
         47.879
       ],
       "bounds_mm": [
         [
-          -93.3,
-          -33.853,
+          -93.2,
+          -47.003,
           -0.0
         ],
         [
-          91.386,
-          35.7,
+          92.0,
+          48.85,
           47.879
         ]
       ],
-      "volume_cm3": 53.327,
-      "area_cm2": 233.76,
-      "triangles": 6832,
-      "bed_contact_mm2": 2652.1,
-      "overhang_mm2": 20.2,
+      "volume_cm3": 77.594,
+      "area_cm2": 279.44,
+      "triangles": 54000,
+      "bed_contact_mm2": 3864.0,
+      "overhang_mm2": 27.2,
       "overhang_regions": [
         {
-          "area_mm2": 20.2,
-          "z_mm": 10.91,
+          "area_mm2": 26.1,
+          "z_mm": 10.85,
           "horizontal": false,
-          "z_min_mm": 10.32,
+          "z_min_mm": 10.09,
           "z_max_mm": 11.14,
           "max_deg": 75.0,
           "center": [
             0.5,
-            -23.5,
-            10.9
+            -36.4,
+            10.8
           ]
         }
       ],
       "orientations": [
         {
           "side": "-Z",
-          "overhang_mm2": 20.2,
-          "bed_contact_mm2": 2652.1,
+          "overhang_mm2": 27.2,
+          "bed_contact_mm2": 3864.0,
           "height_mm": 47.88,
           "fits_height": true
         },
         {
           "side": "+Z",
-          "overhang_mm2": 2808.9,
+          "overhang_mm2": 3747.1,
           "bed_contact_mm2": 0.0,
           "height_mm": 47.88,
           "fits_height": true
         },
         {
           "side": "-X",
-          "overhang_mm2": 2136.7,
-          "bed_contact_mm2": 65.0,
-          "height_mm": 184.69,
+          "overhang_mm2": 1710.1,
+          "bed_contact_mm2": 709.6,
+          "height_mm": 185.2,
           "fits_height": true
         },
         {
           "side": "+X",
-          "overhang_mm2": 1175.3,
-          "bed_contact_mm2": 943.5,
-          "height_mm": 184.69,
+          "overhang_mm2": 1699.9,
+          "bed_contact_mm2": 670.5,
+          "height_mm": 185.2,
           "fits_height": true
         },
         {
           "side": "-Y",
-          "overhang_mm2": 6069.1,
+          "overhang_mm2": 6973.9,
           "bed_contact_mm2": 0.0,
-          "height_mm": 69.55,
+          "height_mm": 95.85,
           "fits_height": true
         },
         {
           "side": "+Y",
-          "overhang_mm2": 4406.6,
-          "bed_contact_mm2": 92.3,
-          "height_mm": 69.55,
+          "overhang_mm2": 6402.5,
+          "bed_contact_mm2": 62.5,
+          "height_mm": 95.85,
           "fits_height": true
         }
       ],
       "supports_needed": [],
       "thickness": {
-        "min_mm": 0.102,
-        "p1_mm": 1.136,
-        "p5_mm": 2.021,
-        "median_mm": 5.098,
+        "min_mm": 0.861,
+        "p1_mm": 1.548,
+        "p5_mm": 3.063,
+        "median_mm": 8.502,
         "samples": 2500
       },
       "layers": {
         "thin": [
           {
-            "z_min": 46.3,
-            "z_max": 46.3,
+            "z_min": 10.1,
+            "z_max": 10.1,
             "layers": 1,
             "center": [
-              18.7,
-              -17.4
+              1.3,
+              -33.6
             ],
             "kind": "line",
-            "width_mm": 0.25,
-            "length_mm": 8.3
+            "width_mm": 0.04,
+            "length_mm": 7.1
+          },
+          {
+            "z_min": 16.7,
+            "z_max": 16.7,
+            "layers": 1,
+            "center": [
+              -78.9,
+              -42.1
+            ],
+            "kind": "line",
+            "width_mm": 0.12,
+            "length_mm": 5.1
           },
           {
             "z_min": 46.3,
             "z_max": 46.3,
             "layers": 1,
             "center": [
-              -18.7,
-              -17.4
+              18.4,
+              -30.5
             ],
             "kind": "line",
             "width_mm": 0.25,
-            "length_mm": 8.3
+            "length_mm": 7.7
+          },
+          {
+            "z_min": 46.3,
+            "z_max": 46.3,
+            "layers": 1,
+            "center": [
+              -18.4,
+              -30.5
+            ],
+            "kind": "line",
+            "width_mm": 0.09,
+            "length_mm": 22.3
           },
           {
             "z_min": 5.3,
             "z_max": 5.5,
             "layers": 2,
             "center": [
-              -0.0,
-              -30.9
+              0.0,
+              -44.0
             ],
             "kind": "wall",
-            "width_mm": 0.22,
+            "width_mm": 0.23,
             "length_mm": 2.8
           },
           {
-            "z_min": 10.5,
-            "z_max": 10.5,
+            "z_min": 10.3,
+            "z_max": 10.3,
             "layers": 1,
             "center": [
               1.3,
-              -21.6
+              -33.9
             ],
             "kind": "wall",
-            "width_mm": 0.55,
-            "length_mm": 8.0
+            "width_mm": 0.74,
+            "length_mm": 8.2
           },
           {
             "z_min": 47.7,
@@ -282,7 +306,7 @@
             "layers": 1,
             "center": [
               0.0,
-              -22.8
+              -36.0
             ],
             "kind": "wall",
             "width_mm": 0.7,
