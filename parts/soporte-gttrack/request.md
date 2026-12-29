@@ -34,3 +34,5 @@ El soporte pasa a ser rígido, sin ninguna unión que gire o se regule. Los dato
 "inclinación 37.3 grados / 70mm de espacio entre la placa y el caño de 40mm (donde va la c) / más o menos 15 CM de altura y queda a la altura del volante (medio)"
 
 Sin confirmar: si los 37,3° son desde la vertical (caño más bien parado) o desde la horizontal (serían 52,7° desde la vertical), y si los 15 cm son la altura del celular o la del borde del monitor. Por ahora: `inclinacion` 37,3° y `altura` 150 mm.
+
+"son parados sobre la cara de arriba del caño, apoyando el largo del cel" / "en la mesa marca 0". Resuelto: 37,3° es respecto de la horizontal, así que `inclinacion` = 52,7° desde la vertical.
