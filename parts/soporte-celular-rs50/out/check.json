@@ -24,38 +24,80 @@
     "body_z": 16.4,
     "side_gap": 0.4,
     "right_wall": 4.0,
-    "right_h": 26.0,
+    "right_h": 57.0,
+    "window_y0": 28.8,
+    "window_y1": 49.2,
+    "strip_w": 14.0,
+    "window_root_r": 0.8,
+    "strip_below": 10.0,
+    "back_lead": 1.2,
     "left_wall": 4.5,
     "left_h": 57.0,
     "left_grip_from": 34.0,
     "corner": 4.0,
     "entry": 1.5,
-    "leaf_t": 1.6,
+    "leaf_t": 1.8,
     "leaf_z": 11.0,
     "leaf_bump_y": 25.0,
     "leaf_root": 1.6,
     "leaf_offset": 0.8,
     "leaf_preload": 1.5,
     "leaf_overtravel": 0.4,
+    "leaf_root_r": 0.65,
+    "slot_in": 1.4,
     "tongue_rear_h": 10.5,
     "tongue_w_beam": 90.0,
     "tongue_w_mid": 56.0,
     "tongue_mid_z": 32.0,
     "tongue_w_rear": 44.0,
+    "cable_d_max": 5.0,
+    "cable_gap": 0.15,
+    "hook_h": 12.0,
+    "hook_t": 2.4,
+    "hook_post": 3.0,
+    "cable_r": 1.5,
+    "mouth_r": 0.5,
+    "clamp_x": [
+      -79.5,
+      -58.0
+    ],
+    "clamp_axis_h": 10.5,
+    "clamp_floor_w": 1.9,
+    "clamp_half_deg": 13.3,
+    "clamp_rib": 0.3,
+    "clamp_rib_r": 1.2,
+    "clamp_rib_pitch": 5.0,
+    "clamp_rib_deg": 30.0,
+    "claw_x": [
+      52.5,
+      60.5
+    ],
+    "post_x": [
+      71.5,
+      79.5
+    ],
+    "post_support_h": 10.6,
+    "post_lip": 3.6,
+    "claw_over": 1.0,
+    "hook_tip": 1.4,
+    "tongue_edge": 1.0,
     "hole_d": 6.0,
     "hole_s": 8.0,
-    "pin_d": 5.5,
+    "pin_d": 5.3,
     "pin_depth": 3.5,
     "pin_flat": 1.9,
     "pin_tip": 0.8,
+    "pin_foot": 0.4,
     "head_seat_h": 8.5,
     "head_half_s": 3.8,
     "head_x": 4.3,
     "head_sink": 0.4,
     "head_gap": 0.25,
+    "head_gap_back": 0.4,
     "head_interference": 0.15,
     "rib_h": 0.4,
     "rib_w": 0.8,
+    "rib_lead": 0.35,
     "rib_s": [
       -3.2,
       3.2
@@ -75,12 +117,12 @@
         {
           "level": "WARN",
           "code": "overhang",
-          "msg": "21 mm² steeper than 45° in 1 region(s), 1 curved surface(s) leaning out to 75° (they start almost flat: chamfer them or support them); spec allows 30 — supports, chamfers or reorientation"
+          "msg": "20 mm² steeper than 45° in 1 region(s), 1 curved surface(s) leaning out to 75° (they start almost flat: chamfer them or support them); spec allows 30 — supports, chamfers or reorientation"
         },
         {
           "level": "WARN",
           "code": "thin-wall",
-          "msg": "walls down to 1.09 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
+          "msg": "walls down to 1.14 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
         },
         {
           "level": "WARN",
@@ -96,93 +138,93 @@
       "watertight": true,
       "bodies": 1,
       "size_mm": [
-        177.286,
+        184.686,
         69.553,
         47.879
       ],
       "bounds_mm": [
         [
-          -86.1,
+          -93.3,
           -33.853,
           -0.0
         ],
         [
-          91.186,
+          91.386,
           35.7,
           47.879
         ]
       ],
-      "volume_cm3": 48.654,
-      "area_cm2": 199.99,
-      "triangles": 1054,
-      "bed_contact_mm2": 2168.8,
-      "overhang_mm2": 20.5,
+      "volume_cm3": 53.327,
+      "area_cm2": 233.76,
+      "triangles": 6832,
+      "bed_contact_mm2": 2652.1,
+      "overhang_mm2": 20.2,
       "overhang_regions": [
         {
-          "area_mm2": 20.5,
-          "z_mm": 10.76,
+          "area_mm2": 20.2,
+          "z_mm": 10.91,
           "horizontal": false,
-          "z_min_mm": 10.17,
-          "z_max_mm": 10.99,
+          "z_min_mm": 10.32,
+          "z_max_mm": 11.14,
           "max_deg": 75.0,
           "center": [
             0.5,
             -23.5,
-            10.8
+            10.9
           ]
         }
       ],
       "orientations": [
         {
           "side": "-Z",
-          "overhang_mm2": 20.5,
-          "bed_contact_mm2": 2168.8,
+          "overhang_mm2": 20.2,
+          "bed_contact_mm2": 2652.1,
           "height_mm": 47.88,
           "fits_height": true
         },
         {
           "side": "+Z",
-          "overhang_mm2": 2302.2,
+          "overhang_mm2": 2808.9,
           "bed_contact_mm2": 0.0,
           "height_mm": 47.88,
           "fits_height": true
         },
         {
           "side": "-X",
-          "overhang_mm2": 1365.8,
-          "bed_contact_mm2": 490.4,
-          "height_mm": 177.29,
+          "overhang_mm2": 2136.7,
+          "bed_contact_mm2": 65.0,
+          "height_mm": 184.69,
           "fits_height": true
         },
         {
           "side": "+X",
-          "overhang_mm2": 854.3,
+          "overhang_mm2": 1175.3,
           "bed_contact_mm2": 943.5,
-          "height_mm": 177.29,
+          "height_mm": 184.69,
           "fits_height": true
         },
         {
           "side": "-Y",
-          "overhang_mm2": 5413.7,
+          "overhang_mm2": 6069.1,
           "bed_contact_mm2": 0.0,
           "height_mm": 69.55,
           "fits_height": true
         },
         {
           "side": "+Y",
-          "overhang_mm2": 4015.0,
-          "bed_contact_mm2": 60.0,
+          "overhang_mm2": 4406.6,
+          "bed_contact_mm2": 92.3,
           "height_mm": 69.55,
           "fits_height": true
         }
       ],
       "supports_needed": [],
       "thickness": {
-        "min_mm": 0.88,
-        "p1_mm": 1.091,
-        "p5_mm": 1.6,
-        "median_mm": 10.195,
-        "samples": 1054
+        "min_mm": 0.102,
+        "p1_mm": 1.136,
+        "p5_mm": 2.021,
+        "median_mm": 5.098,
+        "samples": 2500
       },
       "layers": {
         "thin": [
@@ -223,16 +265,16 @@
             "length_mm": 2.8
           },
           {
-            "z_min": 10.3,
-            "z_max": 10.3,
+            "z_min": 10.5,
+            "z_max": 10.5,
             "layers": 1,
             "center": [
               1.3,
-              -21.5
+              -21.6
             ],
             "kind": "wall",
-            "width_mm": 0.41,
-            "length_mm": 8.1
+            "width_mm": 0.55,
+            "length_mm": 8.0
           },
           {
             "z_min": 47.7,
@@ -258,12 +300,12 @@
         {
           "level": "WARN",
           "code": "thin-wall",
-          "msg": "walls down to 1.03 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
+          "msg": "walls down to 0.80 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
         },
         {
           "level": "WARN",
           "code": "thin-detail",
-          "msg": "2 short stretch(es) under 1.20 mm, less than 2 mm tall: z=6.3–6.5 near x=6.9, y=-3.2 (0.68 mm); z=6.3–6.5 near x=6.0, y=3.2 (0.63 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+          "msg": "3 short stretch(es) under 1.20 mm, less than 2 mm tall: z=6.3–6.5 near x=6.9, y=-3.2 (0.68 mm); z=6.3–6.5 near x=6.0, y=3.2 (0.62 mm); z=4.5–4.5 near x=-1.2, y=-0.0 (0.91 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
         },
         {
           "level": "INFO",
@@ -290,31 +332,31 @@
           6.6
         ]
       ],
-      "volume_cm3": 0.427,
-      "area_cm2": 4.05,
-      "triangles": 930,
-      "bed_contact_mm2": 71.7,
+      "volume_cm3": 0.412,
+      "area_cm2": 3.98,
+      "triangles": 982,
+      "bed_contact_mm2": 68.1,
       "overhang_mm2": 0.0,
       "overhang_regions": [],
       "orientations": [
         {
           "side": "-Z",
           "overhang_mm2": 0.0,
-          "bed_contact_mm2": 71.7,
+          "bed_contact_mm2": 68.1,
           "height_mm": 6.6,
           "fits_height": true
         },
         {
           "side": "+Z",
-          "overhang_mm2": 72.2,
-          "bed_contact_mm2": 6.2,
+          "overhang_mm2": 69.0,
+          "bed_contact_mm2": 5.6,
           "height_mm": 6.6,
           "fits_height": true
         },
         {
           "side": "-X",
-          "overhang_mm2": 25.1,
-          "bed_contact_mm2": 11.9,
+          "overhang_mm2": 25.7,
+          "bed_contact_mm2": 10.7,
           "height_mm": 16.87,
           "fits_height": true
         },
@@ -327,7 +369,7 @@
         },
         {
           "side": "-Y",
-          "overhang_mm2": 52.4,
+          "overhang_mm2": 52.3,
           "bed_contact_mm2": 28.2,
           "height_mm": 7.6,
           "fits_height": true
@@ -343,10 +385,10 @@
       "supports_needed": [],
       "thickness": {
         "min_mm": 0.258,
-        "p1_mm": 1.03,
-        "p5_mm": 3.076,
-        "median_mm": 6.654,
-        "samples": 930
+        "p1_mm": 0.8,
+        "p5_mm": 3.081,
+        "median_mm": 6.441,
+        "samples": 982
       },
       "layers": {
         "thin": [
@@ -371,8 +413,20 @@
               3.2
             ],
             "kind": "wall",
-            "width_mm": 0.63,
+            "width_mm": 0.62,
             "length_mm": 3.8
+          },
+          {
+            "z_min": 4.5,
+            "z_max": 4.5,
+            "layers": 1,
+            "center": [
+              -1.2,
+              -0.0
+            ],
+            "kind": "wall",
+            "width_mm": 0.91,
+            "length_mm": 12.3
           }
         ],
         "islands": [],

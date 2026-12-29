@@ -1,92 +1,118 @@
 <!-- print3d: stage=review status=approved updated=2026-12-29 -->
 
-# Revisión: cuna para S23 Ultra sobre el arco RS50
+# Revisión delta: anclaje, labio del poste y rincones de la ventana
 
 ## Verdict
 
 verdict: approved
 
-El modelo construye, encastra sin interferencia en `source/rs50_base_clean.3mf` (y en `antiwarp`) y cumple las 18 dimensiones críticas de la spec. Los 7 hallazgos son menores; el único que puede obligar a reimprimir algo es el ajuste del perno, y lo que se reimprime es el perno (0,4 cm³), no la cuna.
+El anclaje ahora asienta cables de Ø2,8 a 5,2 en las dos mordazas, la mordaza de abajo aguanta aunque es más fina, y fuera del anclaje, el poste y los dos rincones de la ventana la pieza es idéntica a la revisada. Quedan cuatro hallazgos menores; ninguno obliga a reimprimir.
 
 ## Checked
 
 Cómo se midió:
 
-- Reconstrucción: `scripts/py scripts/build.py <part> --render` → 2 cuerpos, sin ERROR. `cuna` 177,29 × 69,55 × 47,88 mm, 48,65 cm³; `perno` 16,87 × 7,60 × 6,60 mm, 0,43 cm³. Los dos estancos, 1 cuerpo cada uno.
-- Encastre: llevé `out/*.stl` a los ejes del arco (inversa de `to_print`, piso de la canaleta en Y = 21,75) y los intersequé con las mallas de `source/` (trimesh + manifold). Cortes en s = 4 … 47,5 y en h = −5 … 13,2 sobre las tres mallas.
-- Hueco del celular: cortes `render.py --section` en z = 1.2, 5.4, 6, 10.6, 13; x = 0, 1.5, 6, 60, 83.3, −84, 88; y = −20, 10; y medición del material sobre rectas en esos cortes.
-- Voladizos: normales de cada cara de las dos mallas, agrupadas por ángulo.
-- Paredes: rayo desde 60 000 puntos de la superficie hacia adentro, más `layers` de `out/check.json`.
+- Reconstrucción: `scripts/py scripts/build.py <part> --render` → 2 cuerpos, sin ERROR. `cuna` 184,69 × 69,55 × 47,88 mm, 53,327 cm³ (antes 53,397); `perno` 16,87 × 7,60 × 6,60 mm, 0,412 cm³. Estancos, 1 cuerpo cada uno.
+- Qué cambió: resta booleana (trimesh + manifold) entre la malla nueva y la malla anterior a los arreglos. La malla anterior es la copia que dejó el modelador; la validé contra la revisión 1: 53,397 cm³, misma caja, y mis mediciones sobre ella repiten su tabla del anclaje (piso en s = 22,47; 2,67 / 1,91 de ancho; final de la mordaza en d = 7,33; Ø3,0 en 2,87 / 2,57; Ø4,5 en 6,63 / 6,19; Ø5,0 sin apoyo abajo).
+- Anclaje: 122 cortes en x entre −77,85 y −59,70, en ejes montados (s, h). Su unión es lo que ve un cable recto (dientes); su intersección, las paredes lisas. Para cada diámetro busqué el centro más profundo donde el círculo no toca material y los puntos de contacto. d = profundidad desde el piso de la ranura.
+- Cortes `render.py out/soporte-celular-rs50-cuna.stl --section`: x = −68.75, x = −84, x = 75.5. Además, cortes propios en x = −86 a −82,2 (ventana) y x = 56,5 y 75,5 (uña y poste, montados), y rayos en y por capa en x = −66,2.
+- Voladizos: normales de cada cara, por zona.
 
-Interferencias, con todo montado:
+Qué se movió (nueva − anterior y anterior − nueva):
 
-| Par | Volumen | Dónde |
+| Zona | Agregado | Quitado | Dónde |
+|---|---|---|---|
+| Anclaje | 25,59 mm³ | 127,47 mm³ | x = −79,50 a −58,00; z = 17,8 a 28,4 |
+| Poste | 30,48 mm³ | 0 | x = 71,50 a 79,50; z = 16,4 a 28,4 |
+| Rincón de arriba de la ventana | 0,572 mm³ | 0 | x = −86,10 a −82,10; 48,4 a 49,2 sobre el apoyo; z = 2,40 a 3,20 |
+| Rincón de abajo de la ventana | 0,416 mm³ | 0 | x = −86,10 a −83,60; 27,3 a 29,6 sobre el apoyo; z = 2,40 a 3,20 |
+| Resto de la cuna | 0,000 mm³ | 0,000 mm³ | — |
+| Perno | — | — | STL idéntico byte a byte |
+
+Total: +57,06 − 127,47 = −70,4 mm³, igual a la diferencia de volumen. Las dimensiones 1 a 18, 21 y 28 no se volvieron a medir: su geometría no cambió.
+
+Hallazgos de la revisión 1:
+
+| # | Qué se hizo | Medido | |
+|---|---|---|---|
+| 1 | `clamp_half_deg` 11,5 → 13,3; `clamp_floor_w` 2,05 → 1,9; `clamp_axis_h` 10,8 → 10,5 | ver tabla del anclaje: Ø2,8 a 5,2 apoyan en las dos mordazas | ✔ |
+| 2 | Signo en la posición de los dientes | sobresalen 0,31 (antes 0,37); entre dientes quedan 1,91 en d = 0,05 (1,88 en el piso) y 2,52 entre paredes lisas | ✔ |
+| 3 | `post_lip` 2,4 → 3,6 | apoyo en h = 10,60 (s = 18,21 a 25,46: 7,25 de fondo); labio hasta h = 13,11: sube 2,51 (antes 1,66). Centro de Ø5 en 13,10 y de Ø3 en 12,10 | ✔ |
+| 4 | `window_root_r` = 0,8 | arriba: radio completo en los 4,0 mm de pared. Abajo: radio en 2,5 de los 4,0 mm | ✔ arriba, parcial abajo → hallazgo 1 |
+| 5 | No se toca | `--set phone_t=10.5` sigue dando ERROR | → hallazgo 3 |
+| 6 | No se toca | siguen los números sueltos | → hallazgo 4 |
+
+Anclaje, geometría medida:
+
+| Qué | Antes | Ahora |
 |---|---|---|
-| cuna ∩ arco `clean` | 0,48 mm³ | solo el plano h = 6,00 (hombros apoyados en los rieles, caras coplanares) |
-| cuna ∩ arco `antiwarp` | 3,9 mm³ | ídem, solo h = 6,00 |
-| perno ∩ arco | 0,00 mm³ | — |
-| perno ∩ cuna | 0,92 mm³ | x = 4,55 a 4,70, los dos nervios (la interferencia buscada) |
+| Piso de la ranura | s = 22,474; h = 9,47 a 12,12 | s = 21,824; h = 9,25 a 11,75 |
+| Eje / medio ángulo | h = 10,80 / 11,50° | h = 10,50 / 13,30° |
+| Mordaza de abajo: fin de la pared recta / fin con el redondeo | d = 6,90 / 7,33 | d = 7,44 / 7,83 |
+| Mordaza de abajo: espesor en h (raíz, d = 4, d = 6, punta recta) | 3,47 / 2,66 / 2,25 / 2,06 | 3,25 / 2,30 / 1,83 / 1,50 |
+| Mordaza de abajo: espesor en la capa | 3,60 / 2,13 (revisión 1) | z = 20,3: 3,35; z = 26,0: 1,99; z = 27,8: 1,56; z = 28,2: 1,36 |
+| Mordaza de arriba: cuello en la capa | 3,47 (revisión 1) | z = 19,6: 3,40 |
 
-Arco, medido en `source/rs50_base_clean.3mf`: canaleta ±21,00 en el piso y ±15,00 en la boca, 6,00 de alto; tope s = 0 a 3,00; fin en s = 48,017; agujero en gota Ø5,999, x = 0,000, s = 5,000 a 12,243, pasante; espesor bajo la canaleta 4,40; nada del arco por encima de h = 6,00.
+Dónde queda un cable recto (el centro siempre en h = 10,500; el contacto es simétrico, a la misma d en las dos mordazas):
+
+| Ø | Sobre los dientes: centro / contacto | Hueco al piso (apriete para llegar) | Contacto de abajo antes del redondeo / antes del final | Sobre las paredes lisas: centro / contacto |
+|---|---|---|---|---|
+| 2,8 | 2,10 / 1,78 | 0,70 (0,33) | 5,66 / 6,05 | 1,40 (toca el piso) |
+| 3,0 | 2,54 / 2,19 | 1,04 (0,49) | 5,25 / 5,64 | 1,50 (toca el piso) |
+| 4,0 | 4,71 / 4,25 | 2,71 | 3,19 / 3,58 | 3,41 / 2,95 |
+| 4,5 | 5,80 / 5,28 | 3,55 | 2,16 / 2,55 | 4,49 / 3,98 |
+| 5,0 | 6,88 / 6,31 | 4,38 | 1,13 / 1,52 | 5,58 / 5,00 |
+| 5,2 | 7,32 / 6,72 | 4,72 | 0,72 / 1,11 | 6,01 / 5,42 |
+
+Ø2,8 y Ø5,2 son Ø3,0 y Ø5,0 con los ±0,2 de la impresora. Con la ranura 0,4 más angosta (equivale a Ø5,4) el contacto queda en d ≈ 7,13, todavía sobre la pared recta.
+
+Dimensiones críticas tocadas por los arreglos:
 
 | # | Dimensión | Spec | Valor buscado | Medido | |
 |---|---|---|---|---|---|
-| 1 | Cola: ancho abajo / hombro | 41,13 / 29,43 ±0,1 | ídem (copia del ajuste original) | 41,130 / 29,430 (vértices ±20,565 y ±14,715) | ✔ |
-| 1 | Holgura contra la canaleta | `sliding`, 0,20 por lado como el original | 0,20 perpendicular a la cara | 0,285 horizontal = 0,20 perpendicular; 0,15 contra el piso | ✔ (0,05 menos que el `sliding` genérico de 0,25; lo fija la spec) |
-| 2 | Cola: alto | 5,85 ±0,1 | h = 0,15 a 6,00 | 0,150 a 6,000 | ✔ |
-| 3 | Cola: tramo | s = 3,2 a 48,0 | ídem | 3,20 (en h = 6; 3,258 en h = 5,9 por la rampa) a 48,000 | ✔ |
-| 4 | Agujero del perno en la cuna | Ø6,0 ±0,1; x = 0; s = 8,0 | ídem | Ø6,000; x = 0,000; s = 5,000 a 12,243, gota hacia +s | ✔ |
-| 5 | Perno: Ø del vástago | 5,5 ±0,1 | ídem | 5,499; cara plana a 1,900 del eje (quedan 267°) | ✔ |
-| 4+5 | Ajuste perno–agujeros según `tolerances.yaml` | `sliding` | Ø5,5 + 2 × 0,25 + 0,3 (agujero horizontal) = Ø6,3 | Ø6,000 en la cuna y Ø5,999 en el arco | ✘ → hallazgo 1 |
-| 6 | Retención de la cabeza | interferencia 0,1–0,2 | 0,15 en los nervios | 0,150 (alojamiento hasta x = 4,550; nervios hasta 4,700); 0,25 por lado en s; 0,00 del lado plano | ✔ (ver hallazgo 2) |
-| 7 | Perno dentro del arco | 3,5; nunca > 3,9 | punta en h = −3,5 | −3,500; quedan 0,90 hasta la cara interna | ✔ |
-| 8 | Cabeza bajo el apoyo | hundida 0,2–0,8 | 0,4 | 0,40 (tope de la cabeza a 14,00 del eje; apoyo a 14,40) | ✔ |
-| 9 | Inclinación | 15° ±0,5 hacia +s | 15,0° | 15,0° (base de la cola: 10,723 / 40,009 = tan 15,0°); el borde superior va hacia +s | ✔ |
-| 10 | Juego en espesor | 0,4–0,8 sobre 8,9 | 0,4 / 0,6 / 0,8 | labios hasta z = 2,40; apoyo derecho arranca en z = 11,70, inferior en 11,90, izquierdo en 11,30 (+0,8 con el celular contra la derecha) | ✔ |
-| 11 | Largo del hueco | 163,4 + 0,4 rígido; resorte invade 1–2 y cede 0,4 más | paredes en ±82,1; contacto en 80,2 | −82,100 y +82,100; resalte en 80,200 (invade 1,50); hoja 1,60 × 11,0; 2,586 libres detrás | ✔ |
-| 12 | Labios sobre la pantalla | ≤ 3,0 | 2,8 / 2,5 | laterales hasta ±79,30 (2,8 desde la pared); inferior 2,50 | ✔ |
-| 13 | Apoyos traseros | ≤ 3,0 | 2,8 | 2,80, cara a 45°, remate recto de 1,7 a 2,3 | ✔ |
-| 14 | Pared USB-C (−x) | ≤ 28 | 26 | 26,00 sobre el apoyo; 4,00 de espesor | ✔ |
-| 15 | Pared opuesta (+x) | 55–60 | 57 | 57,00; 4,50 de espesor; quedan 21,1 de celular libres | ✔ |
-| 16 | Frente | nada delante de s = 0 | — | s mínimo = 0,129 | ✔ |
-| 17 | Material entre apoyo y hombro | ≥ 4 | — | 5,2 en el punto más fino (5,42 en y, z = 11,9) | ✔ |
-| 18 | Ancho total | ≤ 193,6 | — | 177,29 | ✔ |
+| 19 | Ventana, alto | 29 a 49 ±0,5 | 28,8 a 49,2 | desde z = 3,2: 28,80 a 49,20; en z = 2,85 (cara de la ficha): 28,88 a 49,12 | ✔ |
+| 20 | Ventana, en z | abierta desde z = 2,4 | ídem, salvo los radios | piso en z = 2,400 entre 29,6 y 48,4; radios hasta z = 3,20 en los 0,8 mm de cada extremo. Paso de la ficha (13 × 8 corrida ±3,5: 29 a 49, z = 2,85 a 10,85) ∩ cuna = 0,000 mm³; el radio llega a z = 2,68 a 0,2 del extremo, 0,17 bajo la ficha | ✔ |
+| 22 | Cable que acepta el anclaje | Ø3,0 a 5,0 | Ø2,8 a 5,2 | Ø2,8 a 5,2 apoyan en las dos mordazas (tabla) | ✔ |
+| 23 | Zona del cable | z ≥ 16,4; h ≥ 6,0; s ≤ 48 | — | anclaje: z ≤ 28,400; h = 6,000 a 18,10; s ≤ 32,34. Poste: z ≤ 28,400; h ≥ 6,000; s ≤ 31,11 | ✔ |
+| 24 | Anclaje | x entre −80 y −50 | −79,5 a −58,0 | −79,50 a −58,00 | ✔ |
+| 25 | Gancho de salida | x entre +50 y +80 | uña 52,5–60,5; poste 71,5–79,5 | poste 71,50 a 79,50; uña sin cambios (corte x = 56,5 idéntico vértice a vértice; punta en h = 11,43) | ✔ |
+| 26 | Radios de las guías | ≥ 10; ≥ 20 junto a la ficha | — | eje de la ficha al eje del cable en el anclaje: 40,1 (Ø3) a 40,9 (Ø5), antes 39,9: U de R ≈ 20. Del anclaje a la lengua: Ø5 sube de 10,5 a 14,5 en unos 24 mm (R ≈ 37); Ø3 de 10,5 a 13,84 en 20 mm (R ≈ 30). Uña–poste sin cambios (apoyo en h = 10,60) | ✔ |
+| 27 | Raíces y alto | ≥ 3,0 × ≥ 8; ≤ 12 | — | mordaza de abajo 3,25 en h (3,35 en la capa) × 21,5; mordaza de arriba 3,40 × 21,5; poste sin cambios en la raíz; alto 12,00 | ✔ |
+
+Resistencia de la mordaza de abajo (pared de 8 mm de alto en z; la flexión abre capas en la raíz, del lado de la ranura):
+
+| Caso | Fuerza sobre la mordaza | Tensión entre capas en la raíz | Con la geometría anterior, mismo cálculo |
+|---|---|---|---|
+| Pulgar 30 N sobre Ø5,0, roce 0,3 | 28,7 N a 6,5 mm | 4,9 MPa | 5,1 MPa |
+| Ídem, Ø5,2 | 28,7 N a 6,9 mm | 5,3 MPa | — |
+| Ídem, sin roce (cota superior) | 65,2 N a 6,5 mm | 11,2 MPa | 12,5 MPa |
+| 10 N directos en la punta (criterio de la dimensión 27: ≤ 10 MPa) | 10 N a 7,65 mm | 2,0 MPa | — |
+
+Sección de la raíz: 21,5 × 3,25² / 6 = 37,7 mm³. La raíz es 0,22 mm más fina, pero el cable apoya 0,7 mm más adentro y el ángulo más abierto baja la fuerza de cuña: la tensión no sube. Flecha en el contacto con 28,7 N: 0,02 mm.
 
 Otros controles:
 
-- **Lados:** pared baja en −x (derecha del conductor), pared alta y resorte en +x, labios en z = 0 a 2,4 (cara que mira al conductor), cola hacia +z. Coincide con la tabla de ejes de la spec y con `phone_cradle.3mf` (su piso para el celular queda del lado del tope, s = 0 a 12,4).
-- **Voladizos:** caras a más de 45,5°: 20,5 mm² en la cuna y 0 en el perno. Es el techo del alojamiento de la cabeza (75°, z = 10,17 a 10,99, puente de 6,45 mm entre dos paredes), declarado en la spec y bajo su tope de 30 mm². El título del render dice 745 mm² porque cuenta las caras a 45° exactos: apoyos traseros 755 mm², rampa de la cola 232 mm², chaflanes. Techo de la gota a 43°. `supports_needed` vacío; `orientations`: −Z es el lado con menos voladizo (20,5 contra 1366 o más).
-- **Capas y cargas:** tensión entre capas solo en la lengua trasera: 1,2 MPa en s = 40 y 1,35 MPa en s = 46 con 1 N·m (módulo resistente 819 y 739 mm³ medidos en el corte). Brazos, travesaño, labios y hoja flexan a lo largo de las capas. Perno acostado, capas a lo largo del eje.
-- **Paredes:** ninguna pared sostenida bajo 1,2 mm en la cuna. Los puntos bajo 1,2 del rayo son los filos a 45° de la cola y el filo del hallazgo 4. Nervios del perno: 0,80 mm (2 líneas), previstos en la spec #6.
-- **Cama:** contacto 2169 mm² (cuna) y 71,7 mm² (perno); entra con 18 mm de margen por lado en 214 mm. Islas: ninguna. La cola arranca del hombro en z = 3,09.
-- **Paramétrico:** construyen `phone_l=158`, `phone_t=10.5`, `tilt=10`, `tilt=20`, `leaf_t=1.8`, `leaf_t=2.0`, `left_h=60`, `hole_d=6.3`, `pin_d=5.3`. `rest_y=16` construye pero pasa el tope de voladizo (31 mm²). Reconstruido con los valores por defecto al terminar.
+- **Dientes:** en la pared de abajo, de x = −77,85 a −75,15 el diente pasa de d = 3,5–5,8 a d = 0,2–1,2: baja hacia el piso en dirección +x (PC). 4 por cara, alternados.
+- **Traba por cuña:** tan 13,3° = 0,236 (antes 0,203). El cable se queda solo si su roce con el PLA supera 0,24. No se puede medir en el modelo: probar con el cable real, como ya pide la spec.
+- **Poste y retención:** para pasar el labio, Ø5 tiene que subir su centro a 15,6 en el poste mientras la uña, a 11–19 mm, lo retiene en h ≤ 11,42. Para ponerlo alcanza con levantar el lado libre (el de la PC).
+- **Voladizos:** más de 45°: 0,00 mm² en el anclaje, el poste y los rincones (pendiente máxima 45,0° / 45,0° / 0°). Total 20,25 mm², el techo del alojamiento (declarado, tope 30). `supports_needed` vacío.
+- **`layers` y `check.json`:** los mismos 5 tramos finos que antes (z = 46,3 ×2, 47,7, 5,3–5,5 y 10,5), ninguno en lo que cambió. Islas: ninguna. Contacto con la cama 2652,1 mm², igual.
+- **Paramétrico:** construyen sin ERROR `window_root_r=0.5`, `clamp_half_deg=12` y `post_lip=3.0`. `phone_t=10.5` da ERROR (hallazgo 3). Reconstruido con los valores por defecto al terminar: STL idéntico.
 
 ## Findings
 
-1. **minor — El perno de PLA Ø5,5 va en dos agujeros Ø6,0 que se imprimen horizontales, sin el extra de `tolerances.yaml`.**
-   Evidencia: corte en h = 7 de la cuna → gota de 6,000 de ancho; corte en h = −2 del arco → 5,999; vástago 5,499. `tolerances.yaml`: `sliding` 0,25 por lado y `horizontal_hole_extra_d` 0,3 → para Ø5,5 haría falta Ø6,3. Queda 0,10 por lado según esos números genéricos. El modelo respeta la spec (#4 y #5); la spec copió el Ø5,5 de un perno de TPU, que cede, y el nuestro es rígido. El agujero del arco no se puede tocar.
-   Arreglo: no hace falta cambiar la cuna. La prueba de 15 mm de la spec ya incluye el frente de la cola, el agujero y el alojamiento: sirve para probar también la cola en el arco y el perno. Si el perno no entra a mano, reimprimir solo el perno con `build.py <part> --set pin_d=5.3` (probado: construye y la cuna no cambia). Si se prefiere dejarlo resuelto antes, bajar `pin_d` a 5,2–5,3 y corregir la spec #5.
+1. **minor — El rincón de abajo de la ventana sigue vivo en 1,5 de los 4,0 mm de pared, sobre el chaflán de entrada del tramo de abajo (x = −83,6 a −82,1; z = 2,4).**
+   Evidencia: techo del material por corte. En x = −84,0: z = 2,68 / 2,51 / 2,40 a 29,0 / 29,2 / 29,4 sobre el apoyo (radio 0,8). En x = −83,0, −82,5 y −82,2: z = 16,40 a 28,0 y 2,40 a 28,5, sin transición. En el rincón de arriba el radio está en los seis cortes (2,43 / 2,51 / 2,68 a 48,6 / 48,8 / 49,0). En `low_end(g)` el punto `(-wall, y_w0 - e)` no crece y `(-wall - e - g, y_w0 + g)` cae sobre la misma recta a 45°: esa cara no se desplaza. Es el extremo con más momento de la franja: con 5 N hacia el conductor en el tramo alto, unos 9 MPa nominales en la cara trasera de la franja (5 N × 24 mm / 13,06 mm³), a lo largo de las capas.
+   Arreglo (opcional): desplazar también esa cara, perpendicular al chaflán, y recortar el resultado en x = −wall para que no entre en el hueco del celular. Así como está no impide imprimir ni usar.
 
-2. **minor — La cabeza del perno entra sin margen de un lado y con el techo en puente del otro.**
-   Evidencia: corte en h = 8,6 → alojamiento x = −1,900 a 4,550, cabeza x = −1,900 a 4,700: 0,00 de holgura del lado plano más 0,15 de interferencia, sobre una precisión de impresora de ±0,2. El techo del alojamiento (s = 12,05) es el puente de 20,5 mm² a 75°: si cuelga 0,2–0,3 mm se come la holgura de 0,25 en s. Los nervios no tienen chaflán de entrada y el alojamiento tampoco.
-   Arreglo: chaflán de entrada de 0,3–0,4 mm en el extremo inferior de los nervios y 0,15 más de holgura del lado +s del alojamiento. Si ya está impresa y queda duro o flojo, reimprimir solo el perno: `--set rib_h=0.3 --set head_interference=0.05` (más flojo) o `--set rib_h=0.5 --set head_interference=0.25` (más firme); las dos combinaciones dejan el alojamiento en 4,55 (probado).
+2. **minor — Esquinas vivas en el piso de la ranura del anclaje, en la raíz de las dos mordazas.**
+   Evidencia: el perfil liso tiene vértices en (d = 0,00; h = 9,25) y (0,00; 11,75), sin radio. Ahí la mordaza de abajo trabaja en tracción entre capas (4,9 MPa nominales con 30 N de pulgar) y ahora mide 3,25 en vez de 3,47.
+   Arreglo: radio de 0,4 a 0,5 mm en las dos esquinas, como parámetro nuevo. Ningún cable llega ahí (Ø2,8 queda a 0,70 del piso y apoya en d = 1,78), mira hacia arriba en la cama y no agrega voladizo.
 
-3. **minor — La fuerza del resorte queda en el piso del rango pedido (2–4 N).**
-   Evidencia: hoja medida 1,60 × 11,0 mm, 26,6 mm de la raíz al contacto → 1,80 N/mm con E = 3000 MPa. Con el celular contra la pared derecha la flecha es 1,1 mm (borde en 81,3; resalte en 80,2) → 2,0 N; con E = 2300 MPa, 1,5 N. Deformación 0,37 % en trabajo y 0,64 % a tope: cumple el ≤ 1 %.
-   Arreglo: `leaf_t=1.8` da unos 2,8 N con 0,72 % a tope (construye). Opcional: sin resorte el celular igual queda retenido.
+3. **minor — `phone_t=10.5` no construye limpio (hallazgo 5 de la revisión 1, sin tocar por decisión).**
+   Evidencia: `build.py <part> --set phone_t=10.5 --quick` → `ERROR overhang: 47 mm² steeper than 45° in 3 region(s), 27 mm² of it flat ceilings`.
+   Arreglo: derivar `body_z` de `lip_t + phone_t` o apoyar las bases del anclaje y la uña en la rampa real. No afecta la pieza con los valores por defecto.
 
-4. **minor — Capas finas de `check.json` que la spec no explica: el remate trasero de la cola.**
-   Evidencia: `layers.thin` → z = 46,3, x = ±18,7, línea de 0,25 × 8,3 mm (dos veces) y z = 47,7, 0,70 × 41,4 mm. Son la cresta del extremo trasero: la cara s = 48 queda a 15° de la horizontal, así que la torre termina en cuña y esa cara sale escalonada (0,75 mm por capa). No carga ni encastra. Las otras dos sí están explicadas en la spec: z = 5,3–5,5 (0,22 mm, filo donde la rampa abre el agujero; el corte x = 1.5 lo muestra) y z = 10,3 (primera pasada del techo del alojamiento).
-   Arreglo: aceptar. Si se quiere prolijo, rematar el extremo con un corte horizontal de impresión dentro de la tolerancia de −0,3 de la spec #3.
-
-5. **minor — Falta el chaflán contra la cama en la zona del resorte.**
-   Evidencia: el contorno en z = 0,02 y en z = 1,2 es idéntico en la hoja y en su ranura (x = 81,1 a 86,7), mientras el resto del perímetro entra 0,5. La spec pide 0,4–0,6 en el borde de cama. Las separaciones medidas (1,40 delante de la hoja, 2,59 detrás, 2,6 sobre la punta) alcanzan para que la pata de elefante no la suelde, y el celular empieza en z = 2,4.
-   Arreglo: chaflán de 0,4 en los bordes de cama de la hoja y la ranura, o aceptar.
-
-6. **minor — Muesca en V de 0,5 mm en la punta de las dos paredes, en los primeros 2,4 mm.**
-   Evidencia: cortes z = 0,02 y z = 1,2 en x ≈ 83,1–83,6, y ≈ 35,2–35,7 (pared izquierda) y en x ≈ −83,5, y ≈ 4,2 (derecha). En `_grip` el labio solapa 1 mm dentro de la pared y el chaflán de entrada mide `entry` = 1,5: queda un triángulo sin cubrir. Solo estética, en la cara que mira al conductor.
-   Arreglo: solapar el labio `entry` o más (`w + e` en lugar de `w + 1`).
-
-7. **minor — Números sueltos en `model.py`, fuera de `PARAMS`.**
-   Evidencia: `over = 0.5`, `slot_in = 1.4`, `z_end = 60.0`, `rest + 9`, `seat + 15`, radio `0.65` en la raíz de la hoja, `1.5 * rise`, `+ 1 … + 0.8` en `tip_y`, `y1 - 4` y `0.75` en la entrada del labio, `- 1.0` en `c_r`, `x_pocket - 0.1`, chaflán `0.4` y `Pos(-4, 0, 0)` en el perno. Además `rest_y=16` pasa el tope de voladizo sin aviso en el modelo.
-   Arreglo: pasarlos a `PARAMS` con su motivo, al menos `slot_in`, el radio de la raíz y el chaflán del perno.
+4. **minor — Números fuera de `PARAMS` (hallazgo 6 de la revisión 1, sin tocar por decisión).**
+   Evidencia en `model.py`: siguen `s_f + 20`, `20 * tan(half)`, `s_f + 4`, `4 * tan(half)`, `x1 - x0 - 6`, `Cylinder(r, 30)`, `groove(0.2, …)`, `in_wall = e + 0.5`, `over = 0.5`, `z_end = 60.0`. Nuevos: `range(0, 91, 15)` en el arco de los rincones y el `- 1.0` de `c_r`.
+   Arreglo: pasar a `PARAMS` al menos la posición y la cantidad de dientes.

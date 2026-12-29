@@ -17,3 +17,25 @@ tengo un Volante Logitech rs50 y quiero hacerle un phone holder para usar con si
 ## Archivos adjuntos (source/)
 
 Del zip del modelo de Printables: phone_cradle.3mf, rs50_base_clean.3mf, rs50_base_antiwarp.3mf, tpu_bottom_pad.3mf, tpu_jaws_162mm.3mf, rs50_tpu_customizer.scad, printables-1959251.pdf (página con licencias y foto).
+
+## Change 2026-12-29
+
+Mensajes del usuario:
+
+- "recuerda q yo uso el aro completo no el de fórmula"
+- "si capaz q la parte de montarlo al ser q va a ser impreso con pla lo podemos hacer en dos partes"
+- "el cordón de seguridad no me gusta, así como tmp los apoyos de fieltro. el resto me parece bien. en cuanto a la posición del celular. el USB c queda a la derecha (mirando el volante) pero quiero el cargador (pc) están a la izq...evalúa la posibilidad de invertirlo o en caso de no poder por los botones que quedan abajo (recuerda q hay q prender el celular) buscarle la vuelta para pasar los cables de forma segurs por atrás"
+
+"El resto" eran estas sugerencias: brazo derecho más alto con ventana para la ficha USB-C; gancho para el cable; soporte propio en dos mitades atornilladas que levante el celular unos 45 mm.
+
+Alcance de este cambio: solo la cuna. El soporte en dos mitades espera las medidas de la base que tiene que tomar el usuario; hasta entonces la interfaz (cola de milano y perno) no cambia.
+
+Decisión: no se invierte el celular (el botón de encendido caería cerca del centro, sobre el perno y la cola). USB-C a la derecha, botones arriba, cable por atrás de derecha a izquierda.
+
+Respuesta sobre el cable: "no tengo cable en ángulo. hacerlo para la bienal y tamaño de cable estsndsrd" (se entiende: ficha recta normal y cable de grosor estándar).
+
+Datos para el soporte en dos partes (contexto, no cambia la cuna): "el fondo de las base tapa 2cm del monitor. con eso creo que podes inferir el resto" · "los monitores son View Sonic de 27\" 2k". Faltan: altura del borde superior del aro sobre el techo de la base, foto desde el asiento, tornillos disponibles, prueba de encaje en las aletas.
+
+"3 monitores. puedo pero no quiero porque me quedan cómodos a los ojos" (los monitores no se mueven).
+
+"me gusta las idea de ponerlo a la izq. hay que ver tamaño de impresión y como sería, que no quede tapado por la mano, etc" (ubicación elegida: a la izquierda del volante; el soporte en dos partes sobre las aletas queda en suspenso).
