@@ -1,0 +1,385 @@
+{
+  "slug": "soporte-celular-rs50",
+  "params": {
+    "phone_l": 163.4,
+    "phone_t": 8.9,
+    "tilt": 15.0,
+    "rail_h": 6.0,
+    "tail_w_base": 41.13,
+    "tail_w_top": 29.43,
+    "tail_h": 5.85,
+    "tail_s0": 3.2,
+    "tail_s1": 48.0,
+    "ramp_deg": 45.0,
+    "rest_y": 14.4,
+    "lip_t": 2.4,
+    "lip_side": 2.8,
+    "lip_bottom": 2.5,
+    "lip_gap_half": 30.0,
+    "lip_edge": 0.5,
+    "back_reach": 2.8,
+    "back_gap_rest": 0.6,
+    "back_gap_right": 0.4,
+    "back_gap_left": 0.0,
+    "body_z": 16.4,
+    "side_gap": 0.4,
+    "right_wall": 4.0,
+    "right_h": 26.0,
+    "left_wall": 4.5,
+    "left_h": 57.0,
+    "left_grip_from": 34.0,
+    "corner": 4.0,
+    "entry": 1.5,
+    "leaf_t": 1.6,
+    "leaf_z": 11.0,
+    "leaf_bump_y": 25.0,
+    "leaf_root": 1.6,
+    "leaf_offset": 0.8,
+    "leaf_preload": 1.5,
+    "leaf_overtravel": 0.4,
+    "tongue_rear_h": 10.5,
+    "tongue_w_beam": 90.0,
+    "tongue_w_mid": 56.0,
+    "tongue_mid_z": 32.0,
+    "tongue_w_rear": 44.0,
+    "hole_d": 6.0,
+    "hole_s": 8.0,
+    "pin_d": 5.5,
+    "pin_depth": 3.5,
+    "pin_flat": 1.9,
+    "pin_tip": 0.8,
+    "head_seat_h": 8.5,
+    "head_half_s": 3.8,
+    "head_x": 4.3,
+    "head_sink": 0.4,
+    "head_gap": 0.25,
+    "head_interference": 0.15,
+    "rib_h": 0.4,
+    "rib_w": 0.8,
+    "rib_s": [
+      -3.2,
+      3.2
+    ],
+    "notch_h": 1.4,
+    "notch_x": 1.3,
+    "notch_s": [
+      -2.5,
+      2.3
+    ],
+    "pry_x": 3.8,
+    "foot": 0.5
+  },
+  "bodies": {
+    "cuna": {
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "overhang",
+          "msg": "21 mm² steeper than 45° in 1 region(s), 1 curved surface(s) leaning out to 75° (they start almost flat: chamfer them or support them); spec allows 30 — supports, chamfers or reorientation"
+        },
+        {
+          "level": "WARN",
+          "code": "thin-wall",
+          "msg": "walls down to 1.09 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
+        },
+        {
+          "level": "WARN",
+          "code": "thin-detail",
+          "msg": "5 short stretch(es) under 1.20 mm, less than 2 mm tall: z=46.3–46.3 near x=18.7, y=-17.4 (0.25 mm); z=46.3–46.3 near x=-18.7, y=-17.4 (0.25 mm); z=5.3–5.5 near x=-0.0, y=-30.9 (0.22 mm) … — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+        },
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        177.286,
+        69.553,
+        47.879
+      ],
+      "bounds_mm": [
+        [
+          -86.1,
+          -33.853,
+          -0.0
+        ],
+        [
+          91.186,
+          35.7,
+          47.879
+        ]
+      ],
+      "volume_cm3": 48.654,
+      "area_cm2": 199.99,
+      "triangles": 1054,
+      "bed_contact_mm2": 2168.8,
+      "overhang_mm2": 20.5,
+      "overhang_regions": [
+        {
+          "area_mm2": 20.5,
+          "z_mm": 10.76,
+          "horizontal": false,
+          "z_min_mm": 10.17,
+          "z_max_mm": 10.99,
+          "max_deg": 75.0,
+          "center": [
+            0.5,
+            -23.5,
+            10.8
+          ]
+        }
+      ],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 20.5,
+          "bed_contact_mm2": 2168.8,
+          "height_mm": 47.88,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 2302.2,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 47.88,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 1365.8,
+          "bed_contact_mm2": 490.4,
+          "height_mm": 177.29,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 854.3,
+          "bed_contact_mm2": 943.5,
+          "height_mm": 177.29,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 5413.7,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 69.55,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 4015.0,
+          "bed_contact_mm2": 60.0,
+          "height_mm": 69.55,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 0.88,
+        "p1_mm": 1.091,
+        "p5_mm": 1.6,
+        "median_mm": 10.195,
+        "samples": 1054
+      },
+      "layers": {
+        "thin": [
+          {
+            "z_min": 46.3,
+            "z_max": 46.3,
+            "layers": 1,
+            "center": [
+              18.7,
+              -17.4
+            ],
+            "kind": "line",
+            "width_mm": 0.25,
+            "length_mm": 8.3
+          },
+          {
+            "z_min": 46.3,
+            "z_max": 46.3,
+            "layers": 1,
+            "center": [
+              -18.7,
+              -17.4
+            ],
+            "kind": "line",
+            "width_mm": 0.25,
+            "length_mm": 8.3
+          },
+          {
+            "z_min": 5.3,
+            "z_max": 5.5,
+            "layers": 2,
+            "center": [
+              -0.0,
+              -30.9
+            ],
+            "kind": "wall",
+            "width_mm": 0.22,
+            "length_mm": 2.8
+          },
+          {
+            "z_min": 10.3,
+            "z_max": 10.3,
+            "layers": 1,
+            "center": [
+              1.3,
+              -21.5
+            ],
+            "kind": "wall",
+            "width_mm": 0.41,
+            "length_mm": 8.1
+          },
+          {
+            "z_min": 47.7,
+            "z_max": 47.7,
+            "layers": 1,
+            "center": [
+              0.0,
+              -22.8
+            ],
+            "kind": "wall",
+            "width_mm": 0.7,
+            "length_mm": 41.4
+          }
+        ],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-celular-rs50/out/soporte-celular-rs50-cuna.stl"
+    },
+    "perno": {
+      "findings": [
+        {
+          "level": "WARN",
+          "code": "thin-wall",
+          "msg": "walls down to 1.03 mm (1st percentile), under 1.20 mm — weak or gappy; thicken or accept"
+        },
+        {
+          "level": "WARN",
+          "code": "thin-detail",
+          "msg": "2 short stretch(es) under 1.20 mm, less than 2 mm tall: z=6.3–6.5 near x=6.9, y=-3.2 (0.68 mm); z=6.3–6.5 near x=6.0, y=3.2 (0.63 mm) — fine for text or a cosmetic edge, thicken it if it carries load or must look crisp"
+        },
+        {
+          "level": "INFO",
+          "code": "ok",
+          "msg": "no blocking problems found"
+        }
+      ],
+      "watertight": true,
+      "bodies": 1,
+      "size_mm": [
+        16.868,
+        7.6,
+        6.6
+      ],
+      "bounds_mm": [
+        [
+          -7.5,
+          -3.8,
+          -0.0
+        ],
+        [
+          9.368,
+          3.8,
+          6.6
+        ]
+      ],
+      "volume_cm3": 0.427,
+      "area_cm2": 4.05,
+      "triangles": 930,
+      "bed_contact_mm2": 71.7,
+      "overhang_mm2": 0.0,
+      "overhang_regions": [],
+      "orientations": [
+        {
+          "side": "-Z",
+          "overhang_mm2": 0.0,
+          "bed_contact_mm2": 71.7,
+          "height_mm": 6.6,
+          "fits_height": true
+        },
+        {
+          "side": "+Z",
+          "overhang_mm2": 72.2,
+          "bed_contact_mm2": 6.2,
+          "height_mm": 6.6,
+          "fits_height": true
+        },
+        {
+          "side": "-X",
+          "overhang_mm2": 25.1,
+          "bed_contact_mm2": 11.9,
+          "height_mm": 16.87,
+          "fits_height": true
+        },
+        {
+          "side": "+X",
+          "overhang_mm2": 49.3,
+          "bed_contact_mm2": 0.0,
+          "height_mm": 16.87,
+          "fits_height": true
+        },
+        {
+          "side": "-Y",
+          "overhang_mm2": 52.4,
+          "bed_contact_mm2": 28.2,
+          "height_mm": 7.6,
+          "fits_height": true
+        },
+        {
+          "side": "+Y",
+          "overhang_mm2": 52.2,
+          "bed_contact_mm2": 16.4,
+          "height_mm": 7.6,
+          "fits_height": true
+        }
+      ],
+      "supports_needed": [],
+      "thickness": {
+        "min_mm": 0.258,
+        "p1_mm": 1.03,
+        "p5_mm": 3.076,
+        "median_mm": 6.654,
+        "samples": 930
+      },
+      "layers": {
+        "thin": [
+          {
+            "z_min": 6.3,
+            "z_max": 6.5,
+            "layers": 2,
+            "center": [
+              6.9,
+              -3.2
+            ],
+            "kind": "wall",
+            "width_mm": 0.68,
+            "length_mm": 5.5
+          },
+          {
+            "z_min": 6.3,
+            "z_max": 6.5,
+            "layers": 2,
+            "center": [
+              6.0,
+              3.2
+            ],
+            "kind": "wall",
+            "width_mm": 0.63,
+            "length_mm": 3.8
+          }
+        ],
+        "islands": [],
+        "step_mm": 0.2
+      },
+      "printer": "ender3-v3",
+      "file": "/home/user/print3d-agent-workflow/parts/soporte-celular-rs50/out/soporte-celular-rs50-perno.stl"
+    }
+  }
+}
