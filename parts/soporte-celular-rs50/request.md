@@ -41,3 +41,5 @@ Datos para el soporte en dos partes (contexto, no cambia la cuna): "el fondo de 
 "me gusta las idea de ponerlo a la izq. hay que ver tamaño de impresión y como sería, que no quede tapado por la mano, etc" (ubicación elegida: a la izquierda del volante; el soporte en dos partes sobre las aletas queda en suspenso).
 
 "capaz q lo podemos agarrar a la base del soporte next level racing GT track" (cockpit Next Level Racing GT Track; el pie de la izquierda se fijaría a su placa o estructura).
+
+"no tengo nada de ese lado, mañana te paso las medidas. ve haciendo fotos de la idea" (lado izquierdo del GT Track libre).
