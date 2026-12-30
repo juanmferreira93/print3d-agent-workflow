@@ -207,7 +207,7 @@ Las define el print-engineer; estos son los puntos de partida.
 - **Pared exterior:** 50 a 80 mm/s y constante, aceleración moderada. Las líneas desparejas del costado (foto 7) suelen venir de cambios de velocidad entre capas.
 - **Orden de paredes:** interior, exterior, interior, o interior primero. ≥ 5 paredes en brazos y travesaño.
 - **Capa:** 0,16 a 0,20 mm. Tiempo mínimo por capa ≥ 8 s.
-- **Refrigeración:** 100 % desde la capa 3. Nada de abanico reducido en el canal.
+- **Refrigeración:** apagada en las 3 primeras capas, sube hasta la 8 y de ahí 70 a 100 % (dimensión 45).
 - **Costura:** en las aristas exteriores traseras. Nunca en labios, asiento, zonas de contacto, nariz ni flancos de la cola.
 - **Hilos:** filamento seco, temperatura en la parte baja del rango y evitar cruzar paredes.
 
