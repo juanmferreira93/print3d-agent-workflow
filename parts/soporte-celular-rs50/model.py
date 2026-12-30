@@ -1,6 +1,6 @@
 """Cuna 15° para Galaxy S23 Ultra sobre el arco RS50, con perno de traba. Spec: spec.md.
 
-v3: el celular apoya en una rampa que lo empuja contra los labios (z = lip_t); el brazo izquierdo
+v4 (v3 con los cantos cortos rectos): el celular apoya en una rampa que lo empuja contra los labios (z = lip_t); el brazo izquierdo
 (+x) es macizo, llega arriba y encastra con una nariz. Brazo derecho (−x) con ventana USB-C abierta
 hacia atrás. El cable va por detrás: canal en onda (−x) → por encima de la lengua → canal igual (+x) → PC.
 
@@ -19,7 +19,7 @@ PARAMS = dict(
     phone_w=78.1,           # ancho: el alto del celular puesto
     phone_t=8.9,            # espesor, sin cámaras
     phone_r_back=2.2,       # canto largo trasero, medido en foto 6
-    phone_r_short=0.8,      # cantos cortos, medido en foto 6
+    phone_r_short=0.2,      # spec #39 — cantos cortos, casi rectos: medido en cuna-v3-parcial.mp4; debe andar de 0 a 0.4
     phone_r_corner=2.0,     # esquina en el plano de la pantalla, estimado de foto 1
     tilt=15.0,              # spec #9 — grados hacia atrás
     # --- cola de milano (spec #1, #2, #3): interfaz, no se toca ---
@@ -33,7 +33,7 @@ PARAMS = dict(
     # --- marco ---
     rest_y=14.4,            # spec Ejes — piso del asiento; da spec #17 (≥ 4 mm)
     body_over=5.1,          # travesaño y brazos: cuánto pasan la espalda del celular
-    side_gap=0.3,           # spec #11 — hueco lateral, por lado
+    side_gap=0.35,          # spec #43 (0.3 a 0.4) — hueco lateral, por lado
     lean=40.0,              # spec #31 y Printer constraints — inclinación máxima de las rampas, desde la vertical
     brace_x=34.0,           # spec #29 — desde acá hacia afuera baja el travesaño
     brace_h=2.5,            # spec #29 — hasta esta altura; nunca menos
@@ -46,7 +46,7 @@ PARAMS = dict(
     foot=0.5,               # chaflán contra la cama (0.4 a 0.6)
     # --- labios (spec #10, #12) ---
     lip_t=2.4,              # plano de referencia de la pantalla
-    lip_side=2.8,           # spec #12 (≤ 3.0) — desde la pared
+    lip_side=2.85,          # spec #12 (≤ 3.0) — desde la pared; side_gap + 2.5 sobre la pantalla
     lip_bottom=3.0,         # spec #12 — sobre el piso
     lip_gap_half=14.0,      # sin labio al centro: deja pasar el perno
     lip_edge=0.3,           # borde sin filo contra la pantalla
@@ -56,11 +56,11 @@ PARAMS = dict(
     # --- asiento y apoyos traseros ---
     seat_in=2.25,           # spec #31 — la rampa cruza el piso esto por delante de la espalda
     back_bottom=2.5,        # spec #13 (≤ 2.5)
-    back_right=2.0,         # spec #13 (≤ 2.5)
-    back_left=1.5,          # spec #13 (≤ 1.5 por encima de 54 mm): igual en todo el brazo, sin escalón
-    back_gap=0.3,           # spec #33 — holgura real en el espesor
-    grip=0.30,              # spec #32 (0.30 ±0.05) — aprieto lateral, por lado
-    grip_left_y=(68.0, 75.5),   # spec #32 (≥ 6 mm) — zona izquierda sobre el piso; la derecha es el tramo alto
+    back_right=1.5,         # spec #13 (≤ 2.5) y #40 — la cuña detrás del celular crece 1.2 mm por mm de apoyo
+    back_left=1.5,          # spec #13 (≤ 1.5 por encima de 54 mm) y #40: igual en todo el brazo, sin escalón
+    back_gap=0.65,          # spec #44 — holgura en el espesor de los tramos rígidos: con canto 0 y todas las caras 0.2 hacia adentro no toca
+    grip=0.30,              # spec #41 — aprieto lateral, por lado, con phone_r_short
+    grip_left_y=(68.0, 75.5),   # spec #32 y #41 (≥ 6 mm) — zona izquierda sobre el piso; la derecha es el tramo alto
     grip_ramp=2.0,          # la zona izquierda empieza con una rampa de este alto
     grip_ease=0.7,          # entrada suave del tramo alto derecho: cuánto abre en z ...
     grip_ease_len=1.6,      # ... y en qué alto, justo encima de su zona (≈ 20° en planta)
@@ -75,17 +75,17 @@ PARAMS = dict(
     window_root_r=0.8,      # radio donde la franja se une a los tramos; con 1.0 roza la ficha corrida
     # --- brazo izquierdo y nariz ---
     left_h=83.3,            # spec #15 (≤ 5 sobre el celular)
-    left_wall=10.0,         # spec #34 (≥ 9 hasta 30 mm)
-    left_wall_top=7.2,      # spec #34 (≥ 6.5 arriba)
+    left_wall=9.95,         # spec #34 (≥ 9 hasta 30 mm); con side_gap deja la cara exterior donde estaba
+    left_wall_top=7.15,     # spec #34 (≥ 6.5 arriba)
     left_thick_h=32.0,      # desde acá se afina
     taper_r=60.0,           # radio del quiebre de la cara exterior
-    nose_in=1.1,            # spec #35 (1.0 ±0.1) — cuánto pasa la punta del celular; del lado firme
-    nose_grip=0.10,         # invasión lateral de la nariz sobre la esquina, en reposo: compensa lo que la zona abre el brazo
+    nose_in=1.1,            # spec #42 (encastre) — cuánto pasa la punta del celular; del lado firme
+    nose_grip=0.0,          # spec #42 — invasión lateral de la nariz sobre la esquina, en reposo; 0: el celular pasa por debajo sin forzarla
     nose_deg=55.0,          # spec #36 (50 a 60) — cara de abajo, desde la horizontal
     nose_entry_deg=25.0,    # spec #36 (≤ 25) — cara de entrada, desde la vertical
     nose_entry_min=0.35,    # la cara de entrada termina en la pared, al menos esto por debajo de la punta del brazo
     nose_r=1.2,             # spec #36 (≥ 1)
-    nose_z=5.0,             # spec #37 — la nariz completa empieza acá
+    nose_z=5.0,             # spec #37 (≥ 3.5 donde toca) — la nariz completa empieza acá
     nose_lean=38.0,         # su arranque desde la pared (≤ 40)
     # --- canal del cable (spec #22 a #27) ---
     chan_floor_w=3.1,       # spec #23 (3.2 ±0.1): lo más angosto, para que Ø3.6 apriete

@@ -5,7 +5,7 @@
     "phone_w": 78.1,
     "phone_t": 8.9,
     "phone_r_back": 2.2,
-    "phone_r_short": 0.8,
+    "phone_r_short": 0.2,
     "phone_r_corner": 2.0,
     "tilt": 15.0,
     "rail_h": 6.0,
@@ -17,7 +17,7 @@
     "ramp_deg": 45.0,
     "rest_y": 14.4,
     "body_over": 5.1,
-    "side_gap": 0.3,
+    "side_gap": 0.35,
     "lean": 40.0,
     "brace_x": 34.0,
     "brace_h": 2.5,
@@ -29,7 +29,7 @@
     "root_r": 1.2,
     "foot": 0.5,
     "lip_t": 2.4,
-    "lip_side": 2.8,
+    "lip_side": 2.85,
     "lip_bottom": 3.0,
     "lip_gap_half": 14.0,
     "lip_edge": 0.3,
@@ -38,9 +38,9 @@
     "lip_lead_y": 4.0,
     "seat_in": 2.25,
     "back_bottom": 2.5,
-    "back_right": 2.0,
+    "back_right": 1.5,
     "back_left": 1.5,
-    "back_gap": 0.3,
+    "back_gap": 0.65,
     "grip": 0.3,
     "grip_left_y": [
       68.0,
@@ -58,12 +58,12 @@
     "window_r": 0.8,
     "window_root_r": 0.8,
     "left_h": 83.3,
-    "left_wall": 10.0,
-    "left_wall_top": 7.2,
+    "left_wall": 9.95,
+    "left_wall_top": 7.15,
     "left_thick_h": 32.0,
     "taper_r": 60.0,
     "nose_in": 1.1,
-    "nose_grip": 0.1,
+    "nose_grip": 0.0,
     "nose_deg": 55.0,
     "nose_entry_deg": 25.0,
     "nose_entry_min": 0.35,
@@ -159,8 +159,8 @@
           47.879
         ]
       ],
-      "volume_cm3": 78.937,
-      "area_cm2": 286.0,
+      "volume_cm3": 78.696,
+      "area_cm2": 285.84,
       "triangles": 53598,
       "bed_contact_mm2": 3864.0,
       "overhang_mm2": 27.2,
@@ -189,36 +189,36 @@
         },
         {
           "side": "+Z",
-          "overhang_mm2": 3741.5,
+          "overhang_mm2": 3732.8,
           "bed_contact_mm2": 0.0,
           "height_mm": 47.88,
           "fits_height": true
         },
         {
           "side": "-X",
-          "overhang_mm2": 1731.7,
+          "overhang_mm2": 1733.2,
           "bed_contact_mm2": 720.2,
           "height_mm": 185.2,
           "fits_height": true
         },
         {
           "side": "+X",
-          "overhang_mm2": 1737.6,
+          "overhang_mm2": 1731.9,
           "bed_contact_mm2": 681.1,
           "height_mm": 185.2,
           "fits_height": true
         },
         {
           "side": "-Y",
-          "overhang_mm2": 7268.1,
+          "overhang_mm2": 7265.5,
           "bed_contact_mm2": 0.0,
           "height_mm": 95.85,
           "fits_height": true
         },
         {
           "side": "+Y",
-          "overhang_mm2": 6712.5,
-          "bed_contact_mm2": 61.8,
+          "overhang_mm2": 6714.1,
+          "bed_contact_mm2": 61.7,
           "height_mm": 95.85,
           "fits_height": true
         }
@@ -226,9 +226,9 @@
       "supports_needed": [],
       "thickness": {
         "min_mm": 0.499,
-        "p1_mm": 2.028,
-        "p5_mm": 2.983,
-        "median_mm": 7.282,
+        "p1_mm": 1.968,
+        "p5_mm": 2.835,
+        "median_mm": 7.125,
         "samples": 2500
       },
       "layers": {

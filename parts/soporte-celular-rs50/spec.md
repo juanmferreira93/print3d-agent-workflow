@@ -155,6 +155,22 @@ Se conserva la numeración que cita `model.py`. Las 22 a 27 se redefinen; las 29
 | 37 | Nariz: dónde toca | solo el marco metálico, z ≥ 3,5 (antes 5; revisión v3-2, hallazgo 1); ocupa ≤ 10 mm desde la punta | — | pantalla y botones | libre |
 | 38 | Brazo derecho, tramo bajo | ≥ 9 mm de espesor en x, sin pasar el ancho de la franja | — | rigidez y canal | — |
 
+### Cambio v4 (manda sobre las dimensiones 32, 33, 35 y 37 y sobre el radio corto)
+
+La v3 impresa agarra mejor, pero el celular no entra del todo en las puntas: los cantos cortos son **casi rectos** (radio 0,2 ± 0,2 mm en vez de 0,8).
+
+| # | Dimensión | Valor |
+|---|---|---|
+| 39 | Radio del canto corto para el diseño | 0,2 mm; debe funcionar de 0 a 0,4 |
+| 40 | Apoyos traseros de los dos brazos | siguen la esquina recta: el celular llega a apoyar contra los labios delanteros y baja hasta el asiento sin trabarse antes. El hueco en cuña detrás del celular, en la punta del apoyo, puede llegar a 2,4 mm (antes 0,5: imposible con rampa de 40° y esquina recta sin poner soportes dentro de la ranura; queda atrás y no afecta el apoyo) |
+| 41 | Aprieto en las zonas de contacto (reemplaza 32) | 0,30 mm lateral por lado con radio 0,2 (antes 0,15; revisión v4-1, hallazgo 3); con radio 0 y paredes 0,2 mm más cerradas todavía entra a mano (≤ 20 N) |
+| 42 | Nariz | el celular llega a pasar por debajo con cualquier radio de 0 a 0,4; se mantiene el encastre |
+| 43 | Hueco lateral (reemplaza 11) | 0,3 a 0,4 mm por lado |
+| 44 | Ranura en los tramos rígidos de los brazos | con radio 0 y **todas** las caras 0,2 mm hacia adentro, el celular todavía entra sin tocar (revisión v4-1, hallazgo 1) |
+| 45 | Condición de impresión | brim exterior de 8 mm o más, cama limpia a 65/60 °C, primera capa a 30 mm/s, sin ventilador en las 3 primeras capas y subida gradual hasta la 8, relleno ≤ 25 %, pieza centrada y sin corrientes de aire; antes de despegarla, mirar que ninguna punta se haya levantado más de 0,3 mm. Manda sobre cualquier otra indicación de ventilador o brim de este documento. Sin esto se levantan las esquinas de abajo y se achica la ranura (revisión v4-1, hallazgo 2) |
+
+Se prefieren apoyos sin soportes. Si un apoyo plano de verdad da mejor calce, se admite con soporte, indicando dónde. No cambian: asiento de abajo, canal del cable, ventana, interfaz, perno ni aspecto general.
+
 ## Material and environment
 
 **PLA**, lo único que tiene el usuario. Sirve en interior, lejos del motor y sin sol directo. Es frágil en flexión repetida, por eso el encastre se mantiene por debajo de 0,3 % de deformación. No usa fieltro, TPU ni partes móviles.

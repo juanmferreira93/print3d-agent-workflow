@@ -75,3 +75,9 @@ Foto cuna-v2-foto-7.jpg (atrás, anclaje del cable): "También sigo teniendo alg
 Fotos cuna-v2-foto-8.jpg y -9.jpg (cable real puesto, desde atrás): "Y esta parte de donde agarra el cable quedó más o menos, la verdad que no cumple bien su función. Habría que rediseñar o buscar alguna otra vuelta."
 
 Sobre las fotos del modelo v3: "dale, me gusta así, pasame el archivo cuando esté". Se corrige lo que pidió la revisión sin cambiar el aspecto.
+
+## Change 2026-12-30 (v4): las puntas del celular son rectas
+
+"si bien mejoró bastante el agarre, queda bastante más fijo. Del lado izquierdo le falta un poquitito como para que pueda deslizarse del todo para adentro el celular, y del lado derecho no tiene como un reborde que el celular no lo tiene. El celular es más cuadradito, entonces no encastra."
+
+Pieza parcial de la v3 (cortada a unos 15 mm de alto por falta de filamento y por warping en la punta derecha), con el celular puesto: cuna-v3-parcial.mp4/.png y cuna-v3-warping.jpg. Los cantos cortos se ven casi rectos: el radio 0,8 estimado estaba mal. Con una esquina recta la rampa de 40° toca unos 0,43 mm por lado antes, que se suman a los 0,30 de aprieto. A la derecha, además, el warping metió el labio delantero en el hueco.
